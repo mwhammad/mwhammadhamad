@@ -1,0 +1,3642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رحلة الإتقان — لعبة مراجعة مساق رعاية ذوي الاحتياجات الخاصة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Terracotta Palette */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-white: #fcf8f2;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --primary-border-soft: #c98a6b;
+      --tertiary-border-soft: #b5d6c9;
+      --btn-secondary-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9f3d1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fae6e6;
+      --on-error-container: #8a1c1c;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f7ead2;
+      --focus: #b84a24;
+
+      /* Data Series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded-sm: 0.25rem;
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Borders & Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Student Identity Bar */
+    .student-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--soft-shadow);
+    }
+    .student-info-pill {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+
+    /* Hero & Title Block */
+    .hero-header {
+      text-align: center;
+      padding-block: var(--space-sm);
+    }
+
+    .kicker-row {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--secondary);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) auto 0;
+      font-size: var(--body-size);
+    }
+
+    .credits-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Brass Diamond Ornamental Divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md) var(--space-sm);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* HUD Arch Cards */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+    }
+
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .arch-card.is-featured .arch-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-caption {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Overall Progress Track */
+    .master-progress-wrap {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--tertiary), var(--primary));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--body-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: var(--soft-shadow-raised);
+    }
+
+    .btn-secondary {
+      background: var(--surface-white);
+      color: var(--on-surface);
+      border-color: var(--btn-secondary-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-tertiary {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--tertiary-border-soft);
+    }
+    .btn-tertiary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-teacher {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-color: var(--secondary);
+    }
+    .btn-teacher:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost-danger {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost-danger:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-ghost-danger[data-armed="true"] {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--warning-container);
+      color: var(--warning);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Mode Switch */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: var(--warm-hairline);
+      gap: var(--space-xs);
+    }
+    .mode-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .mode-btn.is-active {
+      background: var(--surface-white);
+      color: var(--primary);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* 11-Station Rail */
+    .stations-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .panel-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .panel-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .stations-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .station-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-white);
+      color: var(--on-surface);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .station-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .station-btn.is-current {
+      background: var(--primary-container);
+      border-color: var(--primary-border-soft);
+      box-shadow: var(--soft-shadow);
+    }
+    .station-btn.is-completed {
+      border-color: var(--tertiary-border-soft);
+    }
+    .station-btn.is-locked {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .station-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .station-btn.is-current .station-num {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .station-btn.is-completed .station-num {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .station-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .station-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+    .station-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Arena Card */
+    .arena-panel {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .arena-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+
+    .arena-station-kicker {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .arena-station-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .arena-station-desc {
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      font-size: 0.92rem;
+    }
+
+    /* Question Progress Dots */
+    .q-dots {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .q-dot {
+      width: 28px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .q-dot.is-active {
+      background: var(--primary);
+      width: 38px;
+    }
+    .q-dot.is-correct {
+      background: var(--positive);
+    }
+    .q-dot.is-wrong {
+      background: var(--error);
+    }
+
+    /* Quick Study Briefing Drawer */
+    .briefing-box {
+      background: var(--surface-container-low);
+      border-right: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .briefing-box h4 {
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+    .briefing-box ul {
+      margin: 0;
+      padding-inline-start: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Question Stage */
+    .question-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-type-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* MCQ & TF Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+    .options-grid.is-tf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .option-btn {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-tertiary-container);
+      border-color: var(--positive);
+      box-shadow: 0 0 0 2px var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      box-shadow: 0 0 0 2px var(--error);
+    }
+    .option-btn.is-dimmed {
+      opacity: 0.65;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Drag & Drop / Click-to-Pair Matching UI */
+    .match-helper {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+
+    .match-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      border: 1px dashed var(--outline);
+      min-height: 64px;
+    }
+
+    .match-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-white);
+      border: 1px solid var(--primary-border-soft);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: grab;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .match-chip:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .match-chip.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+    .match-chip.is-dragging {
+      opacity: 0.5;
+    }
+
+    .match-rows {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+
+    .drop-zone {
+      min-height: 52px;
+      border-radius: var(--rounded);
+      border: 2px dashed var(--outline);
+      background: var(--surface-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      text-align: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .drop-zone.is-dragover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .drop-zone.has-chip {
+      border-style: solid;
+      border-color: var(--secondary);
+      background: var(--primary-container);
+    }
+    .drop-zone.is-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+      color: var(--on-tertiary-container);
+    }
+    .drop-zone.is-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .match-def {
+      display: flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      border: 1px solid var(--tertiary-border-soft);
+      border-right: 5px solid var(--positive);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      border: 1px solid var(--outline-variant);
+      border-right: 5px solid var(--error);
+    }
+
+    .feedback-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .feedback-box.is-correct .feedback-head { color: var(--on-tertiary-container); }
+    .feedback-box.is-wrong .feedback-head { color: var(--on-error-container); }
+
+    .feedback-quote {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-right: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .feedback-quote strong {
+      color: var(--secondary);
+    }
+
+    .arena-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    /* Station Summary Card */
+    .summary-hero {
+      background: var(--primary-container);
+      border: 1px solid var(--primary-border-soft);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .badge-medallion {
+      width: 88px;
+      height: 88px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-white);
+      border: 2px solid var(--secondary);
+      box-shadow: var(--soft-shadow-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      width: 100%;
+    }
+
+    .mini-stat {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-stat-lbl {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Badges & Analytics Drawer Section */
+    .collection-section {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .badge-card {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-md);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .badge-card.is-earned {
+      border-color: var(--primary-border-soft);
+      background: var(--primary-container);
+      box-shadow: var(--soft-shadow);
+    }
+    .badge-card.is-locked {
+      opacity: 0.62;
+      filter: grayscale(0.75);
+    }
+
+    .badge-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--tertiary);
+    }
+    .badge-card.is-earned .badge-icon-wrap {
+      background: var(--surface-white);
+      border-color: var(--secondary);
+      color: var(--primary);
+    }
+
+    .chart-box {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 260px;
+    }
+
+    .inline-toast {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--tertiary-border-soft);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      padding-block: var(--space-md);
+      border-top: var(--warm-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* =========================================================================
+       MODALS: STUDENT LOGIN & TEACHER DASHBOARD
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 27, 21, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 999;
+    }
+    .modal-backdrop.is-hidden {
+      display: none;
+    }
+
+    .modal-card {
+      background: var(--surface-white);
+      border: 1px solid var(--primary-border-soft);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--soft-shadow-raised);
+      width: 100%;
+      max-width: 500px;
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-card.is-wide {
+      max-width: 980px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-white);
+      box-shadow: var(--focus-ring);
+    }
+    .form-error {
+      color: var(--error);
+      font-size: var(--label-size);
+      font-weight: 700;
+      display: none;
+    }
+
+    /* Teacher Table */
+    .teacher-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+    }
+    .teacher-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    .teacher-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      white-space: nowrap;
+    }
+    .teacher-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: middle;
+    }
+    .teacher-table tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hud-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+      }
+      .options-grid.is-tf {
+        grid-template-columns: 1fr;
+      }
+      .match-row {
+        grid-template-columns: 1fr;
+      }
+      .summary-stats {
+        grid-template-columns: 1fr;
+      }
+      .arena-panel {
+        padding: var(--space-md);
+      }
+      .modal-card {
+        padding: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       MODAL 1: STUDENT REGISTRATION / LOGIN OVERLAY
+       ===================================================================== -->
+  <div class="modal-backdrop" id="student-login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card">
+      <div style="text-align: center;">
+        <span class="badge-brass">مساق رعاية ذوي الاحتياجات الخاصة</span>
+        <h2 id="login-modal-title" style="font-family: var(--font-headline); font-size: 1.65rem; margin: var(--space-sm) 0 var(--space-xs);">
+          تسجيل بيانات الطالب للبدء
+        </h2>
+        <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+          أدخل اسمك الرباعي ورقمك الجامعي ليتم حفظ نقاطك وتقدمك ومزامنتها تلقائياً مع سجل المساق.
+        </p>
+        <div style="margin-top: var(--space-xs); font-size: 0.85rem; font-weight: 700; color: var(--secondary);">
+          إعداد أ. محمد حمد • إشراف د. شمس بنات
+        </div>
+      </div>
+
+      <form id="student-login-form" onsubmit="handleStudentLogin(event)" style="display:flex; flex-direction:column; gap: var(--space-md);">
+        <div class="form-group">
+          <label class="form-label" for="input-student-name">الاسم الرباعي للطالب/ـة *</label>
+          <input type="text" id="input-student-name" class="form-input" placeholder="مثال: سارة أحمد محمود عبد الله" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="input-student-id">الرقم الجامعي *</label>
+          <input type="text" id="input-student-id" class="form-input" placeholder="مثال: 202310452" required inputmode="numeric">
+        </div>
+
+        <div id="login-error-msg" class="form-error"></div>
+
+        <button type="submit" class="btn btn-primary" id="btn-start-journey" style="width: 100%;">
+          دخول وبدء رحلة الإتقان ←
+        </button>
+      </form>
+
+      <div style="border-top: var(--warm-hairline); padding-top: var(--space-sm); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size: var(--label-size); color: var(--on-surface-variant);">خاص بمدرّس المساق:</span>
+        <button type="button" class="btn btn-teacher btn-sm" onclick="openTeacherModal()">
+          🔐 دخول المدرس
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: TEACHER DASHBOARD OVERLAY
+       ===================================================================== -->
+  <div class="modal-backdrop is-hidden" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+    <div class="modal-card is-wide" id="teacher-modal-card">
+      <!-- Password Gate View -->
+      <div id="teacher-auth-view" style="max-width: 420px; margin: 0 auto; width: 100%; display:flex; flex-direction:column; gap: var(--space-md);">
+        <div style="text-align: center;">
+          <span class="badge-brass">بوابة الإشراف الأكاديمي</span>
+          <h2 id="teacher-modal-title" style="font-family: var(--font-headline); font-size: 1.55rem; margin: var(--space-sm) 0 var(--space-xs);">
+            لوحة متابعة أداء الطلبة
+          </h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            أدخل كلمة مرور المدرس لاستعراض سجلات الطلبة ونتائجهم السحابية.
+          </p>
+        </div>
+
+        <form onsubmit="verifyTeacherPassword(event)" style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div class="form-group">
+            <label class="form-label" for="teacher-pass-input">كلمة المرور</label>
+            <input type="password" id="teacher-pass-input" class="form-input" placeholder="أدخل كلمة المرور هنا..." required>
+          </div>
+          <div id="teacher-auth-error" class="form-error">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.</div>
+          <div style="display:flex; gap: var(--space-sm);">
+            <button type="submit" class="btn btn-primary" style="flex:1;">فتح اللوحة</button>
+            <button type="button" class="btn btn-secondary" onclick="closeTeacherModal()">إغلاق</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Authenticated Teacher Dashboard View -->
+      <div id="teacher-dashboard-view" style="display:none; flex-direction:column; gap: var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm); border-bottom: var(--warm-hairline); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="badge-emerald">متصل بقاعدة البيانات السحابية</span>
+            <h2 style="font-family: var(--font-headline); font-size: 1.5rem; margin: var(--space-xs) 0 0;">
+              سجل أداء الطلبة — المحاضرات (1 إلى 11)
+            </h2>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-tertiary btn-sm" onclick="fetchAllStudentsForTeacher()">↻ تحديث البيانات</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentsCsv()">⬇ تصدير Excel (CSV)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeTeacherModal()">إغلاق</button>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <div class="summary-stats" id="teacher-kpis">
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="kpi-total-students">0</div>
+            <div class="mini-stat-lbl">إجمالي الطلبة المسجلين</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="kpi-avg-accuracy">0%</div>
+            <div class="mini-stat-lbl">متوسط الدقة العام</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-val" id="kpi-completed-all">0</div>
+            <div class="mini-stat-lbl">أتمّوا جميع المحطات (11/11)</div>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+          <input type="text" id="teacher-search-input" class="form-input" style="max-width: 340px; min-height: 40px;" placeholder="ابحث بالاسم الرباعي أو الرقم الجامعي..." oninput="renderTeacherTable()">
+          <span id="teacher-status-text" style="font-size: var(--label-size); color: var(--on-surface-variant);"></span>
+        </div>
+
+        <!-- Students Table -->
+        <div class="teacher-table-wrap">
+          <table class="teacher-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>الاسم الرباعي</th>
+                <th>الرقم الجامعي</th>
+                <th>النقاط</th>
+                <th>المحطات المكتملة</th>
+                <th>الدقة الكلية</th>
+                <th>التحدي الشامل</th>
+                <th>الرتبة</th>
+                <th>آخر تحديث</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-students-tbody">
+              <tr><td colspan="9" style="text-align:center; padding: var(--space-lg);">جاري تحميل البيانات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APPLICATION PAGE
+       ===================================================================== -->
+  <div class="page-grid">
+    <!-- Top Student Identity & Teacher Trigger Bar -->
+    <div class="student-bar">
+      <div class="student-info-pill">
+        <span class="badge-emerald" id="display-student-name">طالب زائر</span>
+        <span class="badge-brass" id="display-student-id">الرقم الجامعي: —</span>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="switchStudentAccount()">تغيير الطالب</button>
+      </div>
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-teacher btn-sm" onclick="openTeacherModal()">
+          🔐 لوحة المدرس
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Header -->
+    <header class="hero-header">
+      <div class="kicker-row">
+        <span>مساق رعاية ذوي الاحتياجات الخاصة</span>
+        <span>◆</span>
+        <span>من المحاضرة الأولى إلى الحادية عشرة</span>
+      </div>
+      <h1 class="title">رحلة <em>الإتقان</em> في رعاية ذوي الاحتياجات الخاصة</h1>
+      <p class="hero-lede">
+        لعبة تعليمية تنافسية شاملة لمراجعة مفاهيم التربية الخاصة، رعاية الموهوبين، الإعاقة في ضوء القرآن والسنة، والإعاقات العقلية والسمعية والبصرية والحركية وصعوبات التعلم.
+      </p>
+      <div class="credits-pill">
+        <span>إعداد: أ. محمد حمد</span>
+        <span>◆</span>
+        <span>إشراف: د. شمس بنات</span>
+      </div>
+      <div class="ornament-rule"><span>لوحة التنافس والإنجاز</span></div>
+    </header>
+
+    <!-- Live HUD -->
+    <section class="hud-grid" aria-label="ملخص التقدم والنقاط">
+      <div class="arch-card is-featured">
+        <span class="arch-label">رصيد النقاط</span>
+        <span class="arch-value" id="hud-points">0</span>
+        <span class="arch-caption" id="hud-streak">سلسلة الإجابات: 0</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">المحطات المكتملة</span>
+        <span class="arch-value" id="hud-stations">0 / 11</span>
+        <span class="arch-caption" id="hud-accuracy">الدقة الكلية: 0%</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">شارات الإنجاز</span>
+        <span class="arch-value" id="hud-badges">0 / 11</span>
+        <span class="arch-caption">أكمل كل محطة بنسبة 60%+</span>
+      </div>
+      <div class="arch-card">
+        <span class="arch-label">الرتبة الأكاديمية</span>
+        <span class="arch-value" id="hud-rank" style="font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem);">متدرب مبتدئ</span>
+        <span class="arch-caption" id="hud-next-rank">اجمع 250 نقطة للترقية</span>
+      </div>
+    </section>
+
+    <!-- Master Progress Bar + Controls -->
+    <section class="master-progress-wrap" aria-label="التحكم في اللعب والتقدم">
+      <div class="progress-header-row">
+        <span style="font-weight: 700;" id="progress-label">تقدم المنهج: 0% من المحطات (0 من 57 سؤالاً)</span>
+        <span class="badge-emerald" id="save-status">متزامن سحابياً ✓</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="master-progressbar">
+        <div class="progress-fill" id="master-progress-fill"></div>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <div class="mode-switch" role="group" aria-label="نظام فتح المحطات">
+            <button type="button" class="mode-btn is-active" id="mode-progressive" onclick="setUnlockMode('progressive')">الوضع التدرجي التنافسي</button>
+            <button type="button" class="mode-btn" id="mode-free" onclick="setUnlockMode('free')">فتح كل المحطات للمراجعة</button>
+          </div>
+          <button type="button" class="btn btn-tertiary" id="btn-boss-challenge" onclick="startMasterChallenge()">تحدي المراجعة الشاملة (10 أسئلة)</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-secondary" id="btn-sound" onclick="toggleSound()">المؤثرات الصوتية: مفعّلة</button>
+          <button type="button" class="btn btn-secondary" id="btn-scroll-badges" onclick="scrollToSection('badges-section')">عرض الشارات والنتائج</button>
+          <button type="button" class="btn btn-ghost-danger" id="btn-reset" onclick="handleResetProgress(this)">إعادة تعيين التقدم</button>
+        </div>
+      </div>
+      <div id="global-notice" class="inline-toast" style="display: none;" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Main Workspace: 11 Stations Rail + Active Arena -->
+    <main class="workspace-grid">
+      <aside class="stations-panel" aria-label="خريطة المحطات الإحدى عشرة">
+        <div class="panel-title-row">
+          <h2 class="panel-heading">المحطات الـ 11</h2>
+          <span class="badge-brass" id="unlocked-count-pill">1 متاحة</span>
+        </div>
+        <div class="stations-list" id="stations-list"></div>
+      </aside>
+
+      <section class="arena-panel" id="arena-panel" aria-label="ساحة الاختبار والتحدي"></section>
+    </main>
+
+    <!-- Badges & Station Mastery Chart -->
+    <section class="collection-section" id="badges-section" aria-label="شارات الإنجاز وتحليل الأداء">
+      <div class="panel-title-row">
+        <div>
+          <h2 class="panel-heading">خزانة الشارات وتحليل الإتقان</h2>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            تحصل على شارة كل محطة عند إتمامها بنسبة دقة لا تقل عن <bdi dir="ltr">60%</bdi>. كما يعرض الرسم البياني نسبة إتقانك لكل محطة.
+          </p>
+        </div>
+        <span class="badge-emerald" id="badges-earned-pill">0 من 11 شارة</span>
+      </div>
+
+      <div class="chart-box" id="mastery-chart-box" aria-label="مخطط نسب الإتقان عبر المحطات"></div>
+
+      <div class="badges-grid" id="badges-grid"></div>
+    </section>
+
+    <footer class="footer-note">
+      <strong>منصة «رحلة الإتقان» التفاعلية — مساق رعاية ذوي الاحتياجات الخاصة</strong>
+      <span>إعداد أ. محمد حمد • إشراف د. شمس بنات</span>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================================
+       CLOUD CONFIGURATION (FIREBASE REALTIME DATABASE) & TEACHER CREDENTIALS
+       ========================================================================= */
+    const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
+    const DB_COLLECTION_PATH = "special_ed_course/students";
+    const TEACHER_PASSWORD = "ADMIN2026";
+    const LOCAL_SESSION_KEY = "special_ed_active_student_v1";
+
+    /* =========================================================================
+       CURRICULUM DATA: 11 LECTURE STATIONS & 57 GROUNDED QUESTIONS
+       ========================================================================= */
+    const STATIONS = [
+      {
+        id: 1,
+        title: `مفاهيم وفئات التربية الخاصة`,
+        shortSub: `المحاضرة 1: الفئات الثماني والتمييز بين المصطلحات`,
+        badgeTitle: `حارس المفاهيم`,
+        badgeIcon: `compass`,
+        briefing: [
+          `جوهر التربية الخاصة هو التعليم، وهي برامج فردية منظمة لتنمية قدرات الأفراد غير العاديين إلى أقصى حد ممكن.`,
+          `تبلغ نسبة انتشار ذوي الاحتياجات الخاصة نحو <bdi dir="ltr">3%–10%</bdi> وتشمل المعوقين والموهوبين والمتفوقين معاً.`,
+          `فرّق بدقة بين: الضعف (<bdi dir="ltr">Impairment</bdi>)، ضعف القدرة (<bdi dir="ltr">Disability</bdi>)، الإعاقة (<bdi dir="ltr">Handicap</bdi>)، والحالات الخاصة (<bdi dir="ltr">Exceptionalities</bdi>).`
+        ],
+        questions: [
+          {
+            id: `s1q1`,
+            type: `mcq`,
+            prompt: `على الرغم من تعدد منظورات تعريف التربية الخاصة (القانوني والإداري والاجتماعي)، ما هو «جوهر التربية الخاصة» وروحها بحسب ما أكده الصمادي وآخرون؟`,
+            options: [
+              `الإيواء الكامل في مؤسسات معزولة`,
+              `التعليم وتقديم البرامج التربوية الفردية المكيفة`,
+              `الفحص الطبي وتوزيع المعينات الحسية فقط`,
+              `تطبيق المناهج الجماعية الموحدة لجميع الطلبة`
+            ],
+            correct: 1,
+            explanation: `يؤكد المقرر أن المنظور القانوني أو الإداري أو السياسي لا يلامس روح التربية الخاصة، لأن جوهر التربية الخاصة هو «التعليم» عبر برامج فردية منظمة ومكيفة.`,
+            quote: `«لكن جميع التعريفات السابقة هذه لا تتحدث عن روح التربية الخاصة أو جوهرها، فجوهر التربية الخاصة هو التعليم.» — الفصل الأول`
+          },
+          {
+            id: `s1q2`,
+            type: `tf`,
+            prompt: `من الصواب التربوي تقسيم الأطفال إلى نوعين متباعدين تماماً: «طفل عادي» و«طفل غير عادي»، لأن اختلاف ذوي الاحتياجات الخاصة يفوق تشابههم مع أقرانهم.`,
+            correct: false,
+            explanation: `العبارة خاطئة؛ إذ ينبّه المقرر إلى خطأ هذا الاعتقاد، ويؤكد أن الطلبة ذوي الاحتياجات الخاصة يشبهون الطلبة العاديين أكثر من اختلافهم عنهم، لكن درجة اختلافهم تستوجب برامج فردية.`,
+            quote: `«من الخطأ الاعتقاد بأن هناك نوعين من الأطفال طفل عادي وطفل غير عادي، بل إن الطلبة ذوي الاحتياجات الخاصة يشبهون الطلبة العاديين أكثر من اختلافهم عنهم.» — الفصل الأول`
+          },
+          {
+            id: `s1q3`,
+            type: `match`,
+            prompt: `طابق كل مصطلح من مصطلحات التربية الخاصة بتعريفه الدقيق الوارد في الفصل الأول:`,
+            pairs: [
+              { id: `p1`, term: `الضعف (Impairment)`, def: `محدودية الوظيفة وبخاصة الحالات التي تُعزى للعجز الحسي كالضعف السمعي أو البصري.` },
+              { id: `p2`, term: `ضعف القدرة (Disability)`, def: `تشوه جسدي أو مشكلة خطيرة في التعلم أو التكيف الاجتماعي نتيجة وجود الضعف.` },
+              { id: `p3`, term: `الإعاقة (Handicap)`, def: `مصطلح يُستخدم للإشارة إلى المشكلات في التعلم أو السلوك الاجتماعي كالاضطراب اللغوي أو التعلمي.` },
+              { id: `p4`, term: `الحالات الخاصة (Exceptionalities)`, def: `مصطلح أوسع يشمل المنخفض أدائهم (المعوقين) والمرتفع أدائهم (الموهوبين والمتفوقين).` }
+            ],
+            explanation: `التفريق المصطلحي دقيق: الضعف يشير لمحدودية الوظيفة الحسية غالباً، وضعف القدرة للأثر الجسدي أو التكيفي، والإعاقة لمشكلات التعلم والسلوك الاجتماعي، والحالات الخاصة تضم الطرفين معاً.`,
+            quote: `«الحالات الخاصة Exceptionalities: أوسع من المصطلحات السابقة حيث لا يقتصر على المعوقين وإنما يشتمل على الموهوبين والمتفوقين.» — الفصل الأول`
+          },
+          {
+            id: `s1q4`,
+            type: `mcq`,
+            prompt: `كم تُقدّر نسبة انتشار ذوي الاحتياجات الخاصة في المجتمعات عموماً كما ورد في مقدمة الكتاب؟`,
+            options: [
+              `أقل من 1% في جميع الدول`,
+              `لا تقل عن 3% وقد ترتفع إلى 10% وتختلف باختلاف نوع الإعاقة`,
+              `بين 20% و30% من السكان`,
+              `نسبة ثابتة مقدارها 5% لا تتغير`
+            ],
+            correct: 1,
+            explanation: `تشير مقدمة الكتاب إلى أن هذه الفئات تشكل نسبة لا يُستهان بها في كل مجتمع، وتُقدّر بنسبة لا تقل عن 3% وقد تصل إلى 10%.`,
+            quote: `«وتقدر نسب انتشارهم بنسبة لا تقل عن 3% وقد ترتفع إلى 10%، علماً بأن هذه النسب تختلف باختلاف نوع الإعاقة.» — مقدمة الكتاب`
+          },
+          {
+            id: `s1q5`,
+            type: `tf`,
+            prompt: `تنطوي تحت مظلة التربية الخاصة وفئات الأطفال غير العاديين فئة «الموهبة والتفوق» إلى جانب الإعاقات الحسية والعقلية والحركية وصعوبات التعلم.`,
+            correct: true,
+            explanation: `صحيح؛ التربية الخاصة تعنى بكلتا المجموعتين (المعوقين والمتفوقين/الموهوبين)، لأن لدى المتفوقين أيضاً حاجات تعليمية لا تلبيها المدرسة العادية بالطرق التقليدية.`,
+            quote: `«يمكن التنويه إلى وجود ثماني فئات من الأفراد غير العاديين تنطوي تحت مظلة التربية الخاصة ومنها: الموهبة والتفوق.» — الفصل الأول`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `أهداف واستراتيجيات التربية الخاصة`,
+        shortSub: `المحاضرة 2: الأهداف الخمسة وأشكال الدمج والهرم التطوري`,
+        badgeTitle: `مهندس الدمج`,
+        badgeIcon: `layers`,
+        briefing: [
+          `تسعى التربية الخاصة إلى 5 أهداف رئيسية: التشخيص، إعداد البرامج، طرائق التدريس الفردية (<bdi dir="ltr">IEP</bdi>)، الوسائل التقنية الخاصة، وبرامج الوقاية.`,
+          `تتدرج برامج التربية الخاصة هرمياً من العزل الكامل (الإقامة الكاملة) صعوداً نحو الدمج الاجتماعي (<bdi dir="ltr">Normalization</bdi>).`,
+          `الاستراتيجيات الأساسية: الشمول، اللامركزية، سهولة الوصول، أشكال الدمج، التنسيق، الواقعية، التكاملية، وتوفر المهنيين.`
+        ],
+        questions: [
+          {
+            id: `s2q1`,
+            type: `mcq`,
+            prompt: `أيّ من الفروق الآتية يميّز «التربية الخاصة» عن «التربية العامة» في المنهج والوسائل التعليمية؟`,
+            options: [
+              `تعتمد التربية الخاصة منهاجاً موحداً وطرائق تدريس جمعية`,
+              `تتبنى التربية الخاصة منهاجاً لكل فئة تُشتق منه أهداف فردية ووسائل كجهاز الأوبتكون والخريطة المجسمة`,
+              `تستخدم التربية الخاصة الوسائل العامة نفسها دون تكييف`,
+              `لا تهتم التربية الخاصة بتنمية قدرات الفرد بل بالرعاية الطبية فقط`
+            ],
+            correct: 1,
+            explanation: `التربية العامة تعتمد منهاجاً موحداً وتدريساً جمعياً، بينما تتبنى التربية الخاصة منهاجاً لكل فئة تُشتق منه الخطة التربوية الفردية (IEP) وتدريساً فردياً ووسائل خاصة كالأوبتكون للمكفوفين.`,
+            quote: `«تتبنى التربية الخاصة منهاجاً لكل فئة تُشتق منه الأهداف التربوية الفردية، وتتبنى طريقة التعليم الفردي ووسائل خاصة كجهاز الأوبتكون.» — جدول المقارنة، الفصل الأول`
+          },
+          {
+            id: `s2q2`,
+            type: `match`,
+            prompt: `طابق كل شكل من أشكال الدمج في استراتيجيات التربية الخاصة بمفهومه الصحيح:`,
+            pairs: [
+              { id: `m1`, term: `الدمج الوظيفي`, def: `تقليل الفروق الوظيفية عبر مشاركة ذوي الاحتياجات مع أقرانهم في الموسيقى والفن والتربية الرياضية.` },
+              { id: `m2`, term: `الدمج المكاني`, def: `تخصيص صف خاص لذوي الاحتياجات الخاصة ملحق داخل مبنى المدرسة العادية.` },
+              { id: `m3`, term: `الدمج الأكاديمي`, def: `وضع الطفل غير العادي في الصف العادي لبعض الوقت وفي بعض المواد بشرط استفادته منه.` },
+              { id: `m4`, term: `الدمج الاجتماعي`, def: `الدمج في مجال العمل وتوفير السكن المستقل في الأحياء العادية وتقليل المسافة الاجتماعية.` }
+            ],
+            explanation: `تتدرج أشكال الدمج من الوجود المكاني في صف خاص، ثم الوظيفي في الأنشطة، فالأكاديمي في الحصص الدراسية، وصولاً إلى الدمج الاجتماعي الشامل في العمل والسكن.`,
+            quote: `«الدمج الاجتماعي: يتمثل في جانبين رئيسين: الدمج في مجال العمل كأفراد منتجين، والدمج السكني في الأحياء العادية.» — الفصل الأول`
+          },
+          {
+            id: `s2q3`,
+            type: `mcq`,
+            prompt: `ما الترتيب التصاعدي الصحيح للتنظيم الهرمي لتطور برامج التربية الخاصة (من الأقدم نحو الأحدث)؟`,
+            options: [
+              `الدمج الاجتماعي ← الدمج الأكاديمي ← الصفوف الملحقة ← الإقامة الكاملة`,
+              `مراكز الإقامة الكاملة ← المراكز النهارية ← الصفوف الخاصة الملحقة ← الدمج الأكاديمي ← الدمج الاجتماعي`,
+              `المراكز النهارية ← الإقامة الكاملة ← الدمج الاجتماعي ← الدمج الأكاديمي`,
+              `الصفوف الخاصة الملحقة ← المراكز النهارية ← الإقامة الكاملة ← الدمج الوظيفي`
+            ],
+            correct: 1,
+            explanation: `بدأت البرامج تاريخياً بمراكز الإقامة الكاملة المعزولة، ثم تطورت إلى المراكز النهارية، ثم الصفوف الخاصة بالمدرسة العادية، فالدمج الأكاديمي، وأخيراً الدمج الاجتماعي.`,
+            quote: `«التنظيم الهرمي لبرامج التربية الخاصة: مراكز الإقامة الكاملة، مراكز التربية الخاصة النهارية، الصفوف الخاصة الملحقة، الدمج الأكاديمي، الدمج الاجتماعي.» — الفصل الأول`
+          },
+          {
+            id: `s2q4`,
+            type: `tf`,
+            prompt: `تقضي استراتيجية «المركزية» في التربية الخاصة بحصر جميع الإدارات في المقر الرئيسي للعاصمة لضمان توحيد القرارات.`,
+            correct: false,
+            explanation: `خطأ؛ إحدى الاستراتيجيات الأساسية للتربية الخاصة هي «اللامركزية»، أي توزيع إدارات التربية الخاصة وخدماتها على مختلف المناطق وعدم اقتصارها على الإدارات المركزية.`,
+            quote: `«اللامركزية: أي أن تصبح إدارات التربية الخاصة موزعة على مختلف المناطق، وألا تقتصر على الإدارات المركزية.» — الفصل الأول`
+          },
+          {
+            id: `s2q5`,
+            type: `mcq`,
+            prompt: `أيّ استراتيجية تعني النظر إلى الشخص المعوق بوصفه كائناً متكاملاً له جوانب قوة واحتياجات متعددة، لا مجرد النظر إلى جوانب العجز والنقص فيه؟`,
+            options: [
+              `الواقعية`,
+              `التكاملية`,
+              `التنسيق`,
+              `الدمج المكاني`
+            ],
+            correct: 1,
+            explanation: `استراتيجية «التكاملية» تنظر إلى الإنسان المعوق ككائن متكامل في جوانبه الجسمية والنفسية والاجتماعية، بدلاً من حصره في زاوية العجز.`,
+            quote: `«التكاملية: تعني نظرتها إلى الشخص المعوق ككائن متكامل، وليس إلى جوانب العجز أو النقص فيه.» — الفصل الأول`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `الاهتمامات والخدمات في فلسطين والدولياً`,
+        shortSub: `المحاضرة 3: التعليم الجامع، بطاقة المعوق، والقرارات الدولية`,
+        badgeTitle: `سفير الحقوق`,
+        badgeIcon: `landmark`,
+        briefing: [
+          `تبنّت وزارة التربية والتعليم برنامج «التعليم الجامع» منذ 1997م تحت شعار «مدرسة لا تستثني أحداً» استناداً لقانون حقوق المعوقين رقم 4 لسنة 1999م.`,
+          `تُصدر وزارة الشؤون الاجتماعية «بطاقة المعوق» التي تكفل التأهيل والإعفاء الجمركي للأجهزة والحماية من العنف والاستغلال.`,
+          `دولياً: إعلان حقوق الطفل (1959)، مؤتمر جنيف (1960)، وقرار حقوق المعاقين رقم <bdi dir="ltr">30/3447</bdi>.`
+        ],
+        questions: [
+          {
+            id: `s3q1`,
+            type: `mcq`,
+            prompt: `ما المقصود بمفهوم برنامج «التعليم الجامع» الذي تبنته وزارة التربية والتعليم الفلسطينية منذ عام 1997م؟`,
+            options: [
+              `جمع جميع الإعاقات في مدرسة داخلية واحدة`,
+              `مدرسة لا تستثني أحداً من الطلبة وتتيح فرصاً متكافئة للدمج`,
+              `تدريس الطلبة المعوقين في منازلهم عبر الإنترنت`,
+              `الاقتصار على تدريب المعوقين مهنياً بعد المرحلة الثانوية`
+            ],
+            correct: 1,
+            explanation: `عرّفت الوزارة التعليم الجامع بأنه «مدرسة لا تستثني أحداً من الطلبة» تطبيقاً للمادة 10 من قانون حقوق المعوقين الفلسطيني رقم 4 لسنة 1999م.`,
+            quote: `«وقد تبنت الوزارة برنامج التعليم الجامع الذي يعني "مدرسة لا تستثني أحداً من الطلبة" منذ عام 1997م.» — الفصل الأول`
+          },
+          {
+            id: `s3q2`,
+            type: `tf`,
+            prompt: `تسمح نشرات وزارة التربية والتعليم بدمج جميع الطلبة المعوقين في المدارس الحكومية والخاصة، مع استثناء حالات الإعاقة السمعية والعقلية والحركية الشديدة لحاجتها إلى تعليم فردي أكثر تخصصية.`,
+            correct: true,
+            explanation: `صحيح؛ لأن الحالات الشديدة جداً تعتمد على التعليم الفردي المكثف والأدوات التخصصية التي يصعب توفيرها داخل الصف العادي العام.`,
+            quote: `«بالسماح لدمج جميع الطلبة والأطفال المعوقين ماعدا شديدي الإعاقة السمعية والعقلية والحركية وذلك لاحتياجهم الشديد إلى تعليم أكثر تخصصية يعتمد على التعليم الفردي.» — الفصل الأول`
+          },
+          {
+            id: `s3q3`,
+            type: `match`,
+            prompt: `طابق كل خدمة أو تشريع في الرعاية المحلية والدولية بمضمونه الدقيق:`,
+            pairs: [
+              { id: `p1`, term: `بطاقة المعوق (الإعفاء الجمركي)`, def: `إعفاء الكراسي المتحركة والسماعات الطبية والنظارات وأجهزة العلاج الوظيفي من الجمارك والضرائب.` },
+              { id: `p2`, term: `المشاغل المحمية`, def: `مراكز مرخصة لتأهيل وتشغيل المعوقين تحت رقابة وزارة الشؤون الاجتماعية لحمايتهم من الاستغلال.` },
+              { id: `p3`, term: `تكييف المناهج لضعاف البصر والمكفوفين`, def: `طباعة الكتب المدرسية بلغة برايل مجاناً وتصوير الكتب والامتحانات على ورق A3 لضعاف البصر.` },
+              { id: `p4`, term: `المادة الخامسة من إعلان 1959م`, def: `نص دولي للأمم المتحدة يوجب معاملة الطفل العاجز جسمياً أو عقلياً أو اجتماعياً معاملة خاصة وتعليمه.` }
+            ],
+            explanation: `تكفل بطاقة المعوق ولوائح قانون 1999م الإعفاءات والحماية والمواءمة التعليمية، وتنسجم مع إعلان الأمم المتحدة لحقوق الطفل (20 نوفمبر 1959م).`,
+            quote: `«تعفى من الرسوم والجمارك والضرائب جميع الأجهزة والوسائل التعليمية وجميع الأجهزة الطبية والأدوية والوسائل المساعدة.» — الفصل الأول`
+          },
+          {
+            id: `s3q4`,
+            type: `mcq`,
+            prompt: `في إحصائية حصر الطلبة ذوي الاحتياجات الخاصة بمدارس محافظات غزة (2010/2011م - إجمالي 2859 حالة)، أيّ فئة شكّلت العدد الأكبر من الحالات؟`,
+            options: [
+              `متلازمة داون (26 حالة)`,
+              `الإعاقة السمعية (506 حالات)`,
+              `اضطرابات النطق (1054 حالة)`,
+              `الإعاقة البصرية (692 حالة)`
+            ],
+            correct: 2,
+            explanation: `تُظهر جداول الحصر أن اضطرابات النطق بلغت 1054 حالة، تلتها الإعاقة البصرية (692)، فالحركية (581)، فالسمعية (506)، فمتلازمة داون (26).`,
+            quote: `«المجموع الكلي: 2859 حالة؛ اضطرابات نطق 1054، إعاقة بصرية 692، حركية 581، سمعية 506، متلازمة داون 26.» — جدول الحصر، الفصل الأول`
+          },
+          {
+            id: `s3q5`,
+            type: `tf`,
+            prompt: `تلتزم وزارة التربية والتعليم بموجب المادة (12) من اللائحة التنفيذية لقانون المعوقين بطرح موضوع الشخص المعوق في صلب منهاج التربية المدنية من الصف الثاني وحتى التاسع الأساسي.`,
+            correct: true,
+            explanation: `صحيح؛ وقد وضعت الوزارة دروساً ونقاط نقاش في ستة مواقع من كتب التربية المدنية لتعزيز الوعي وتقبل المعاقين في المدارس.`,
+            quote: `«وذلك بوضع دروس كاملة ونقاط خاصة للنقاش في ستة مواقع من كتب التربية المدنية من الصف الثاني الأساسي وحتى الصف التاسع الأساسي.» — الفصل الأول`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `الطفل الموهوب والمتفوق`,
+        shortSub: `المحاضرة 4: نموذج رينزولي، القياس الكمي، وخصائص الموهوبين`,
+        badgeTitle: `كاشف المواهب`,
+        badgeIcon: `sparkles`,
+        briefing: [
+          `الموهبة لغة من «وَهَبَ» أي العطية بلا مقابل، وكمياً تقع في أعلى <bdi dir="ltr">3%–5%</bdi> من منحنى التوزيع الاعتدالي (<bdi dir="ltr">IQ ≥ 130</bdi> على مقياس ستانفورد-بينيه).`,
+          `نموذج رينزولي التفاعلي: الموهبة = قدرات عامة فوق المتوسط + التزام بالمهمة (دافعية) + إبداعية.`,
+          `تتوزع خصائص الموهوبين إلى: سلوكية، معرفية، انفعالية، اجتماعية، وإبداعية.`
+        ],
+        questions: [
+          {
+            id: `s4q1`,
+            type: `mcq`,
+            prompt: `وفقاً لتعريف «رينزولي» المشهور (التعريفات التربوية المركبة)، من أيّ ثلاث مجموعات من السمات الإنسانية يتألف التفوق والموهبة؟`,
+            options: [
+              `الذكاء اللغوي + اللياقة البدنية + المستوى الاقتصادي`,
+              `قدرات عامة فوق المتوسط + مستويات عالية من الالتزام بالمهمة (الدافعية) + مستويات عالية من الإبداعية`,
+              `الهدوء الانفعالي + حفظ المقرر الدراسي + الطاعة المطلقة`,
+              `السرعة الحركية + التفوق الرياضي + عمر زمني متقدم`
+            ],
+            correct: 1,
+            explanation: `يؤكد نموذج رينزولي الثلاثي أن الموهبة ليست مجرد ذكاء مرتفع فقط، بل تتطلب تفاعل القدرات فوق المتوسط مع الدافعية العالية (الالتزام بالمهمة) والإبداعية.`,
+            quote: `«تتألف الموهبة والتفوق من تفاعل ثلاث مجموعات من السمات الإنسانية، وهي قدرات عامة فوق المتوسط، مستويات عالية من الالتزام بالمهمة (الدافعية)، ومستويات عالية من الإبداعية.» — الفصل الثاني`
+          },
+          {
+            id: `s4q2`,
+            type: `tf`,
+            prompt: `وفق الدلالة الكمية لمنحنى التوزيع الاعتدالي (اتجاه تيرمان)، يُعد الطفل موهوباً إذا كانت نسبة ذكائه 130 فأكثر على مقياس ستانفورد-بينيه أو وقع ضمن أعلى 5% من المجتمع.`,
+            correct: true,
+            explanation: `صحيح؛ كان تيرمان أول من اعتمد الدلالة الكمية ونسبة الذكاء (130 فأكثر) لتحديد المتفوقين عقلياً في قمة المنحنى الاعتدالي.`,
+            quote: `«الطالب الموهوب هو كل من كانت نسبة ذكائه مقاساً بمقياس ستانفورد-بينيه للذكاء 130 فأكثر، أو هو كل من يقع ضمن أعلى 5%.» — الفصل الثاني`
+          },
+          {
+            id: `s4q3`,
+            type: `match`,
+            prompt: `صنّف كل سلوك من سلوكيات الأطفال الموهوبين ضمن مجال الخصائص الصحيح (وفق تتل وبيكر وعبد العزيز):`,
+            pairs: [
+              { id: `p1`, term: `الخصائص السلوكية`, def: `محب للاستطلاع، ميال لعدم قبول الإجابات السطحية، وحساس شديد التأثر بالظلم.` },
+              { id: `p2`, term: `الخصائص المعرفية`, def: `سرعة الاستيعاب، التفكير المتشعب، والقدرة المبكرة على تأجيل الإغلاق وتجنب الأحكام المتسرعة.` },
+              { id: `p3`, term: `الخصائص الانفعالية`, def: `الكمالية أو النزوع نحو الكمال، عمق العواطف، وشدة الوعي الذاتي والشعور بالاختلاف.` },
+              { id: `p4`, term: `الخصائص الاجتماعية`, def: `واثق بنفسه ومستقل، ينظم ويقود نشاطات الجماعة، ويبني علاقات جيدة مع الأكبر سناً.` }
+            ],
+            explanation: `تظهر خصائص الموهوبين في أبعاد متكاملة: معرفية في معالجة المعلومات، وانفعالية كالكمالية والعدالة، وسلوكية كرفض السطحية، واجتماعية في القيادة والاستقلال.`,
+            quote: `«هذه الصفات والخصائص لا تظهر كلها مجتمعة في الموهوب، وعلى الوالدين والمعلمين ملاحظتها وتعزيزها.» — الفصل الثاني`
+          },
+          {
+            id: `s4q4`,
+            type: `mcq`,
+            prompt: `أيّ المصطلحات الآتية يُعرّف بأنه «القدرة على تجنب الأنظمة المألوفة والطرائق التقليدية في التفكير مع إنتاج أصيل جديد وغير شائع»؟`,
+            options: [
+              `التحصيل المدرسي`,
+              `الإبداع`,
+              `التسريع الأكاديمي`,
+              `المساواة الشكلية`
+            ],
+            correct: 1,
+            explanation: `الإبداع (Creativity) يرتكز على الأصالة والابتعاد عن القوالب التقليدية لتوليد حلول جديدة ومبتكرة، ويمر بمواقف التفسير والتنبؤ والابتكار.`,
+            quote: `«هو القدرة على تجنب الأنظمة المألوفة والطرائق التقليدية في التفكير مع إنتاج أصيل جديد وغير شائع.» — الفصل الثاني`
+          },
+          {
+            id: `s4q5`,
+            type: `tf`,
+            prompt: `في قصة الطفلة الموهوبة «مريم» الواردة في المقرر (عمرها العقلي 8 سنوات و5 أشهر وذكاؤها 160)، تم قبولها فوراً في الصف الأول الأساسي الحكومي رغم صغر سنها الزمني.`,
+            correct: false,
+            explanation: `خطأ؛ لم تُقبل مريم في الصف الأول الأساسي في البداية لعدم بلوغها السن القانونية لدخول المدرسة، ولم تلتحق إلا بعد بلوغ السن القانونية في إحدى المدارس الخاصة.`,
+            quote: `«لم تقبل مريم في الصف الأول الأساسي لعدم بلوغها السن القانونية لدخول المدرسة وبعد بلوغها السن القانونية التحقت بالصف الأول الأساسي في إحدى المدارس الخاصة.» — الفصل الثاني`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `أساليب رعاية الموهوبين ومعلم الموهوبين`,
+        shortSub: `المحاضرة 5: التسريع، الإثراء، الإرشاد، وخصائص المعلم الناجح`,
+        badgeTitle: `راعي الإبداع`,
+        badgeIcon: `award`,
+        briefing: [
+          `ترتكز برامج رعاية الموهوبين على ثلاث ركائز: التسريع الأكاديمي، الإثراء التربوي، والإرشاد النفسي والأكاديمي والمهني.`,
+          `يعاني الموهوبون داخل المدرسة العادية من قلة التحدي، الضجر من أسلوب المحاضرة، والروتين.`,
+          `معلم الموهوبين الناجح ديمقراطي يرشد ولا يجبر، يكافئ الإبداع فوراً، ويثير العمليات العقلية العليا.`
+        ],
+        questions: [
+          {
+            id: `s5q1`,
+            type: `match`,
+            prompt: `طابق كل أسلوب أو مبادرة لرعاية الموهوبين بأمثلتها التطبيقية الصحيحة:`,
+            pairs: [
+              { id: `p1`, term: `التسريع الأكاديمي`, def: `القبول المبكر، الترفيع الاستثنائي، تكثيف المنهاج، والدراسة المتزامنة في الثانوية والجامعة.` },
+              { id: `p2`, term: `الإثراء التربوي`, def: `مراكز التعلم وقاعات المصادر، التلمذة على أيدي متخصصين، والرحلات العلمية الميدانية.` },
+              { id: `p3`, term: `الإرشاد النفسي والمهني`, def: `معالجة الكمالية والانطوائية، إدارة الوقت، وبناء قاعدة معلومات للجامعات والمنح.` },
+              { id: `p4`, term: `مشروع علماء المستقبل`, def: `برنامج رعاية مبدعي الحاسوب بالصف العاشر بين وزارة التربية والكلية الجامعية للعلوم التطبيقية بغزة.` }
+            ],
+            explanation: `يختصر التسريع المدة الزمنية، بينما يعمّق الإثراء الخبرات التعليمية، ويعالج الإرشاد التحديات النفسية والمهنية؛ ويمثل «علماء المستقبل» نموذجاً محلياً للشراكة الجامعية.`,
+            quote: `«تصنف هذه الخبرات التربوية في ثلاث أنواع رئيسية وهي: التسريع الأكاديمي، الإثراء التربوي، والإرشاد.» — الفصل الثاني`
+          },
+          {
+            id: `s5q2`,
+            type: `mcq`,
+            prompt: `ما السبب الرئيس لشعور الطلبة الموهوبين بالضجر ونفاذ الصبر داخل الصف العادي وفق الفصل الثاني؟`,
+            options: [
+              `كثرة الرحلات العلمية الميدانية`,
+              `وضع الموهوب موضع المتلقي معظم الوقت مع سيادة أسلوب المحاضرة وروتين البرنامج المدرسي`,
+              `وجود اختبارات ذكاء أسبوعية`,
+              `تنوع استراتيجيات التدريس الموجهة للموهوب`
+            ],
+            correct: 1,
+            explanation: `أسلوب التلقين والمحاضرة وغياب التحدي والروتين المدرسي تحرم الموهوب من استثمار طاقاته فتسبب له الضجر ونفاذ الصبر.`,
+            quote: `«الضجر ونفاذ الصبر الناجم عن وضع الموهوب موضع المتلقي معظم الوقت، حيث يسود أسلوب المحاضرة لدى معظم المدرسين.» — الفصل الثاني`
+          },
+          {
+            id: `s5q3`,
+            type: `tf`,
+            prompt: `من الخصائص التعليمية والشخصية للمعلم الناجح للموهوبين حسب (بيشوب 2011) أن يرشد الطلاب ولا يجبرهم (ديمقراطياً)، وأن يكافئ العمل المبدع فوراً.`,
+            correct: true,
+            explanation: `صحيح؛ يجمع معلم الموهوبين الناجح بين المرونة وتقدير الفروق الفردية وإثارة المستويات العليا للتفكير ومكافأة الإبداع فوراً.`,
+            quote: `«يرشد ولا يجبر ولا يضغط ويكون ديمقراطياً... يثير العمليات العقلية العليا... يكافئ العمل المبدع فوراً.» — الفصل الثاني`
+          },
+          {
+            id: `s5q4`,
+            type: `mcq`,
+            prompt: `الطفل «رياض» (الذي بلغت نسبة ذكائه 160 وسُمح له بالترفيع الاستثنائي مرتين في المرحلة الابتدائية وحافظ على الترتيب الأول) يمثل نموذجاً لأي أسلوب رعاية؟`,
+            options: [
+              `العلاج الوظيفي`,
+              `التسريع الأكاديمي`,
+              `الإرشاد السكني`,
+              `الدمج المكاني`
+            ],
+            correct: 1,
+            explanation: `الترفيع الاستثنائي أو النقل لصف أعلى هو إحدى صور التسريع الأكاديمي لتلبية سرعة النمو العقلي لدى الطفل الموهوب.`,
+            quote: `«سمح له تحت الإلحاح الشديد من والده وإدارة مدرسته بالترفيع الاستثنائي أو التسريع الأكاديمي مرتين قبل أن ينهي المرحلة الابتدائية.» — الفصل الثاني`
+          },
+          {
+            id: `s5q5`,
+            type: `tf`,
+            prompt: `تقتصر مسؤولية الاكتشاف المبكر للأطفال الموهوبين على الأخصائي النفسي فقط لأن أولياء الأمور والمعلمين لا يملكون أدوات قياس مقننة.`,
+            correct: false,
+            explanation: `خطأ؛ الاكتشاف المبكر للموهوب يتطلب تضافر جهود ثلاثة أطراف معاً: ولي الأمر (بالملاحظة اليومية)، والمعلم (عبر الأسئلة الذكية والتحصيل)، والأخصائي النفسي (بالاختبارات).`,
+            quote: `«المسؤولون عن الاكتشاف المبكر: ولي الأمر - المعلم - الأخصائي الاجتماعي/النفسي.» — الفصل الثاني`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `الإعاقة في ضوء القرآن والسنة`,
+        shortSub: `المحاضرة 6: تحريم السخرية، نصرة النبي ﷺ، وعباقرة الإسلام`,
+        badgeTitle: `حافظ الأثر`,
+        badgeIcon: `moon`,
+        briefing: [
+          `نزل القرآن الكريم رحمة بذوي الاحتياجات الخاصة لإبطال مقاطعة الجاهلية لهم: ﴿لَيْسَ عَلَى الأَعْمَى حَرَجٌ...﴾، وتحريم السخرية منهم في سورة الحجرات.`,
+          `الحديث القدسي: «من سلبت كريمتيه (أي عينيه) أثبته عليهما الجنة».`,
+          `قدّم التاريخ الإسلامي عباقرة أبدعوا رغم الإعاقة كابن أم مكتوم وابن عباس وطلحة ومعاذ بن جبل وعمرو بن الجموح والوليد بن عبد الملك.`
+        ],
+        questions: [
+          {
+            id: `s6q1`,
+            type: `mcq`,
+            prompt: `نزلت الآية الكريمة: ﴿لَيْسَ عَلَى الأَعْمَى حَرَجٌ وَلا عَلَى الأَعْرَجِ حَرَجٌ وَلا عَلَى الْمَرِيضِ حَرَجٌ...﴾ [النور: 61] لتحرير ذوي الإعاقات من ممارسة جاهلية في المدينة تمثلت في:`,
+            options: [
+              `منعهم من تعلم القراءة والكتابة`,
+              `مقاطعتهم في الطعام وعزلهم عن الاختلاط بالناس والزواج`,
+              `فرض ضرائب مضاعفة عليهم`,
+              `تعيينهم في حراسة الأسوار ليلاً`
+            ],
+            correct: 1,
+            explanation: `كان المجتمع الجاهلي يقاطع ذوي الإعاقات ويعزلهم ولا يخالطهم في طعامهم، فأنزل الله الآية رحمة ومواساة نفسية واجتماعية لهم لإدماجهم في الحياة الطبيعية.`,
+            quote: `«فقد كان أهل المدينة لا يخالطهم في طعامهم أعرج ولا أعمى ولا مريض... وهكذا نزل القرآن رحمة لذوي الاحتياجات الخاصة.» — الفصل الثالث`
+          },
+          {
+            id: `s6q2`,
+            type: `tf`,
+            prompt: `جاء تحريم السخرية واللمز والتنابز بالألقاب في سورة الحجرات (آية 11) ليحمي أصحاب الإعاقات من نار الإقصاء والشماتة التي تحول المجتمع في وجدانهم إلى دار غربة واضطهاد.`,
+            correct: true,
+            explanation: `صحيح؛ استهل الكتاب نفسه بهذه الآية الكريمة وأفرد لها مبحثاً في الفصل الثالث تأكيداً على حفظ كرامة ذوي الاحتياجات الخاصة.`,
+            quote: `«فجاء الشرع الإسلامي السمح ليحرم السخرية من الناس عامة، ومن أصحاب الإعاقات بشكل خاص.» — الفصل الثالث`
+          },
+          {
+            id: `s6q3`,
+            type: `match`,
+            prompt: `طابق كل شخصية إسلامية عبقرية من ذوي الإعاقات بسيرتها وفضلها كما وردت في الفصل الثالث:`,
+            pairs: [
+              { id: `p1`, term: `عبد الله بن أم مكتوم`, def: `كفيف شارك في الدعوة وحفظ القرآن وكان يؤذن للصلاة مع بلال بن رباح.` },
+              { id: `p2`, term: `عبد الله بن عباس`, def: `ترجمان القرآن وحبر الأمة الذي فقد بصره في الكبر وقال: في لساني وسمعي نور قلبي.` },
+              { id: `p3`, term: `طلحة بن عبيد الله`, def: `أُصيبت ذراعه بعجز دائم في غزوة أحد فلقّبه النبي ﷺ بالشهيد يمشي على رجليه.` },
+              { id: `p4`, term: `عمرو بن الجموح`, def: `عانى من عرج شديد في إحدى ساقيه ورآه النبي ﷺ يطأ في الجنة بعرجته.` }
+            ],
+            explanation: `ضرب الصحابة الكرام أروع الأمثلة في تجاوز الإعاقة الحسية والحركية بالعطاء العلمي والدعوي والجهادي، ونالوا تكريم النبي ﷺ وبشارته.`,
+            quote: `«حفل التاريخ الإسلامي بصفحات مضيئة لشخصيات عبقرية ابتليت بالإعاقة، لكنها أبدعت وتميزت.» — الفصل الثالث`
+          },
+          {
+            id: `s6q4`,
+            type: `mcq`,
+            prompt: `من هو الخليفة الذي أنشأ عام <bdi dir="ltr">707</bdi>م أول مؤسسة متخصصة في رعاية ذوي الاحتياجات الخاصة، ووظف فيها الأطباء والخدم، وفرض لهم راتباً دورياً قائلاً «لا تسألوا الناس»؟`,
+            options: [
+              `هارون الرشيد`,
+              `الوليد بن عبد الملك`,
+              `المأمون`,
+              `صلاح الدين الأيوبي`
+            ],
+            correct: 1,
+            explanation: `الوليد بن عبد الملك هو صاحب فكرة إنشاء مراكز رعاية متخصصة عام 707م وأغناهم عن سؤال الناس، وسار على نهج عمر بن عبد العزيز الذي عين موظفاً يقود كل كفيف.`,
+            quote: `«وسار الخليفة الأموي الوليد بن عبدالملك على نفس النهج، فأنشأ عام 707م مؤسسة متخصصة في رعايتهم... وقال لهم: لا تسألوا الناس.» — الفصل الثالث`
+          },
+          {
+            id: `s6q5`,
+            type: `tf`,
+            prompt: `كان الصحابي الجليل معاذ بن جبل أعرجَ، ومع ذلك قال فيه النبي ﷺ: «معاذ بن جبل إمام العلماء يوم القيامة»، وقد تمنّى عمر بن الخطاب توليته الخلافة لو كان حياً.`,
+            correct: true,
+            explanation: `صحيح؛ فالإعاقة الحركية لم تمنع معاذ بن جبل رضي الله عنه من بلوغ إمامة العلماء بذكائه وعلمه وحسن خلقه.`,
+            quote: `«معاذ بن جبل: إمام العلماء الأعرج... سمعت النبي ﷺ يقول: معاذ بن جبل إمام العلماء يوم القيامة، وقد كان أعرج.» — الفصل الثالث`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `حقوق الطفل المعوق ومسؤولية المجتمع الإسلامي`,
+        shortSub: `المحاضرة 7: مبدأ الجسد الواحد، بيت المال، والمنع من التسوّل`,
+        badgeTitle: `نصير الكرامة`,
+        badgeIcon: `shield`,
+        briefing: [
+          `من حقوق الطفل المعوق في الإسلام: الكفالة الشاملة (مبدأ الجسد الواحد)، التعاون على البر، الإنفاق، واستثناؤه من بعض الأحكام الشرعية.`,
+          `المتطلبات التربوية: تصحيح النظرة السلبية، العلاج المبكر وتوفير البدائل، التعليم والتشغيل الكريم، وإلزام المؤسسات باستيعاب نسبة عمل مناسبة.`,
+          `مسؤولية الدولة وولي الأمر (البورنو 2009): الرفق والتخفيف، منع التسوّل، وفرض رواتب من بيت المال كافلاً لمن لا كافل له.`
+        ],
+        questions: [
+          {
+            id: `s7q1`,
+            type: `mcq`,
+            prompt: `ما الإجراء المالي والاجتماعي الذي يفرضه الفقه الإسلامي على الدولة (بيت المال) لحماية ذوي الحاجات الخاصة من ذل السؤال؟`,
+            options: [
+              `تشجيعهم على جمع الصدقات بأنفسهم في الأسواق`,
+              `منع تسوّلهم وفرض راتب دوري لذوي العاهات في بيت المال، فالدولة المسلمة كافل من لا كافل له`,
+              `الاكتفاء بدعائهم دون تخصيص مالي`,
+              `حصر الدعم المالي في المناسبات السنوية فقط`
+            ],
+            correct: 1,
+            explanation: `تقع على ولي الأمر والدولة المسلمة مسؤولية صون كرامة المعوق بمنع التسوّل وإدخالهم ضمن مستحقات بيت مال الدولة برواتب تحفظ عيشهم الكريم.`,
+            quote: `«منع تسوّل ذوي الحاجات الخاصة، وفرض لذوي العاهات راتباً في بيت المال حماية لهم من ذل السؤال. الدولة المسلمة هي كافل من لا كافل له.» — الفصل الثالث`
+          },
+          {
+            id: `s7q2`,
+            type: `tf`,
+            prompt: `من حقوق الطفل المعوق في الإسلام أن يُعامل كسائر الأطفال دون تمييز إنساني، مع استثنائه من بعض الأحكام الشرعية التكليفية مراعاةً لوضعه الخاص.`,
+            correct: true,
+            explanation: `صحيح؛ يجمع الإسلام بين المساواة في الكرامة والرحمة وبين استثناء المعوقين من بعض الأحكام الشرعية التي تستدعي وضعهم الخاص التيسير والتخفيف.`,
+            quote: `«استثناء الأطفال المعوقين من بعض الأحكام الشرعية إيماءً إلى وضعهم الخاص الذي يستدعي استثناءهم.» — الفصل الثالث`
+          },
+          {
+            id: `s7q3`,
+            type: `match`,
+            prompt: `طابق كل مبدأ أو متطلب تربوي في التصور الإسلامي بتطبيقه العملي الصحيح:`,
+            pairs: [
+              { id: `p1`, term: `مبدأ الجسد الواحد`, def: `كفالة الطفل المعوق كفالة شاملة من جميع الجوانب الحياتية والنفسية والمادية.` },
+              { id: `p2`, term: `تصحيح النظرة السلبية`, def: `تفعيل وتكثيف برامج التوعية لأفراد المجتمع تجاه قدرات المعوق وحقوقه.` },
+              { id: `p3`, term: `العلاج المبكر والبدائل`, def: `توفير العلاج المناسب في بداية الإعاقة وتوفير البدائل للأعضاء التي تعطلت أو فُقدت.` },
+              { id: `p4`, term: `حفظ الكرامة في العمل`, def: `إنشاء مجمعات لممارسة أعمال تناسبهم وإلزام المؤسسات باستيعاب نسبة معينة منهم.` }
+            ],
+            explanation: `لا يكتفي التصور الإسلامي بالعاطفة، بل يترجمها إلى وعي مجتمعي، وعلاج مبكر، وتعليم، وتشغيل يحفظ الكرامة ويؤمّن الدخل.`,
+            quote: `«توفير العيش الكريم للأطفال المعوقين في وضع يحفظ لهم كرامتهم وهم يعيشون في مجتمعهم.» — الفصل الثالث`
+          },
+          {
+            id: `s7q4`,
+            type: `mcq`,
+            prompt: `أولوية الاهتمام من قبل ولي الأمر المسلم تجاه رعاياه من ذوي الاحتياجات الخاصة تتمثل في:`,
+            options: [
+              `الرفق والشفقة والتخفيف عنهم وقضاء حاجاتهم وعدم التهاون في ذلك مطلقاً`,
+              `تفويض أمرهم بالكامل للجمعيات الأجنبية`,
+              `عزلهم خارج المدن`,
+              `تأجيل قضاء حوائجهم حتى فراغ الأصحاء`
+            ],
+            correct: 0,
+            explanation: `الطفل المعوق هو في الدرجة الأولى من استحقاق الرفق والشفقة والتخفيف وقضاء الحاجات من ولي الأمر المسلم دون تهاون.`,
+            quote: `«يتوجب على ولي الأمر المسلم الرفق برعاياه والشفقة عليهم، والتخفيف عنهم، والطفل المعوق بالدرجة الأولى.» — الفصل الثالث`
+          },
+          {
+            id: `s7q5`,
+            type: `tf`,
+            prompt: `في التصور الإسلامي، يُعذر ولي الأمر إذا تهاون في قضاء حوائج الطفل المعوق ما دامت أسرته المباشرة على قيد الحياة.`,
+            correct: false,
+            explanation: `خطأ؛ ولي الأمر مسؤول عن كل رعاياه والطفل المعوق واحد منهم، وقضاء حاجات المحتاجين من أقرب الأمور بالاهتمام وعدم التهاون فيها مطلقاً.`,
+            quote: `«إن قضاء حاجات المحتاجين من أقرب الأمور بالاهتمام من قبل ولي الأمر المسلم وعدم التهاون في ذلك مطلقاً.» — الفصل الثالث`
+          }
+        ]
+      },
+      {
+        id: 8,
+        title: `الإعاقة العقلية`,
+        shortSub: `المحاضرة 8: التصنيف التربوي والسيكومتري وأساليب التدريس`,
+        badgeTitle: `رفيق العقول`,
+        badgeIcon: `brain`,
+        briefing: [
+          `تُعرّف الإعاقة العقلية بأداء وظيفي عقلي يقل عن المتوسط بانحرافين معياريين (<bdi dir="ltr">IQ &lt; 70</bdi>) ويصاحبه قصور في السلوك التكيفي وتظهر قبل سن <bdi dir="ltr">18</bdi>.`,
+          `التصنيف التربوي: القابلون للتعلم (<bdi dir="ltr">55–70</bdi>؛ ~85%)، القابلون للتدريب (<bdi dir="ltr">25–55</bdi>؛ ~10%)، والاعتماديون (أقل من <bdi dir="ltr">25</bdi>؛ ~5%).`,
+          `في التدريس: التعلم باللعب، التدرج من البسيط للمركب، التعزيز الفوري، واستخدام مواد طبيعية حقيقية.`
+        ],
+        questions: [
+          {
+            id: `s8q1`,
+            type: `mcq`,
+            prompt: `وفق تعريف الجمعية الأمريكية والتعريفات الحديثة للإعاقة العقلية، ما الشرطان المتلازمان لتشخيص الإعاقة العقلية قبل سن الثامنة عشرة؟`,
+            options: [
+              `ضعف البصر مع صعوبة في القراءة فقط`,
+              `انخفاض الأداء الوظيفي العقلي عن المتوسط (أقل من 70) مصحوباً بقصور في السلوك التكيفي الاجتماعي`,
+              `فرط الحركة مع ارتفاع معامل الذكاء فوق 100`,
+              `تأخر دراسي عابر في مادة الرياضيات فقط`
+            ],
+            correct: 1,
+            explanation: `لا تكفي درجة الذكاء وحدها، بل لا بد من اقتران تدني الأداء العقلي (دون 70) بقصور في السلوك التكيفي الاجتماعي، وظهور الحالة خلال مراحل النمو قبل سن 18 سنة.`,
+            quote: `«تمثل مستوى من الأداء الوظيفي العقلي الذي يقل عن متوسط الذكاء بانحرافين معياريين ويصاحبها قصور في السلوك التكيفي الاجتماعي، وتظهر منذ الميلاد وحتى سن 18 سنة.» — الفصل الرابع`
+          },
+          {
+            id: `s8q2`,
+            type: `match`,
+            prompt: `طابق كل فئة في التصنيف التربوي للإعاقة العقلية ومؤسسات غزة بخصائصها الصحيحة:`,
+            pairs: [
+              { id: `p1`, term: `القابلون للتعلم (ذكاء 55–70)`, def: `يشكلون نحو 85% ويركز منهاجهم الفردي على المهارات الاستقلالية والأكاديمية والمهنية.` },
+              { id: `p2`, term: `القابلون للتدريب (ذكاء 25–55)`, def: `يشكلون نحو 10% ويركز برنامجهم على العناية بالنفس والتأهيل المهني دون الأكاديمي.` },
+              { id: `p3`, term: `الاعتماديون (ذكاء دون 25)`, def: `يشكلون نحو 5% ويعتمدون كلياً على غيرهم ويحتاجون رعاية إيوائية طبية متخصصة.` },
+              { id: `p4`, term: `جمعية الحق في الحياة (غزة 1993م)`, def: `جمعية تقدم التدخل المبكر والرعاية اليومية والتدريب المهني لأكثر من 300 طفل من متلازمة داون.` }
+            ],
+            explanation: `الفروق التربوية بين الفئات الثلاث تحدد نوع المنهاج: أكاديمي مبسط للقابلين للتعلم، مهاري واستقلالي للقابلين للتدريب، ورعاية إيوائية شاملة للاعتماديين.`,
+            quote: `«تشكل البسيطة (القابلون للتعلم) 85%، والمتوسطة (القابلون للتدريب) 10%، والشديدة والاعتماديين 5%.» — الفصل الرابع`
+          },
+          {
+            id: `s8q3`,
+            type: `tf`,
+            prompt: `عند تعليم الطفل المعاق عقلياً مفاهيم اللون والملمس والحجم والطعم، فإن استخدام حبة تفاح حقيقية أكثر فاعلية من عرض صورة تفاحة أو مجسم بلاستيكي.`,
+            correct: true,
+            explanation: `صحيح؛ يُوصي المقرر باستخدام المواد والأدوات الطبيعية الحقيقية كلما أمكن لأن المعاق عقلياً يواجه صعوبة في التجريد ويستفيد من المثيرات الحسية المباشرة.`,
+            quote: `«استخدام المواد والأدوات الطبيعية... فتعليم المفاهيم المتعلقة بلون التفاحة وملمسها وحجمها وطعمها يكون أكثر فاعلية إذا توفرت حبة تفاح حقيقية.» — الفصل الرابع`
+          },
+          {
+            id: `s8q4`,
+            type: `mcq`,
+            prompt: `إلى ماذا أرجع الباحث «إليس» (1970م) مشكلة ضعف التذكر (خاصة الذاكرة قصيرة المدى) لدى الأطفال المعاقين عقلياً؟`,
+            options: [
+              `كثرة ساعات اللعب التربوي`,
+              `ضعف في تتبع المثير، حيث لا يستمر الأثر في الجهاز العصبي المركزي إلا ثوانٍ معدودة`,
+              `قوة الإدراك البصري المفرطة`,
+              `ارتفاع مستوى الدافعية للكمال`
+            ],
+            correct: 1,
+            explanation: `أوضح إليس أن ضعف تتبع المثير في الذاكرة قصيرة المدى هو السبب في صعوبة الاحتفاظ بالأسماء والأشكال والوحدات، مما يستدعي التكرار والتعزيز الفوري.`,
+            quote: `«الاعتقاد السائد كما يذكر إليس (1970م) هو أن الأشخاص المتخلفين عقلياً لديهم ضعف في تتبع المثير في الذاكرة قصيرة المدى.» — الفصل الرابع`
+          },
+          {
+            id: `s8q5`,
+            type: `tf`,
+            prompt: `يُعد «انخفاض التحصيل الدراسي» أحد الأسباب الرئيسية المولّدة للإعاقة العقلية.`,
+            correct: false,
+            explanation: `خطأ؛ انخفاض التحصيل الدراسي هو أثر ونتيجة للقصور العقلي وليس سبباً للإعاقة العقلية (التي تعود لأسباب وراثية أو بيئية قبل الولادة وأثناءها وبعدها).`,
+            quote: `«أسباب الإعاقة العقلية تعود لعوامل وراثية وبيئية قبل وأثناء وبعد الولادة، أما التأخر التحصيلي فمن الخصائص الأكاديمية.» — الفصل الرابع ونماذج الامتحانات`
+          }
+        ]
+      },
+      {
+        id: 9,
+        title: `الإعاقة السمعية`,
+        shortSub: `المحاضرة 9: تشريح الأذن، الأسباب، ومهارات التواصل الكلي`,
+        badgeTitle: `جسر التواصل`,
+        badgeIcon: `ear`,
+        briefing: [
+          `الأذن الخارجية: الصيوان والقناة السمعية؛ الأذن الوسطى: الطبلة والعظيمات الثلاث (المطرقة، السندان، الركاب)؛ الأذن الداخلية: القوقعة وجهاز التوازن.`,
+          `ضعف السمع: فقدان سمعي بين <bdi dir="ltr">35–70</bdi> ديسيبل (والإعاقة البسيطة <bdi dir="ltr">20–40</bdi> ديسيبل).`,
+          `مهارات التواصل: التدريب السمعي، قراءة الشفاه، لغة الإشارة، أبجدية الأصابع، والتواصل الكلي.`
+        ],
+        questions: [
+          {
+            id: `s9q1`,
+            type: `match`,
+            prompt: `طابق كل جزء من أجزاء الجهاز السمعي بوظيفته الدقيقة كما ورد في الفصل الخامس:`,
+            pairs: [
+              { id: `p1`, term: `صيوان الأذن (الخارجية)`, def: `يقوم بتجميع الموجات الصوتية وتسهيل دخولها إلى القناة السمعية الخارجية.` },
+              { id: `p2`, term: `المطرقة والسندان والركاب`, def: `ثلاث عظيمات في الأذن الوسطى تنقل الاهتزازات الصوتية إلى الأذن الداخلية.` },
+              { id: `p3`, term: `جهاز التوازن بالأذن الداخلية`, def: `يعمل على حفظ التوازن وتزويد الدماغ بمعلومات مستمرة عن حركة الرأس.` },
+              { id: `p4`, term: `الأذن الداخلية (القوقعة)`, def: `تحتوي على المستقبلات السمعية الحساسة التي تحول الاهتزاز إلى إشارة عصبية.` }
+            ],
+            explanation: `معرفة تشريح الأذن الثلاثي تساعد في فهم نوع الفقدان السمعي (توصيلي في الخارجية والوسطى، أو حسي عصبي في الداخلية).`,
+            quote: `«الصيوان يجمع الموجات الصوتية؛ المطرقة والسندان والركاب في الأذن الوسطى؛ وجهاز التوازن في الأذن الداخلية يزود الدماغ بمعلومات حركة الرأس.» — الفصل الخامس ونموذج الامتحان`
+          },
+          {
+            id: `s9q2`,
+            type: `match`,
+            prompt: `طابق كل أسلوب من أساليب التواصل مع المعاقين سمعياً بتعريفه الصحيح:`,
+            pairs: [
+              { id: `p1`, term: `التدريب السمعي`, def: `استغلال بقايا السمع عند الصم وضعاف السمع وتنميتها إلى أقصى درجة ممكنة.` },
+              { id: `p2`, term: `لغة الإشارة`, def: `نظام حسي بصري يدوي يقوم بربط الإشارة بالمعنى.` },
+              { id: `p3`, term: `قراءة الشفاه`, def: `فهم الكلام من خلال ملاحظة حركة الشفاه وتعبيرات الوجه عن قرب.` },
+              { id: `p4`, term: `التواصل الكلي`, def: `توظيف كافة قنوات التواصل (الإشارة والشفاه والأصابع والتدريب السمعي) معاً.` }
+            ],
+            explanation: `تتنوع مهارات التواصل لتلائم درجة الفقدان السمعي؛ فضعاف السمع يستفيدون كثيراً من التدريب السمعي والسماعات، بينما يتكامل الصم عبر لغة الإشارة وقراءة الشفاه والتواصل الكلي.`,
+            quote: `«نظام حسي بصري يدوي يقوم بربط الإشارة بالمعنى؛ والتدريب السمعي يهدف لاستغلال بقايا السمع إلى أقصى درجة ممكنة.» — الفصل الخامس`
+          },
+          {
+            id: `s9q3`,
+            type: `mcq`,
+            prompt: `يُعرّف «ضعفاء السمع» (ممن تزيد خسارتهم السمعية عن الحد الأدنى لكنهم يستجيبون للمعينات) بأن نسبة الفقدان السمعي لديهم:`,
+            options: [
+              `أقل من 15 ديسيبل`,
+              `تزيد عن 35 ديسيبل وتقل عن 70 ديسيبل`,
+              `تفوق 120 ديسيبل دائماً`,
+              `محصورة بين 0 و20 ديسيبل`
+            ],
+            correct: 1,
+            explanation: `وفق ما جاء في المقرر ونماذج الاختبارات، الإعاقة السمعية لضعاف السمع تزيد فيها نسبة الفقدان عن 35 ديسيبل وتقل عن 70 ديسيبل (أما الإعاقة البسيطة فتتراوح بين 20 و40 ديسيبل).`,
+            quote: `«الأفراد الذين يزيد فقدان سمعهم عن 35 ديسيبل ويقل عن 70 ديسيبل.» — الفصل الخامس ونموذج الامتحان`
+          },
+          {
+            id: `s9q4`,
+            type: `mcq`,
+            prompt: `أيّ مما يلي يُصنّف ضمن الأسباب «الوراثية» للإعاقة السمعية مقارنة بالأسباب البيئية المكتسبة؟`,
+            options: [
+              `إصابة الأم الحامل بالحصبة الألمانية`,
+              `اختلاف العامل الرايزيسي (Rh) بين الأبوين`,
+              `نقص الأكسجين أثناء الولادة`,
+              `سوء التغذية الحاد بعد الولادة`
+            ],
+            correct: 1,
+            explanation: `يُصنّف العامل الرايزيسي (Rh) ضمن العوامل الوراثية، بينما الحصبة الألمانية وسوء التغذية ونقص الأكسجين أسباب بيئية مكتسبة أثناء الحمل أو الولادة.`,
+            quote: `«من الأسباب الوراثية للإعاقة السمعية: العامل الرايزيسي؛ ومن الأسباب الفيروسية المعدية للأم الحامل: الحصبة الألمانية.» — الفصل الخامس ونموذج الامتحان`
+          },
+          {
+            id: `s9q5`,
+            type: `tf`,
+            prompt: `يتوجب على معلمي الطفل المعاق سمعياً في سن ما قبل المدرسة التحدث بصفة دائمة وهم ينظرون إلى وجه الطفل مع التمثيل العملي للأفعال (قف، اجلس، امشِ) تمهيداً لقراءة الشفاه.`,
+            correct: true,
+            explanation: `صحيح؛ فالنظر المباشر لوجه الطفل والربط الحركي واللفظي يضعان حجر الأساس لبناء اللغة وتدريب الطفل على قراءة الشفاه.`,
+            quote: `«التحدث بصفة دائمة مع هؤلاء الأطفال وهم ينظرون إلى وجوههم... كما تسهم في وضع الطفل على بداية الطريق لقراءة الشفاه.» — الفصل الخامس`
+          },
+          {
+            id: `s9q6`,
+            type: `tf`,
+            prompt: `تتكون الأذن الداخلية من الصيوان والقناة السمعية الخارجية.`,
+            correct: false,
+            explanation: `خطأ؛ الصيوان والقناة السمعية هما مكونا الأذن الخارجية، بينما تتكون الأذن الداخلية من القوقعة والقنوات الهلالية (جهاز التوازن).`,
+            quote: `«يقوم الصيوان بتجميع الموجات الصوتية وتسهيل دخولها إلى القناة الخارجية.» — الفصل الخامس`
+          }
+        ]
+      },
+      {
+        id: 10,
+        title: `الإعاقة البصرية`,
+        shortSub: `المحاضرة 10: التعريف القانوني والتربوي، أمراض العين، وآداب المعاملة`,
+        badgeTitle: `نور البصيرة`,
+        badgeIcon: `eye`,
+        briefing: [
+          `التعريف القانوني للكفيف: حدة إبصار لا تزيد عن <bdi dir="ltr">20/200</bdi> قدم في أحسن العينين حتى بالنظارة؛ والمبصر جزئياً: <bdi dir="ltr">20/70</bdi> إلى <bdi dir="ltr">20/200</bdi> قدم.`,
+          `التعريف التربوي: لا يستطيع القراءة والكتابة إلا بطريقة برايل (بينما المبصرون جزئياً هم قارئو الكلمات المكبرة).`,
+          `تتضمن آداب التعامل اللبق مخاطبة الكفيف مباشرة لا مرافقه، الاستدارة نحوه عند الحديث، وإصدار صوت عند الدخول.`
+        ],
+        questions: [
+          {
+            id: `s10q1`,
+            type: `mcq`,
+            prompt: `وفق «التعريف القانوني» للإعاقة البصرية من وجهة نظر الأطباء، يُعد الشخص كفيفاً إذا لم تزد حدة إبصاره في أحسن العينين (حتى بالنظارة الطبية) عن:`,
+            options: [
+              `20/20 قدماً`,
+              `20/70 قدماً`,
+              `20/200 قدم`,
+              `20/40 قدماً`
+            ],
+            correct: 2,
+            explanation: `تفسير 20/200 أن الجسم الذي يراه المبصر العادي على مسافة 200 قدم لا يراه الكفيف إلا عند تقريبه إلى مسافة 20 قدماً.`,
+            quote: `«لا تزيد حدة إبصاره عن 20/200 قدم في أحسن العينين أو حتى في استعمال النظارة الطبية.» — الفصل السادس`
+          },
+          {
+            id: `s10q2`,
+            type: `match`,
+            prompt: `طابق كل حالة أو مصطلح من حالات الإعاقة البصرية بتفسيره الطبي أو التربوي الدقيق:`,
+            pairs: [
+              { id: `p1`, term: `الرأرأة (Nystagmus)`, def: `حركات لا إرادية سريعة في العين تسبب صعوبة في التركيز على الموضوع المرئي.` },
+              { id: `p2`, term: `عتامة عدسة العين`, def: `تنتج عن تصلب الألياف البروتينية في عدسة العين مما يحجب مرور الضوء.` },
+              { id: `p3`, term: `عدم انتظام القرنية (اللابؤرية)`, def: `عدم انتظام شكل القرنية مما يؤدي إلى عدم انتظام انكسار الضوء الساقط عليها.` },
+              { id: `p4`, term: `المبصرون جزئياً`, def: `حدة إبصارهم بين 20/70 و20/200 قدم ويُطلق عليهم قارئو الكلمات المكبرة.` }
+            ],
+            explanation: `يفرق المقرر بين المظاهر البصرية الشائعة (كالرأرأة والعتامة واللابؤرية) وبين التصنيف الوظيفي إلى قارئي برايل (مكفوفين) وقارئي الكلمات المكبرة (مبصرين جزئياً).`,
+            quote: `«المكفوفون (قارئو برايل) والمبصرون جزئياً (قارئو الكلمات المكبرة بين 20/70 و20/200).» — الفصل السادس ونموذج الامتحان`
+          },
+          {
+            id: `s10q3`,
+            type: `mcq`,
+            prompt: `على ماذا يرتكز «التعريف التربوي» للشخص الكفيف (كما أشار الروسان 2001م)؟`,
+            options: [
+              `فقدان القدرة على سماع الأصوات البعيدة`,
+              `الشخص الذي لا يستطيع أن يقرأ أو يكتب إلا بطريقة برايل`,
+              `من يعاني من صداع متكرر أثناء القراءة فقط`,
+              `من يستعمل نظارة طبية للقراءة المسائية`
+            ],
+            correct: 1,
+            explanation: `التعريف التربوي يركز على وسيلة التعلم والقراءة والكتابة؛ فالكفيف تربوياً هو من يحتاج لطريقة برايل المعتمدة على اللمس بالأصابع.`,
+            quote: `«أما التعريف التربوي فيشير إلى أن الشخص الكفيف هو ذلك الشخص الذي لا يستطيع أن يقرأ أو يكتب إلا بطريقة بريل.» — الفصل السادس`
+          },
+          {
+            id: `s10q4`,
+            type: `tf`,
+            prompt: `إذا قابلتَ كفيفاً برفقة مرافق مبصر وكان الكفيف يريد شيئاً، فإن من الذوق توجيه الأسئلة إلى المرافق المبصر لا إلى الكفيف نفسه منعاً لإحراجه.`,
+            correct: false,
+            explanation: `خطأ تماماً؛ تنص إرشادات المعاملة اللبقة على مخاطبة الكفيف نفسه مباشرة لا مرافقه المبصر، لأن الكفيف يستطيع التحدث عن نفسه والتعبير عما يريد.`,
+            quote: `«فلا توجه الأسئلة وتخاطب المرافق المبصر بما يريده الكفيف، وإنما خاطب الكفيف نفسه فهو يستطيع التحدث عن نفسه.» — الفصل السادس`
+          },
+          {
+            id: `s10q5`,
+            type: `mcq`,
+            prompt: `أيّ من التصرفات الآتية يُعد من أساليب المعاملة الصحيحة والمريحة للكفيف عند الدخول عليه أو محادثته؟`,
+            options: [
+              `تجنب كلمات مثل «انظر» أو «هل رأيت» لأنها تجرحه`,
+              `إصدار بعض الأصوات عند الدخول ليشعر بوجودك، والاستدارة والنظر باتجاهه عند التحدث إليه`,
+              `رفع الصوت عالياً جداً كأنه لا يسمع`,
+              `الاقتراب منه بصمت تام ومفاجأته بلمس كتفه`
+            ],
+            correct: 1,
+            explanation: `الكفيف يدرك اتجاه المتحدث من اتجاه الصوت، لذا يجب النظر باتجاهه وإشعاره بوجودك عند الدخول، ولا حرج في استخدام مفردات النظر الشائعة في اللغة لأن الكفيف نفسه يستخدمها.`,
+            quote: `«عند دخولك على كفيف دعه يشعر بوجودك عن طريق إخراج بعض الأصوات... وعند التحدث معه استدر وانظر باتجاهه.» — الفصل السادس`
+          }
+        ]
+      },
+      {
+        id: 11,
+        title: `صعوبات التعلم والإعاقة الحركية`,
+        shortSub: `المحاضرة 11: الفروق التشخيصية، غرف المصادر، والتأهيل البيئي`,
+        badgeTitle: `صانع الأمل`,
+        badgeIcon: `compass_rose`,
+        briefing: [
+          `فرّق بين: صعوبات التعلم (ذكاء 90+، اضطراب عمليات ذهنية، تدنٍ في المهارات الأساسية فقط)، بطء التعلم (ذكاء حدي 70–84، تدنٍ عام)، والتأخر الدراسي (ذكاء 90+، تدنٍ عام لنقص الدافعية أو الإهمال).`,
+          `الإعاقة الحركية والصحية لا تعني عدم القدرة على التعلم بل تستلزم تكييف البيئة والأدوات.`,
+          `برامج التأهيل ثلاثة: التأهيل الطبي (الأطراف الصناعية والعلاج الطبيعي)، التأهيل المهني، والتأهيل الاجتماعي (العلاج بالعمل).`
+        ],
+        questions: [
+          {
+            id: `s11q1`,
+            type: `match`,
+            prompt: `طابق كل مفهوم تعليمي بخصائصه الفارقة في التحصيل ومعامل الذكاء والخدمة التربوية (جدول ص 191):`,
+            pairs: [
+              { id: `p1`, term: `صعوبات التعلم`, def: `ذكاء عادي أو مرتفع (90+)، تدنٍ في المهارات الأساسية (قراءة/حساب) فقط بسبب اضطراب عمليات ذهنية.` },
+              { id: `p2`, term: `بطء التعلم`, def: `معامل ذكاء حدي (70–84)، تدنٍ في جميع المواد الدراسية، وغالباً يصاحبه مشاكل في السلوك التكيفي.` },
+              { id: `p3`, term: `التأخر الدراسي`, def: `ذكاء عادي (90+)، تدنٍ في جميع المواد بسبب غياب الدافعية أو إهمال أو مشكلة صحية، ويدرسه المرشد.` },
+              { id: `p4`, term: `الخدمة لذوي صعوبات التعلم`, def: `برامج صعوبات التعلم وغرف المصادر والاستفادة من أسلوب التدريس الفردي.` }
+            ],
+            explanation: `القاسم المشترك بين الثلاثة هو ضعف التحصيل، لكن الفارق الحاسم يكمن في معامل الذكاء (حدّي في بطء التعلم وعادي في الباقين) ونطاق المواد المتأثرة (أساسية فقط في صعوبات التعلم مقابل جميع المواد في الباقين).`,
+            quote: `«صعوبات التعلم: منخفض في المواد الأساسية، الذكاء 90+؛ بطء التعلم: منخفض في جميع المواد، الذكاء 70–84؛ التأخر الدراسي: عدم وجود دافعية.» — الفصل الثامن`
+          },
+          {
+            id: `s11q2`,
+            type: `mcq`,
+            prompt: `أيّ من العلامات الآتية يُعد من الخصائص المعرفية الشائعة لصعوبات التعلم في القراءة والكتابة؟`,
+            options: [
+              `ارتفاع طلاقة القراءة الجهرية منذ الصف الأول`,
+              `عكس الأحرف، خلط الأحرف المتشابهة، صعوبة النسخ من السبورة، والتتبع بالأصابع`,
+              `القدرة الفائقة على حل مسائل الصف الرابع قبل أوانها`,
+              `انعدام النشاط الحركي تماماً`
+            ],
+            correct: 1,
+            explanation: `يعاني ذوو صعوبات التعلم من مشكلات إدراكية وبصرية-حركية تظهر في عكس الأحرف وصعوبة تتبع السطر والنسخ من السبورة وربط الأصوات بالأحرف.`,
+            quote: `«يكرر الكلمات، يخلط بين الكلمات والأحرف المتشابهة، يستخدم أصابعه للتتبع، يصعب عليه نسخ ما يكتب على السبورة، يعكس الأحرف.» — الفصل الثامن`
+          },
+          {
+            id: `s11q3`,
+            type: `tf`,
+            prompt: `وجود إعاقة جسمية أو حركية في الجهاز العظمي أو العضلي أو العصبي لدى الطالب يعني بالضرورة عدم قدرته العقلية على التعلم الأكاديمي.`,
+            correct: false,
+            explanation: `خطأ؛ يؤكد الفصل السابع أن الإعاقة الجسمية تفرض قيوداً على المشاركة الروتينية لكنها «لا تعني عدم القدرة على التعلم»، وإنما تتطلب تكييف البيئة والأدوات.`,
+            quote: `«إنها لا تعني عدم القدرة على التعلم، ولكنها بالضرورة تعني أن يتحمل المعلمون مسؤوليات خاصة على صعيد تكييف المواد والأدوات التعليمية.» — الفصل السابع`
+          },
+          {
+            id: `s11q4`,
+            type: `match`,
+            prompt: `طابق كل نوع من برامج التأهيل والتعديل البيئي للمعاقين حركياً وصحياً بأمثلة تطبيقه:`,
+            pairs: [
+              { id: `p1`, term: `التأهيل الطبي`, def: `التزويد بالأطراف الصناعية والعلاج الطبيعي والتدليك والعلاج بالماء.` },
+              { id: `p2`, term: `التأهيل الاجتماعي`, def: `مساعدة المعاق على التكيف الاجتماعي عبر برامج مثل العلاج بالعمل.` },
+              { id: `p3`, term: `شروط المبنى المدرسي الملائم`, def: `مبنى من طابق واحد لتجنب الأدراج، بممرات واسعة وحمامات مكيفة وبعيد عن كثافة السير.` },
+              { id: `p4`, term: `تكييف أداة الكتابة`, def: `استخدام قطعة أنبوب أو غصن شجرة أو كرة مطاطية لتسهيل إمساك القلم أو الفرشاة.` }
+            ],
+            explanation: `يتكامل التأهيل الطبي والمهني والاجتماعي مع التعديلات الهندسية للمباني والأدوات لتمكين الطالب المعاق حركياً من الاستقلالية والمشاركة.`,
+            quote: `«مبنى من طابق واحد لتجنب وجود أدراج... واستخدام قطعة من أنبوب أو كرة مطاطية للإمساك بالقلم.» — الفصل السابع`
+          },
+          {
+            id: `s11q5`,
+            type: `mcq`,
+            prompt: `أيّ البرامج التربوية تُعد الأنسب للأطفال المصابين بشلل الأطفال أو الصرع أو السكري أو الربو، مقارنة بحالات الشلل الدماغي الشديدة؟`,
+            options: [
+              `مراكز الإقامة الكاملة الدائمة بالمستشفيات`,
+              `برامج الدمج الأكاديمي (في الصفوف العادية أو الملحقة مع تكييف الممرات وإزالة العوائق)`,
+              `العزل المنزلي التام`,
+              `فصول المكفوفين فقط`
+            ],
+            correct: 1,
+            explanation: `الحالات الصحية أو الحركية الخفيفة والمتوسطة (كالصرع والسكري والربو وشلل الأطفال) تناسبها برامج الدمج الأكاديمي في المدرسة العادية مع إزالة العوائق البنائية.`,
+            quote: `«برامج الدمج الأكاديمي وتناسب هذه البرامج الأطفال المصابين بشلل الأطفال أو الصرع أو السكري أو التهاب المفاصل أو الربو.» — الفصل السابع`
+          },
+          {
+            id: `s11q6`,
+            type: `tf`,
+            prompt: `من الإرشادات الأساسية لمعلمي صعوبات التعلم الإلمام بالمهارات القبلية (كالانتباه ومعرفة الاتجاهات والتمييز بين المتشابه والمختلف) وإتقان الطالب لها قبل الانتقال لمهارات أكثر تعقيداً.`,
+            correct: true,
+            explanation: `صحيح؛ فالتدريس العلاجي لصعوبات التعلم يبني على إتقان المهارات الأساسية القبلية تدريجياً مع تشجيع الإيجابيات وتجزئة المهام.`,
+            quote: `«فالانتباه ومعرفة الاتجاهات ومعرفة المتشابه والمختلف كلها مهارات قبلية لازمة ينبغي أن يتقنها الطالب قبل أن نبدأ بتعليمه مهارات أخرى أكثر تعقيداً.» — الفصل الثامن`
+          }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT & FIREBASE CLOUD SYNC ENGINE
+       ========================================================================= */
+    const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
+    const DB_COLLECTION_PATH = "special_ed_course/students";
+    const TEACHER_PASSWORD = "ADMIN2026";
+    const LOCAL_SESSION_KEY = "special_ed_active_student_v1";
+
+    const DEFAULT_STATE = {
+      studentName: ``,
+      studentId: ``,
+      unlockMode: `progressive`,
+      currentStationId: 1,
+      highestUnlocked: 1,
+      points: 0,
+      streak: 0,
+      bestStreak: 0,
+      soundEnabled: true,
+      stationResults: {},
+      earnedBadges: [],
+      bossBestScore: 0,
+      lastUpdated: null
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let teacherStudentsCache = [];
+    let isTeacherAuthenticated = false;
+
+    let session = {
+      mode: `station`,
+      stationId: 1,
+      questions: [],
+      qIndex: 0,
+      roundResults: [],
+      answeredCurrent: false,
+      showBriefing: false,
+      selectedChipId: null,
+      matchAssignments: {}
+    };
+
+    let audioCtx = null;
+
+    function sanitizeFirebaseKey(rawId) {
+      return String(rawId || ``).trim().replace(/[.#$\[\]\/]/g, `_`);
+    }
+
+    async function cloudFetchStudent(studentId) {
+      const key = sanitizeFirebaseKey(studentId);
+      if (!key) return null;
+      const url = `${FIREBASE_DB_URL}/${DB_COLLECTION_PATH}/${encodeURIComponent(key)}.json`;
+      const res = await fetch(url, { method: `GET` });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function cloudPushStudentState(stateObj) {
+      const key = sanitizeFirebaseKey(stateObj.studentId);
+      if (!key) return;
+      const stats = getAnsweredStats();
+      const rank = getRankInfo(stateObj.points);
+
+      const payload = Object.assign({}, stateObj, {
+        summaryStats: {
+          completedStations: stats.completedStations,
+          totalAttempted: stats.totalAttempted,
+          totalCorrect: stats.totalCorrect,
+          accuracy: stats.accuracy,
+          badgesCount: stateObj.earnedBadges.length,
+          rankName: rank.name
+        },
+        lastUpdated: new Date().toISOString()
+      });
+
+      const url = `${FIREBASE_DB_URL}/${DB_COLLECTION_PATH}/${encodeURIComponent(key)}.json`;
+      const res = await fetch(url, {
+        method: `PUT`,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    }
+
+    async function saveState() {
+      const saveBadge = document.getElementById(`save-status`);
+      if (!appState.studentId) return;
+
+      try {
+        localStorage.setItem(`${LOCAL_SESSION_KEY}_data_${appState.studentId}`, JSON.stringify(appState));
+      } catch (e) {}
+
+      if (saveBadge) saveBadge.textContent = `جاري المزامنة السحابية...`;
+      try {
+        await cloudPushStudentState(appState);
+        if (saveBadge) saveBadge.textContent = `متزامن سحابياً ✓`;
+      } catch (e) {
+        if (saveBadge) saveBadge.textContent = `محفوظ محلياً (تعذر الاتصال السحابي)`;
+      }
+    }
+
+    /* =========================================================================
+       STUDENT LOGIN & ACCOUNT SWITCHING
+       ========================================================================= */
+    async function handleStudentLogin(ev) {
+      ev.preventDefault();
+      const nameInput = document.getElementById(`input-student-name`);
+      const idInput = document.getElementById(`input-student-id`);
+      const errBox = document.getElementById(`login-error-msg`);
+      const submitBtn = document.getElementById(`btn-start-journey`);
+
+      const rawName = (nameInput.value || ``).trim().replace(/\s+/g, ` `);
+      const rawId = (idInput.value || ``).trim();
+
+      const nameParts = rawName.split(` `).filter(Boolean);
+      if (nameParts.length < 4) {
+        errBox.textContent = `يرجى كتابة الاسم الرباعي كاملاً (4 مقاطع على الأقل).`;
+        errBox.style.display = `block`;
+        return;
+      }
+      if (rawId.length < 3) {
+        errBox.textContent = `يرجى إدخال الرقم الجامعي بشكل صحيح.`;
+        errBox.style.display = `block`;
+        return;
+      }
+
+      errBox.style.display = `none`;
+      submitBtn.disabled = true;
+      submitBtn.textContent = `جاري تحميل السجل من السحابة...`;
+
+      try {
+        const existingCloudData = await cloudFetchStudent(rawId);
+        if (existingCloudData && typeof existingCloudData === `object`) {
+          appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), existingCloudData);
+          appState.studentName = rawName;
+          appState.studentId = rawId;
+          showNotice(`مرحباً بعودتك يا ${rawName}! تم استرجاع تقدمك السابق من السحابة.`);
+        } else {
+          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          appState.studentName = rawName;
+          appState.studentId = rawId;
+          showNotice(`أهلاً بك يا ${rawName}! تم إنشاء سجلك السحابي بنجاح.`);
+        }
+      } catch (e) {
+        let localSaved = null;
+        try {
+          localSaved = JSON.parse(localStorage.getItem(`${LOCAL_SESSION_KEY}_data_${rawId}`));
+        } catch (err) {}
+        appState = localSaved
+          ? Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), localSaved)
+          : JSON.parse(JSON.stringify(DEFAULT_STATE));
+        appState.studentName = rawName;
+        appState.studentId = rawId;
+      }
+
+      try {
+        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify({ studentName: rawName, studentId: rawId }));
+      } catch (e) {}
+
+      submitBtn.disabled = false;
+      submitBtn.textContent = `دخول وبدء رحلة الإتقان ←`;
+      document.getElementById(`student-login-modal`).classList.add(`is-hidden`);
+
+      startSessionForCurrentStation();
+      await saveState();
+    }
+
+    function switchStudentAccount() {
+      const modal = document.getElementById(`student-login-modal`);
+      document.getElementById(`input-student-name`).value = appState.studentName || ``;
+      document.getElementById(`input-student-id`).value = appState.studentId || ``;
+      modal.classList.remove(`is-hidden`);
+    }
+
+    /* =========================================================================
+       TEACHER PORTAL & ANALYTICS
+       ========================================================================= */
+    function openTeacherModal() {
+      const modal = document.getElementById(`teacher-modal`);
+      modal.classList.remove(`is-hidden`);
+      if (isTeacherAuthenticated) {
+        document.getElementById(`teacher-auth-view`).style.display = `none`;
+        document.getElementById(`teacher-dashboard-view`).style.display = `flex`;
+        fetchAllStudentsForTeacher();
+      } else {
+        document.getElementById(`teacher-auth-view`).style.display = `flex`;
+        document.getElementById(`teacher-dashboard-view`).style.display = `none`;
+        document.getElementById(`teacher-pass-input`).value = ``;
+        document.getElementById(`teacher-auth-error`).style.display = `none`;
+        setTimeout(() => document.getElementById(`teacher-pass-input`).focus(), 50);
+      }
+    }
+
+    function closeTeacherModal() {
+      document.getElementById(`teacher-modal`).classList.add(`is-hidden`);
+    }
+
+    function verifyTeacherPassword(ev) {
+      ev.preventDefault();
+      const passVal = (document.getElementById(`teacher-pass-input`).value || ``).trim();
+      const errEl = document.getElementById(`teacher-auth-error`);
+      if (passVal === TEACHER_PASSWORD) {
+        isTeacherAuthenticated = true;
+        errEl.style.display = `none`;
+        document.getElementById(`teacher-auth-view`).style.display = `none`;
+        document.getElementById(`teacher-dashboard-view`).style.display = `flex`;
+        fetchAllStudentsForTeacher();
+      } else {
+        errEl.style.display = `block`;
+      }
+    }
+
+    async function fetchAllStudentsForTeacher() {
+      const tbody = document.getElementById(`teacher-students-tbody`);
+      const statusText = document.getElementById(`teacher-status-text`);
+      if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: var(--space-lg);">جاري جلب بيانات الطلبة من السحابة...</td></tr>`;
+      if (statusText) statusText.textContent = `جاري الاتصال بـ Firebase...`;
+
+      try {
+        const url = `${FIREBASE_DB_URL}/${DB_COLLECTION_PATH}.json`;
+        const res = await fetch(url, { method: `GET` });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const list = [];
+        if (data && typeof data === `object`) {
+          Object.values(data).forEach(rec => {
+            if (rec && rec.studentName && rec.studentId) {
+              list.push(rec);
+            }
+          });
+        }
+        list.sort((a, b) => (b.points || 0) - (a.points || 0));
+        teacherStudentsCache = list;
+
+        updateTeacherKpis(list);
+        renderTeacherTable();
+        if (statusText) statusText.textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG')}`;
+      } catch (e) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--error); padding: var(--space-lg);">تعذر الاتصال بقاعدة البيانات السحابية. تأكد من اتصال الإنترنت وصلاحيات القراءة في Firebase.</td></tr>`;
+        if (statusText) statusText.textContent = `خطأ في الاتصال`;
+      }
+    }
+
+    function updateTeacherKpis(list) {
+      const total = list.length;
+      let accSum = 0;
+      let completedAll = 0;
+
+      list.forEach(st => {
+        const stats = st.summaryStats || computeStatsFromRaw(st);
+        accSum += stats.accuracy || 0;
+        if ((stats.completedStations || 0) >= STATIONS.length) completedAll += 1;
+      });
+
+      const avgAcc = total > 0 ? Math.round(accSum / total) : 0;
+      document.getElementById(`kpi-total-students`).textContent = total;
+      document.getElementById(`kpi-avg-accuracy`).textContent = `${avgAcc}%`;
+      document.getElementById(`kpi-completed-all`).textContent = completedAll;
+    }
+
+    function computeStatsFromRaw(st) {
+      let totalCorrect = 0;
+      let totalAttempted = 0;
+      let completedStations = 0;
+      const sr = st.stationResults || {};
+      STATIONS.forEach(s => {
+        const res = sr[s.id];
+        if (res) {
+          if (res.completed) completedStations += 1;
+          if (res.answeredMap) {
+            const entries = Object.values(res.answeredMap);
+            totalAttempted += entries.length;
+            totalCorrect += entries.filter(x => x && x.isCorrect).length;
+          }
+        }
+      });
+      const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+      return { completedStations, accuracy, totalAttempted, totalCorrect };
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById(`teacher-students-tbody`);
+      const q = (document.getElementById(`teacher-search-input`).value || ``).trim().toLowerCase();
+
+      const filtered = teacherStudentsCache.filter(st => {
+        if (!q) return true;
+        return (st.studentName || ``).toLowerCase().includes(q) || String(st.studentId || ``).toLowerCase().includes(q);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: var(--space-lg); color: var(--on-surface-variant);">لا توجد سجلات مطابقة حالياً.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((st, idx) => {
+        const stats = st.summaryStats || computeStatsFromRaw(st);
+        const rank = getRankInfo(st.points || 0);
+        const dateStr = st.lastUpdated ? new Date(st.lastUpdated).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : `—`;
+        const bossTxt = st.bossBestScore ? `${st.bossBestScore}%` : `لم يُقدّم`;
+
+        return `
+          <tr>
+            <td><strong>${idx + 1}</strong></td>
+            <td><strong>${escapeHtml(st.studentName)}</strong></td>
+            <td><bdi dir="ltr">${escapeHtml(st.studentId)}</bdi></td>
+            <td><span class="badge-brass">${st.points || 0} نقطة</span></td>
+            <td><span class="badge-emerald">${stats.completedStations} / 11</span></td>
+            <td><strong>${stats.accuracy}%</strong></td>
+            <td>${bossTxt}</td>
+            <td>${rank.name}</td>
+            <td style="font-size: var(--label-size); color: var(--on-surface-variant);">${dateStr}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function exportStudentsCsv() {
+      if (!teacherStudentsCache.length) {
+        alert(`لا توجد بيانات طلبة لتصديرها حالياً.`);
+        return;
+      }
+      const headers = [`الاسم الرباعي`, `الرقم الجامعي`, `النقاط`, `المحطات المكتملة`, `نسبة الدقة %`, `التحدي الشامل %`, `الرتبة`, `آخر تحديث`];
+      const rows = teacherStudentsCache.map(st => {
+        const stats = st.summaryStats || computeStatsFromRaw(st);
+        const rank = getRankInfo(st.points || 0);
+        const dateStr = st.lastUpdated ? new Date(st.lastUpdated).toLocaleString('ar-EG') : ``;
+        return [
+          `"${(st.studentName || '').replace(/"/g, '""')}"`,
+          `"${(st.studentId || '').replace(/"/g, '""')}"`,
+          st.points || 0,
+          `${stats.completedStations}/11`,
+          stats.accuracy,
+          st.bossBestScore || 0,
+          `"${rank.name}"`,
+          `"${dateStr}"`
+        ].join(`,`);
+      });
+
+      const csvContent = `\uFEFF` + [headers.join(`,`), ...rows].join(`\n`);
+      const blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement(`a`);
+      a.href = url;
+      a.download = `نتائج_مساق_رعاية_ذوي_الاحتياجات_الخاصة.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    /* =========================================================================
+       SVG ICONS & BADGE EMBLEMS
+       ========================================================================= */
+    function getBadgeSvg(iconKey) {
+      const icons = {
+        compass: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        layers: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        landmark: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7 12 2"/></svg>`,
+        sparkles: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>`,
+        award: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+        moon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+        shield: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        brain: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>`,
+        ear: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>`,
+        eye: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        compass_rose: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>`
+      };
+      return icons[iconKey] || icons.award;
+    }
+
+    /* =========================================================================
+       SOUND SYNTHESIS
+       ========================================================================= */
+    function playTone(kind) {
+      if (!appState.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === `suspended`) audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === `correct`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === `wrong`) {
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(185, now + 0.16);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === `badge`) {
+          osc.type = `sine`;
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.43);
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       RANK & TELEMETRY HELPERS
+       ========================================================================= */
+    function getRankInfo(points) {
+      if (points >= 900) return { name: `خبير التربية الخاصة`, next: `بلغت أعلى رتبة أكاديمية!` };
+      if (points >= 550) return { name: `أخصائي دمج وتأهيل`, next: `متبقٍ ${900 - points} نقطة للرتبة القصوى` };
+      if (points >= 250) return { name: `باحث تربوي متقدم`, next: `متبقٍ ${550 - points} نقطة للترقية` };
+      return { name: `متدرب مبتدئ`, next: `متبقٍ ${250 - points} نقطة للترقية` };
+    }
+
+    function getTotalQuestionsCount() {
+      return STATIONS.reduce((acc, st) => acc + st.questions.length, 0);
+    }
+
+    function getAnsweredStats() {
+      let totalCorrect = 0;
+      let totalAttempted = 0;
+      let completedStations = 0;
+
+      STATIONS.forEach(st => {
+        const res = appState.stationResults[st.id];
+        if (res) {
+          if (res.completed) completedStations += 1;
+          if (res.answeredMap) {
+            const entries = Object.values(res.answeredMap);
+            totalAttempted += entries.length;
+            totalCorrect += entries.filter(x => x && x.isCorrect).length;
+          }
+        }
+      });
+
+      const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+      return { totalCorrect, totalAttempted, completedStations, accuracy };
+    }
+
+    function isStationUnlocked(stationId) {
+      if (appState.unlockMode === `free`) return true;
+      return stationId <= appState.highestUnlocked;
+    }
+
+    /* =========================================================================
+       UI RENDERING: HUD, RAIL, CHART, BADGES
+       ========================================================================= */
+    function renderHud() {
+      const stats = getAnsweredStats();
+      const totalQ = getTotalQuestionsCount();
+      const rank = getRankInfo(appState.points);
+      const pct = Math.round((stats.completedStations / STATIONS.length) * 100);
+
+      document.getElementById(`display-student-name`).textContent = appState.studentName ? `الطالب/ـة: ${appState.studentName}` : `طالب غير مسجل`;
+      document.getElementById(`display-student-id`).textContent = appState.studentId ? `الرقم الجامعي: ${appState.studentId}` : `الرقم الجامعي: —`;
+
+      document.getElementById(`hud-points`).textContent = appState.points;
+      document.getElementById(`hud-streak`).textContent = `سلسلة الإجابات: ${appState.streak} (الأعلى: ${appState.bestStreak})`;
+      document.getElementById(`hud-stations`).textContent = `${stats.completedStations} / ${STATIONS.length}`;
+      document.getElementById(`hud-accuracy`).textContent = `الدقة الكلية: ${stats.accuracy}%`;
+      document.getElementById(`hud-badges`).textContent = `${appState.earnedBadges.length} / ${STATIONS.length}`;
+      document.getElementById(`hud-rank`).textContent = rank.name;
+      document.getElementById(`hud-next-rank`).textContent = rank.next;
+      document.getElementById(`progress-label`).textContent = `تقدم المنهج: ${pct}% من المحطات (${stats.totalAttempted} من ${totalQ} سؤالاً مُجاباً)`;
+      document.getElementById(`master-progress-fill`).style.width = `${pct}%`;
+      document.getElementById(`master-progressbar`).setAttribute(`aria-valuenow`, String(pct));
+      document.getElementById(`btn-sound`).textContent = appState.soundEnabled ? `المؤثرات الصوتية: مفعّلة` : `المؤثرات الصوتية: صامتة`;
+
+      document.getElementById(`mode-progressive`).classList.toggle(`is-active`, appState.unlockMode === `progressive`);
+      document.getElementById(`mode-free`).classList.toggle(`is-active`, appState.unlockMode === `free`);
+    }
+
+    function renderStationsRail() {
+      const listEl = document.getElementById(`stations-list`);
+      const pillEl = document.getElementById(`unlocked-count-pill`);
+      if (!listEl) return;
+
+      let unlockedCount = 0;
+      let html = ``;
+
+      STATIONS.forEach(st => {
+        const unlocked = isStationUnlocked(st.id);
+        if (unlocked) unlockedCount += 1;
+
+        const res = appState.stationResults[st.id];
+        const isCompleted = res && res.completed;
+        const isCurrent = session.mode === `station` && session.stationId === st.id;
+        const pctLabel = res && typeof res.bestScorePct === `number` ? `أفضل نتيجة: ${res.bestScorePct}%` : st.shortSub;
+
+        const classes = [`station-btn`];
+        if (isCurrent) classes.push(`is-current`);
+        if (isCompleted) classes.push(`is-completed`);
+        if (!unlocked) classes.push(`is-locked`);
+
+        const statusMark = isCompleted ? `✓` : (!unlocked ? `🔒` : st.id);
+
+        html += `
+          <button type="button"
+            class="${classes.join(' ')}"
+            ${!unlocked ? `disabled aria-disabled="true"` : ``}
+            onclick="selectStation(${st.id})">
+            <span class="station-num">${statusMark}</span>
+            <span class="station-meta">
+              <span class="station-title">${st.id}. ${st.title}</span>
+              <span class="station-sub">${!unlocked ? `أكمل المحطة ${st.id - 1} أولاً أو بدّل وضع الفتح` : pctLabel}</span>
+            </span>
+          </button>
+        `;
+      });
+
+      listEl.innerHTML = html;
+      if (pillEl) pillEl.textContent = `${unlockedCount} من ${STATIONS.length} متاحة`;
+    }
+
+    function renderBadgesAndChart() {
+      const gridEl = document.getElementById(`badges-grid`);
+      const pillEl = document.getElementById(`badges-earned-pill`);
+      const chartBox = document.getElementById(`mastery-chart-box`);
+
+      if (pillEl) pillEl.textContent = `${appState.earnedBadges.length} من ${STATIONS.length} شارة`;
+
+      if (gridEl) {
+        let bHtml = ``;
+        STATIONS.forEach(st => {
+          const earned = appState.earnedBadges.includes(st.id);
+          const res = appState.stationResults[st.id];
+          const bestPct = res && typeof res.bestScorePct === `number` ? res.bestScorePct : 0;
+
+          bHtml += `
+            <article class="badge-card ${earned ? `is-earned` : `is-locked`}">
+              <div class="badge-icon-wrap">${getBadgeSvg(st.badgeIcon)}</div>
+              <strong style="font-family: var(--font-headline); font-size: 1.15rem;">${st.badgeTitle}</strong>
+              <span style="font-size: var(--label-size); color: var(--on-surface-variant);">المحطة ${st.id}: ${st.title}</span>
+              <span class="${earned ? `badge-emerald` : `badge-brass`}">
+                ${earned ? `محصودة ✓ (${bestPct}%)` : `تُفتح عند 60%+`}
+              </span>
+            </article>
+          `;
+        });
+        gridEl.innerHTML = bHtml;
+      }
+
+      if (chartBox) {
+        const barH = 22;
+        const gap = 10;
+        const topPad = 24;
+        const leftLabelW = 195;
+        const chartW = 720;
+        const barAreaW = 430;
+        const totalH = topPad + STATIONS.length * (barH + gap) + 16;
+
+        let barsSvg = ``;
+        STATIONS.forEach((st, idx) => {
+          const y = topPad + idx * (barH + gap);
+          const res = appState.stationResults[st.id];
+          const pct = res && typeof res.bestScorePct === `number` ? res.bestScorePct : 0;
+          const w = Math.max(4, Math.round((pct / 100) * barAreaW));
+          const fillToken = pct >= 60 ? `var(--data-2)` : (pct > 0 ? `var(--data-1)` : `var(--data-context)`);
+
+          barsSvg += `
+            <g>
+              <text x="${chartW - 8}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="600" fill="var(--on-surface)" font-family="var(--font-body)">
+                ${st.id}. ${st.title.slice(0, 26)}${st.title.length > 26 ? `…` : ``}
+              </text>
+              <rect x="${chartW - leftLabelW - barAreaW}" y="${y}" width="${barAreaW}" height="${barH}" rx="4" fill="var(--surface-container-low)" />
+              <rect x="${chartW - leftLabelW - w}" y="${y}" width="${w}" height="${barH}" rx="4" fill="${fillToken}" />
+              <text x="${chartW - leftLabelW - barAreaW - 10}" y="${y + 15}" text-anchor="end" font-size="12" font-weight="700" fill="var(--on-surface-variant)" font-family="var(--font-body)">
+                ${pct}%
+              </text>
+            </g>
+          `;
+        });
+
+        const targetX = chartW - leftLabelW - Math.round(0.6 * barAreaW);
+
+        chartBox.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <strong style="font-family: var(--font-headline); font-size: 1.15rem;">مؤشر الإتقان عبر المحطات الإحدى عشرة</strong>
+            <div style="display:flex; gap: var(--space-md); font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span>● <span style="color: var(--data-2); font-weight:700;">أخضر:</span> متقنة (60%+)</span>
+              <span>● <span style="color: var(--data-1); font-weight:700;">تيراكوتا:</span> قيد التحسين</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 ${chartW} ${totalH}" style="width: 100%; height: auto; display: block;" role="img" aria-label="رسم بياني لنسب الإتقان في المحطات الإحدى عشرة">
+            <line x1="${targetX}" y1="14" x2="${targetX}" y2="${totalH - 8}" stroke="var(--data-3)" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="${targetX}" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" font-family="var(--font-body)">حد الشارة 60%</text>
+            ${barsSvg}
+          </svg>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       SESSION LAUNCHERS
+       ========================================================================= */
+    function selectStation(stationId) {
+      if (!isStationUnlocked(stationId)) {
+        showNotice(`هذه المحطة مقفلة حالياً في الوضع التدرجي. أكمل المحطة السابقة أو فعّل «فتح كل المحطات للمراجعة».`);
+        return;
+      }
+      const station = STATIONS.find(s => s.id === stationId);
+      if (!station) return;
+
+      appState.currentStationId = stationId;
+      session = {
+        mode: `station`,
+        stationId: station.id,
+        questions: station.questions.slice(),
+        qIndex: 0,
+        roundResults: [],
+        answeredCurrent: false,
+        showBriefing: false,
+        selectedChipId: null,
+        matchAssignments: {}
+      };
+      initMatchingStateForCurrentQuestion();
+      renderAll();
+      saveState();
+    }
+
+    function startMasterChallenge() {
+      const pool = [];
+      STATIONS.forEach(st => {
+        st.questions.forEach(q => {
+          pool.push(Object.assign({}, q, { sourceStationTitle: st.title, sourceStationId: st.id }));
+        });
+      });
+
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = pool[i];
+        pool[i] = pool[j];
+        pool[j] = tmp;
+      }
+      const chosen = pool.slice(0, 10);
+
+      session = {
+        mode: `boss`,
+        stationId: 0,
+        questions: chosen,
+        qIndex: 0,
+        roundResults: [],
+        answeredCurrent: false,
+        showBriefing: false,
+        selectedChipId: null,
+        matchAssignments: {}
+      };
+      initMatchingStateForCurrentQuestion();
+      renderAll();
+    }
+
+    function initMatchingStateForCurrentQuestion() {
+      session.selectedChipId = null;
+      session.matchAssignments = {};
+      const q = session.questions[session.qIndex];
+      if (q && q.type === `match`) {
+        const terms = q.pairs.map(p => ({ id: p.id, term: p.term }));
+        for (let i = terms.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = terms[i];
+          terms[i] = terms[j];
+          terms[j] = t;
+        }
+        q._shuffledTerms = terms;
+      }
+    }
+
+    /* =========================================================================
+       ARENA RENDERING
+       ========================================================================= */
+    function renderArena() {
+      const arena = document.getElementById(`arena-panel`);
+      if (!arena) return;
+
+      if (session.qIndex >= session.questions.length) {
+        renderSummaryView(arena);
+        return;
+      }
+
+      const q = session.questions[session.qIndex];
+      const isBoss = session.mode === `boss`;
+      const station = isBoss ? null : STATIONS.find(s => s.id === session.stationId);
+
+      const headerKicker = isBoss
+        ? `تحدي المراجعة الشاملة • من ${q.sourceStationTitle}`
+        : `المحطة ${station.id} من ${STATIONS.length} • ${station.shortSub}`;
+      const headerTitle = isBoss ? `المنافسة النهائية المفتوحة` : station.title;
+      const headerDesc = isBoss
+        ? `10 أسئلة عشوائية مختلطة من جميع فصول المساق لاختبار جاهزيتك الكاملة.`
+        : `أجب على الأسئلة التالية لتحصيل النقاط وفتح شارة «${station.badgeTitle}».`;
+
+      let dotsHtml = ``;
+      session.questions.forEach((item, idx) => {
+        const res = session.roundResults[idx];
+        let cls = `q-dot`;
+        if (idx === session.qIndex && !session.answeredCurrent) cls += ` is-active`;
+        else if (res) cls += res.isCorrect ? ` is-correct` : ` is-wrong`;
+        dotsHtml += `<span class="${cls}" title="السؤال ${idx + 1}"></span>`;
+      });
+
+      let briefingHtml = ``;
+      if (!isBoss && station) {
+        briefingHtml = `
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleBriefing()">
+              ${session.showBriefing ? `إخفاء بطاقة التذكير` : `بطاقة تذكير سريعة بمفاهيم المحطة`}
+            </button>
+            ${session.showBriefing ? `
+              <div class="briefing-box" style="margin-top: var(--space-sm);">
+                <h4>خلاصة مركزة قبل الإجابة:</h4>
+                <ul>${station.briefing.map(b => `<li>${b}</li>`).join(``)}</ul>
+              </div>
+            ` : ``}
+          </div>
+        `;
+      }
+
+      const typeLabelMap = {
+        mcq: `اختيار من متعدد`,
+        tf: `صح أم خطأ`,
+        match: `سحب وإفلات / مطابقة المفاهيم`
+      };
+
+      let bodyHtml = ``;
+      if (q.type === `mcq`) {
+        const letters = [`أ`, `ب`, `ج`, `د`];
+        const prev = session.roundResults[session.qIndex];
+        bodyHtml = `<div class="options-grid">`;
+        q.options.forEach((opt, idx) => {
+          let cls = `option-btn`;
+          if (session.answeredCurrent && prev) {
+            if (idx === q.correct) cls += ` is-correct`;
+            else if (idx === prev.chosen && !prev.isCorrect) cls += ` is-wrong`;
+            else cls += ` is-dimmed`;
+          }
+          bodyHtml += `
+            <button type="button" class="${cls}" ${session.answeredCurrent ? `disabled` : ``} onclick="answerMcq(${idx})">
+              <span class="option-key">${letters[idx]}</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === `tf`) {
+        const prev = session.roundResults[session.qIndex];
+        const tfChoices = [
+          { val: true, key: `✓`, label: `عبارة صحيحة` },
+          { val: false, key: `✗`, label: `عبارة خاطئة` }
+        ];
+        bodyHtml = `<div class="options-grid is-tf">`;
+        tfChoices.forEach(c => {
+          let cls = `option-btn`;
+          if (session.answeredCurrent && prev) {
+            if (c.val === q.correct) cls += ` is-correct`;
+            else if (c.val === prev.chosen && !prev.isCorrect) cls += ` is-wrong`;
+            else cls += ` is-dimmed`;
+          }
+          bodyHtml += `
+            <button type="button" class="${cls}" ${session.answeredCurrent ? `disabled` : ``} onclick="answerTf(${c.val})">
+              <span class="option-key">${c.key}</span>
+              <span style="font-weight: 700;">${c.label}</span>
+            </button>
+          `;
+        });
+        bodyHtml += `</div>`;
+      } else if (q.type === `match`) {
+        bodyHtml = renderMatchQuestionBody(q);
+      }
+
+      let feedbackHtml = ``;
+      if (session.answeredCurrent) {
+        const currentRes = session.roundResults[session.qIndex];
+        const ok = currentRes && currentRes.isCorrect;
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? `is-correct` : `is-wrong`}" role="status" aria-live="polite">
+            <div class="feedback-head">
+              <span>${ok ? `إجابة موفقة! +${currentRes.pts} نقطة` : `تحتاج لمراجعة — إليك التوضيح العلمي`}</span>
+              <span class="badge-emerald">${ok ? `ممتاز` : `فرصة تعلم`}</span>
+            </div>
+            <p style="margin: 0;">${q.explanation}</p>
+            <div class="feedback-quote">
+              <strong>اقتباس من المقرر:</strong> ${q.quote}
+            </div>
+          </div>
+          <div class="arena-actions">
+            <span style="font-size: var(--label-size); color: var(--on-surface-variant);">
+              السؤال ${session.qIndex + 1} من ${session.questions.length}
+            </span>
+            <button type="button" class="btn btn-primary" onclick="nextQuestion()">
+              ${session.qIndex + 1 < session.questions.length ? `السؤال التالي ←` : `عرض نتيجة المحطة ←`}
+            </button>
+          </div>
+        `;
+      }
+
+      arena.innerHTML = `
+        <div class="arena-top">
+          <div>
+            <div class="arena-station-kicker">${headerKicker}</div>
+            <h2 class="arena-station-title">${headerTitle}</h2>
+            <p class="arena-station-desc">${headerDesc}</p>
+          </div>
+          <div class="q-dots" aria-label="تقدم الأسئلة">${dotsHtml}</div>
+        </div>
+
+        ${briefingHtml}
+
+        <div class="question-card">
+          <div class="q-type-row">
+            <span class="badge-brass">${typeLabelMap[q.type]}</span>
+            <span style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant);">
+              السؤال ${session.qIndex + 1} / ${session.questions.length}
+            </span>
+          </div>
+          <h3 class="q-prompt">${q.prompt}</h3>
+          ${bodyHtml}
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function renderMatchQuestionBody(q) {
+      const assignedTermIds = Object.values(session.matchAssignments);
+      const bankTerms = (q._shuffledTerms || q.pairs).filter(t => !assignedTermIds.includes(t.id));
+      const allAssigned = assignedTermIds.length === q.pairs.length;
+
+      let bankHtml = ``;
+      if (!session.answeredCurrent) {
+        if (bankTerms.length === 0) {
+          bankHtml = `<span style="font-size: var(--label-size); color: var(--tertiary); font-weight: 700;">تم توزيع جميع البطاقات! اضغط «تحقق من المطابقة» أو انقر على بطاقة لإعادتها.</span>`;
+        } else {
+          bankTerms.forEach(t => {
+            const isSel = session.selectedChipId === t.id;
+            bankHtml += `
+              <button type="button"
+                draggable="true"
+                class="match-chip ${isSel ? `is-selected` : ``}"
+                ondragstart="onDragStartChip(event, '${t.id}')"
+                ondragend="onDragEndChip(event)"
+                onclick="onSelectChip('${t.id}')">
+                <span>⋮⋮</span>
+                <span>${t.term}</span>
+              </button>
+            `;
+          });
+        }
+      }
+
+      let rowsHtml = ``;
+      q.pairs.forEach(pair => {
+        const assignedId = session.matchAssignments[pair.id];
+        const assignedTermObj = assignedId ? q.pairs.find(p => p.id === assignedId) : null;
+
+        let zoneClass = `drop-zone`;
+        if (assignedTermObj) zoneClass += ` has-chip`;
+        if (session.answeredCurrent) {
+          if (assignedId === pair.id) zoneClass += ` is-correct`;
+          else zoneClass += ` is-wrong`;
+        }
+
+        let zoneContent = `اسحب المصطلح هنا أو انقر لاختياره`;
+        if (assignedTermObj) {
+          if (session.answeredCurrent) {
+            const isRight = assignedId === pair.id;
+            const correctLabel = !isRight ? ` (الصحيح: ${pair.term})` : ``;
+            zoneContent = `<span style="font-weight:700;">${isRight ? `✓ ` : `✗ `}${assignedTermObj.term}${correctLabel}</span>`;
+          } else {
+            zoneContent = `<span class="match-chip" style="box-shadow:none; cursor:pointer;">${assignedTermObj.term} ✕</span>`;
+          }
+        }
+
+        rowsHtml += `
+          <div class="match-row">
+            <div class="${zoneClass}"
+              role="button"
+              tabindex="0"
+              aria-label="منطقة إفلات لتعريف: ${pair.def}"
+              ondragover="onDragOverZone(event)"
+              ondragleave="onDragLeaveZone(event)"
+              ondrop="onDropZone(event, '${pair.id}')"
+              onclick="onClickZone('${pair.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();onClickZone('${pair.id}');}">
+              ${zoneContent}
+            </div>
+            <div class="match-def">${pair.def}</div>
+          </div>
+        `;
+      });
+
+      const actionHtml = !session.answeredCurrent ? `
+        <div class="arena-actions">
+          <button type="button" class="btn btn-secondary" onclick="clearMatchAssignments()">إعادة توزيع البطاقات</button>
+          <button type="button" class="btn btn-primary" ${allAssigned ? `` : `disabled`} onclick="submitMatchQuestion()">تحقق من المطابقة</button>
+        </div>
+      ` : ``;
+
+      return `
+        <div class="match-helper">
+          <strong>طريقة الحل:</strong> اسحب كل مصطلح وأفلته أمام التعريف المناسب، أو <strong>انقر على المصطلح ثم انقر على الخانة الفارغة</strong> للمطابقة السريعة.
+        </div>
+        ${!session.answeredCurrent ? `<div class="match-bank" aria-label="بنك المصطلحات">${bankHtml}</div>` : ``}
+        <div class="match-rows">${rowsHtml}</div>
+        ${actionHtml}
+      `;
+    }
+
+    function renderSummaryView(arena) {
+      const total = session.questions.length;
+      const correctCount = session.roundResults.filter(r => r && r.isCorrect).length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const roundPts = session.roundResults.reduce((acc, r) => acc + (r ? r.pts : 0), 0);
+      const passed = pct >= 60;
+
+      const isBoss = session.mode === `boss`;
+      const station = isBoss ? null : STATIONS.find(s => s.id === session.stationId);
+      const nextStation = (!isBoss && station.id < STATIONS.length) ? STATIONS.find(s => s.id === station.id + 1) : null;
+
+      let reviewListHtml = ``;
+      session.questions.forEach((q, idx) => {
+        const r = session.roundResults[idx];
+        const ok = r && r.isCorrect;
+        reviewListHtml += `
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); background: ${ok ? `var(--positive-container)` : `var(--error-container)`}; border-radius: var(--rounded); border: var(--warm-hairline);">
+            <div>
+              <strong>س${idx + 1}:</strong> ${q.prompt}
+            </div>
+            <span style="flex-shrink:0; font-weight:700; color: ${ok ? `var(--on-tertiary-container)` : `var(--on-error-container)`};">
+              ${ok ? `✓ صحيح` : `✗ يحتاج مراجعة`}
+            </span>
+          </div>
+        `;
+      });
+
+      arena.innerHTML = `
+        <div class="summary-hero">
+          <div class="badge-medallion">
+            ${isBoss ? getBadgeSvg(`sparkles`) : getBadgeSvg(station.badgeIcon)}
+          </div>
+          <div>
+            <span class="${passed ? `badge-emerald` : `badge-brass`}">
+              ${isBoss ? `نتيجة التحدي الشامل` : (passed ? `تم اجتياز المحطة وحصد الشارة!` : `اقتربت من الشارة — يلزم 60% فأعلى`)}
+            </span>
+            <h2 class="arena-station-title" style="margin-top: var(--space-sm);">
+              ${isBoss ? `أتممت جولة المراجعة الشاملة` : `محطة ${station.id}: ${station.title}`}
+            </h2>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+              ${!isBoss && passed ? `حصلت على شارة «${station.badgeTitle}» وُفتحت المحطة التالية.` : `يمكنك إعادة المحطة في أي وقت لرفع نسبة الدقة وحصد المزيد من النقاط.`}
+            </p>
+          </div>
+
+          <div class="summary-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-val">${pct}%</div>
+              <div class="mini-stat-lbl">نسبة الدقة</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">${correctCount} / ${total}</div>
+              <div class="mini-stat-lbl">إجابات صحيحة</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">+${roundPts}</div>
+              <div class="mini-stat-lbl">نقاط هذه الجولة</div>
+            </div>
+          </div>
+
+          <div class="toolbar-group" style="justify-content:center;">
+            ${!isBoss && nextStation && isStationUnlocked(nextStation.id) ? `
+              <button type="button" class="btn btn-primary" onclick="selectStation(${nextStation.id})">
+                الانتقال إلى المحطة ${nextStation.id}: ${nextStation.title} ←
+              </button>
+            ` : ``}
+            ${isBoss ? `
+              <button type="button" class="btn btn-primary" onclick="startMasterChallenge()">جولة تحدٍ جديدة</button>
+            ` : `
+              <button type="button" class="btn btn-secondary" onclick="selectStation(${station.id})">إعادة المحطة</button>
+            `}
+            <button type="button" class="btn btn-tertiary" onclick="scrollToSection('badges-section')">عرض خزانة الشارات</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: var(--space-xs);">
+          <strong style="font-family: var(--font-headline); font-size: 1.15rem;">ملخص إجابات الجولة:</strong>
+          ${reviewListHtml}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       INTERACTION HANDLERS
+       ========================================================================= */
+    function toggleBriefing() {
+      session.showBriefing = !session.showBriefing;
+      renderArena();
+    }
+
+    function awardQuestionResult(q, isCorrect, extraMeta) {
+      let pts = 0;
+      if (isCorrect) {
+        appState.streak += 1;
+        if (appState.streak > appState.bestStreak) appState.bestStreak = appState.streak;
+        const streakBonus = Math.min(15, (appState.streak - 1) * 3);
+        const base = q.type === `match` ? 30 : 20;
+        pts = base + streakBonus;
+        appState.points += pts;
+        playTone(`correct`);
+      } else {
+        appState.streak = 0;
+        playTone(`wrong`);
+      }
+
+      session.answeredCurrent = true;
+      session.roundResults[session.qIndex] = Object.assign({ qId: q.id, isCorrect: isCorrect, pts: pts }, extraMeta || {});
+
+      const targetStationId = session.mode === `station` ? session.stationId : (q.sourceStationId || 0);
+      if (targetStationId > 0) {
+        if (!appState.stationResults[targetStationId]) {
+          appState.stationResults[targetStationId] = { bestScorePct: 0, attempts: 0, completed: false, answeredMap: {} };
+        }
+        appState.stationResults[targetStationId].answeredMap[q.id] = { isCorrect: isCorrect };
+      }
+
+      renderHud();
+      renderArena();
+      saveState();
+    }
+
+    function answerMcq(chosenIdx) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.qIndex];
+      if (!q || q.type !== `mcq`) return;
+      awardQuestionResult(q, chosenIdx === q.correct, { chosen: chosenIdx });
+    }
+
+    function answerTf(chosenVal) {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.qIndex];
+      if (!q || q.type !== `tf`) return;
+      awardQuestionResult(q, chosenVal === q.correct, { chosen: chosenVal });
+    }
+
+    function onDragStartChip(ev, termId) {
+      if (session.answeredCurrent) return;
+      session.selectedChipId = termId;
+      if (ev.dataTransfer) {
+        ev.dataTransfer.setData(`text/plain`, termId);
+        ev.dataTransfer.effectAllowed = `move`;
+      }
+      if (ev.currentTarget) ev.currentTarget.classList.add(`is-dragging`);
+    }
+
+    function onDragEndChip(ev) {
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`is-dragging`);
+    }
+
+    function onDragOverZone(ev) {
+      if (session.answeredCurrent) return;
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.add(`is-dragover`);
+    }
+
+    function onDragLeaveZone(ev) {
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`is-dragover`);
+    }
+
+    function onDropZone(ev, slotPairId) {
+      if (session.answeredCurrent) return;
+      ev.preventDefault();
+      if (ev.currentTarget) ev.currentTarget.classList.remove(`is-dragover`);
+      const termId = (ev.dataTransfer && ev.dataTransfer.getData(`text/plain`)) || session.selectedChipId;
+      if (!termId) return;
+      assignTermToSlot(termId, slotPairId);
+    }
+
+    function onSelectChip(termId) {
+      if (session.answeredCurrent) return;
+      session.selectedChipId = session.selectedChipId === termId ? null : termId;
+      renderArena();
+    }
+
+    function onClickZone(slotPairId) {
+      if (session.answeredCurrent) return;
+      if (session.selectedChipId) {
+        assignTermToSlot(session.selectedChipId, slotPairId);
+      } else if (session.matchAssignments[slotPairId]) {
+        delete session.matchAssignments[slotPairId];
+        renderArena();
+      }
+    }
+
+    function assignTermToSlot(termId, slotPairId) {
+      Object.keys(session.matchAssignments).forEach(k => {
+        if (session.matchAssignments[k] === termId) {
+          delete session.matchAssignments[k];
+        }
+      });
+      session.matchAssignments[slotPairId] = termId;
+      session.selectedChipId = null;
+      renderArena();
+    }
+
+    function clearMatchAssignments() {
+      if (session.answeredCurrent) return;
+      session.matchAssignments = {};
+      session.selectedChipId = null;
+      renderArena();
+    }
+
+    function submitMatchQuestion() {
+      if (session.answeredCurrent) return;
+      const q = session.questions[session.qIndex];
+      if (!q || q.type !== `match`) return;
+      const allCorrect = q.pairs.every(p => session.matchAssignments[p.id] === p.id);
+      awardQuestionResult(q, allCorrect, { assignments: Object.assign({}, session.matchAssignments) });
+    }
+
+    function nextQuestion() {
+      session.qIndex += 1;
+      session.answeredCurrent = false;
+
+      if (session.qIndex >= session.questions.length) {
+        finalizeRound();
+      } else {
+        initMatchingStateForCurrentQuestion();
+      }
+      renderAll();
+      saveState();
+    }
+
+    function finalizeRound() {
+      const total = session.questions.length;
+      const correctCount = session.roundResults.filter(r => r && r.isCorrect).length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      if (session.mode === `station`) {
+        const stId = session.stationId;
+        if (!appState.stationResults[stId]) {
+          appState.stationResults[stId] = { bestScorePct: 0, attempts: 0, completed: false, answeredMap: {} };
+        }
+        const rec = appState.stationResults[stId];
+        rec.attempts += 1;
+        if (pct > rec.bestScorePct) rec.bestScorePct = pct;
+
+        if (pct >= 60) {
+          rec.completed = true;
+          if (!appState.earnedBadges.includes(stId)) {
+            appState.earnedBadges.push(stId);
+            appState.points += 50;
+            playTone(`badge`);
+            const st = STATIONS.find(s => s.id === stId);
+            showNotice(`مبارك! حصلت على شارة «${st ? st.badgeTitle : ''}» ومكافأة +50 نقطة!`);
+          }
+          if (stId >= appState.highestUnlocked && stId < STATIONS.length) {
+            appState.highestUnlocked = stId + 1;
+          }
+        }
+      } else if (session.mode === `boss`) {
+        if (pct > appState.bossBestScore) appState.bossBestScore = pct;
+        if (pct >= 70) {
+          appState.points += 60;
+          playTone(`badge`);
+          showNotice(`أداء رائع في التحدي الشامل (${pct}%)! حصلت على مكافأة +60 نقطة.`);
+        }
+      }
+    }
+
+    function setUnlockMode(mode) {
+      appState.unlockMode = mode;
+      renderAll();
+      saveState();
+      showNotice(mode === `free`
+        ? `تم فتح جميع المحطات الـ 11 للمراجعة الحرة.`
+        : `تم تفعيل الوضع التدرجي التنافسي.`);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      renderHud();
+      saveState();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth` });
+    }
+
+    function showNotice(msg) {
+      const box = document.getElementById(`global-notice`);
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = `block`;
+      setTimeout(() => {
+        const b = document.getElementById(`global-notice`);
+        if (b && b.textContent === msg) b.style.display = `none`;
+      }, 4500);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `انقر مرة أخرى لتأكيد التصفير`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `إعادة تعيين التقدم`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة تعيين التقدم`;
+      const keepName = appState.studentName;
+      const keepId = appState.studentId;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      appState.studentName = keepName;
+      appState.studentId = keepId;
+      selectStation(1);
+      showNotice(`تمت إعادة تعيين التقدم والنقاط وبدء الرحلة من المحطة الأولى.`);
+    }
+
+    function renderAll() {
+      renderHud();
+      renderStationsRail();
+      renderArena();
+      renderBadgesAndChart();
+    }
+
+    function startSessionForCurrentStation() {
+      const startId = isStationUnlocked(appState.currentStationId) ? appState.currentStationId : 1;
+      const st = STATIONS.find(s => s.id === startId) || STATIONS[0];
+      session = {
+        mode: `station`,
+        stationId: st.id,
+        questions: st.questions.slice(),
+        qIndex: 0,
+        roundResults: [],
+        answeredCurrent: false,
+        showBriefing: false,
+        selectedChipId: null,
+        matchAssignments: {}
+      };
+      initMatchingStateForCurrentQuestion();
+      renderAll();
+    }
+
+    /* =========================================================================
+       KEYBOARD SHORTCUTS
+       ========================================================================= */
+    document.addEventListener(`keydown`, function (ev) {
+      if (!document.getElementById(`student-login-modal`).classList.contains(`is-hidden`)) return;
+      if (!document.getElementById(`teacher-modal`).classList.contains(`is-hidden`)) return;
+      if (session.answeredCurrent || session.qIndex >= session.questions.length) return;
+      const q = session.questions[session.qIndex];
+      if (!q) return;
+      if (q.type === `mcq` && [`1`, `2`, `3`, `4`].includes(ev.key)) {
+        const idx = Number(ev.key) - 1;
+        if (idx >= 0 && idx < q.options.length) answerMcq(idx);
+      }
+    });
+
+    /* =========================================================================
+       BOOT SEQUENCE
+       ========================================================================= */
+    async function initApp() {
+      let cachedUser = null;
+      try {
+        cachedUser = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY));
+      } catch (e) {}
+
+      if (cachedUser && cachedUser.studentName && cachedUser.studentId) {
+        document.getElementById(`student-login-modal`).classList.add(`is-hidden`);
+        appState.studentName = cachedUser.studentName;
+        appState.studentId = cachedUser.studentId;
+        startSessionForCurrentStation();
+
+        try {
+          const cloudData = await cloudFetchStudent(cachedUser.studentId);
+          if (cloudData && typeof cloudData === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), cloudData);
+            appState.studentName = cachedUser.studentName;
+            appState.studentId = cachedUser.studentId;
+            startSessionForCurrentStation();
+          }
+        } catch (e) {}
+      } else {
+        startSessionForCurrentStation();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
