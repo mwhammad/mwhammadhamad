@@ -8,26 +8,18 @@
   <style>
     :root {
       color-scheme: light;
-
-      /* Terracotta Palette */
       --background: #f9f3eb;
       --surface-container-low: #f3e9dc;
       --surface-container: #ede0d0;
       --surface-container-high: #e4d4c0;
       --surface-white: #fcf8f2;
-
-      /* Ink */
       --on-surface: #261b15;
       --on-surface-variant: #57483f;
-
-      /* Borders */
       --outline: #9e8a78;
       --outline-variant: #dfd0be;
       --primary-border-soft: #c98a6b;
       --tertiary-border-soft: #b5d6c9;
       --btn-secondary-border: #c4b29e;
-
-      /* Accents */
       --primary: #b84a24;
       --primary-hover: #9f3d1b;
       --on-primary: #ffffff;
@@ -41,55 +33,37 @@
       --on-error: #ffffff;
       --error-container: #fae6e6;
       --on-error-container: #8a1c1c;
-
-      /* Semantic */
       --positive: #1d6356;
       --positive-container: #e1efe9;
       --warning: #8f6524;
       --warning-container: #f7ead2;
       --focus: #b84a24;
-
-      /* Data Series */
       --data-1: #b84a24;
       --data-2: #1d6356;
       --data-3: #b5893e;
-      --data-4: #8c3838;
       --data-context: #a39384;
-
-      /* Fonts */
       --font-headline: 'Amiri', 'Cormorant Garamond', serif;
       --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
       --font-label: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
-
-      /* Type Scale */
       --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
       --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
       --label-size: 0.78rem;
-
-      /* Shape */
       --rounded-sm: 0.25rem;
       --rounded: 0.375rem;
       --rounded-lg: 0.75rem;
       --rounded-arch: 28px 28px 6px 6px;
       --rounded-full: 9999px;
-
-      /* Borders & Effects */
       --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
       --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
       --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
       --warm-hairline: 1px solid var(--outline-variant);
       --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
-
-      /* Spacing Scale */
       --space-xs: 0.25rem;
       --space-sm: 0.5rem;
       --space-md: 1rem;
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
-
-      /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
       --dur-micro: 120ms;
@@ -110,11 +84,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      letter-spacing: 0;
-      text-transform: none;
-    }
+    button, input, select, textarea { font-family: inherit; }
 
     :focus-visible {
       outline: 2px solid var(--focus);
@@ -131,6 +101,19 @@
       overflow: hidden;
     }
     .page-grid * { min-width: 0; }
+
+    /* Portal Global Announcement Banner */
+    .portal-banner {
+      background: var(--warning-container);
+      border: 1px solid var(--secondary);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-surface);
+      box-shadow: var(--soft-shadow);
+      display: none;
+    }
+    .portal-banner.is-visible { display: block; }
 
     /* Student Identity Bar */
     .student-bar {
@@ -158,12 +141,10 @@
       text-align: center;
       padding-block: var(--space-sm);
     }
-
     .kicker-row {
       display: inline-flex;
       align-items: center;
       gap: var(--space-sm);
-      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
       color: var(--primary);
@@ -173,7 +154,6 @@
       border-radius: var(--rounded-full);
       margin-bottom: var(--space-sm);
     }
-
     .title {
       font-family: var(--font-headline);
       font-weight: 700;
@@ -190,14 +170,12 @@
       text-decoration-thickness: 2px;
       text-underline-offset: 6px;
     }
-
     .hero-lede {
       color: var(--on-surface-variant);
       max-width: 65ch;
       margin: var(--space-sm) auto 0;
       font-size: var(--body-size);
     }
-
     .credits-pill {
       display: inline-flex;
       flex-wrap: wrap;
@@ -214,14 +192,12 @@
       color: var(--secondary);
     }
 
-    /* Brass Diamond Ornamental Divider */
     .ornament-rule {
       display: flex;
       align-items: center;
       gap: var(--space-md);
       margin-block: var(--space-md) var(--space-sm);
       color: var(--secondary);
-      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
     }
@@ -239,7 +215,6 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-md);
     }
-
     .arch-card {
       background: var(--surface-container-low);
       border: var(--warm-hairline);
@@ -256,14 +231,11 @@
       background: var(--primary-container);
       border-color: var(--primary-border-soft);
     }
-
     .arch-label {
-      font-family: var(--font-label);
       font-size: var(--label-size);
       font-weight: 700;
       color: var(--on-surface-variant);
     }
-
     .arch-value {
       font-family: var(--font-headline);
       font-weight: 700;
@@ -272,15 +244,8 @@
       color: var(--on-surface);
       font-variant-numeric: tabular-nums;
     }
-    .arch-card.is-featured .arch-value {
-      color: var(--on-primary-container);
-    }
-
-    .arch-caption {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--tertiary);
-    }
+    .arch-card.is-featured .arch-value { color: var(--on-primary-container); }
+    .arch-caption { font-size: var(--label-size); font-weight: 600; color: var(--tertiary); }
 
     /* Overall Progress Track */
     .master-progress-wrap {
@@ -292,7 +257,6 @@
       flex-direction: column;
       gap: var(--space-sm);
     }
-
     .progress-header-row {
       display: flex;
       flex-wrap: wrap;
@@ -300,7 +264,6 @@
       justify-content: space-between;
       gap: var(--space-sm);
     }
-
     .progress-track {
       width: 100%;
       height: 12px;
@@ -308,7 +271,6 @@
       border-radius: var(--rounded-full);
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -317,7 +279,7 @@
       transition: width var(--dur-long) var(--ease-out);
     }
 
-    /* Toolbar */
+    /* Toolbar & Buttons */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -325,15 +287,12 @@
       justify-content: space-between;
       gap: var(--space-sm);
     }
-
     .toolbar-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: var(--space-sm);
     }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -350,70 +309,28 @@
                   transform var(--dur-micro) var(--ease-out),
                   box-shadow var(--dur-short) var(--ease-out);
     }
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-sm { min-height: 36px; padding: var(--space-xs) var(--space-md); font-size: var(--label-size); }
 
-    .btn-sm {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: var(--label-size);
-    }
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--soft-shadow); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: var(--soft-shadow-raised); }
 
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: var(--soft-shadow);
-    }
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-      box-shadow: var(--soft-shadow-raised);
-    }
+    .btn-secondary { background: var(--surface-white); color: var(--on-surface); border-color: var(--btn-secondary-border); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-container); }
 
-    .btn-secondary {
-      background: var(--surface-white);
-      color: var(--on-surface);
-      border-color: var(--btn-secondary-border);
-    }
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-container);
-    }
+    .btn-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); border-color: var(--tertiary-border-soft); }
+    .btn-tertiary:hover:not(:disabled) { background: var(--surface-container-high); }
 
-    .btn-tertiary {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      border-color: var(--tertiary-border-soft);
-    }
-    .btn-tertiary:hover:not(:disabled) {
-      background: var(--surface-container-high);
-    }
+    .btn-teacher { background: var(--warning-container); color: var(--warning); border-color: var(--secondary); }
+    .btn-teacher:hover:not(:disabled) { background: var(--surface-container-high); }
 
-    .btn-teacher {
-      background: var(--warning-container);
-      color: var(--warning);
-      border-color: var(--secondary);
-    }
-    .btn-teacher:hover:not(:disabled) {
-      background: var(--surface-container-high);
-    }
+    .btn-admin { background: #261b15; color: #fcf8f2; border-color: #8f6524; }
+    .btn-admin:hover:not(:disabled) { background: #3d2c23; box-shadow: var(--soft-shadow-raised); }
 
-    .btn-ghost-danger {
-      background: transparent;
-      color: var(--error);
-      border-color: var(--outline-variant);
-    }
-    .btn-ghost-danger:hover:not(:disabled) {
-      background: var(--error-container);
-    }
-    .btn-ghost-danger[data-armed="true"] {
-      background: var(--error);
-      color: var(--on-error);
-      border-color: var(--error);
-    }
+    .btn-ghost-danger { background: transparent; color: var(--error); border-color: var(--outline-variant); }
+    .btn-ghost-danger:hover:not(:disabled) { background: var(--error-container); }
+    .btn-ghost-danger[data-armed="true"] { background: var(--error); color: var(--on-error); border-color: var(--error); }
 
     .badge-emerald {
       display: inline-flex;
@@ -427,7 +344,6 @@
       font-size: var(--label-size);
       font-weight: 700;
     }
-
     .badge-brass {
       display: inline-flex;
       align-items: center;
@@ -435,6 +351,18 @@
       background: var(--warning-container);
       color: var(--warning);
       border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .badge-danger {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid var(--error);
       padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded-full);
       font-size: var(--label-size);
@@ -460,13 +388,8 @@
       font-size: var(--label-size);
       font-weight: 700;
       cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
     }
-    .mode-btn.is-active {
-      background: var(--surface-white);
-      color: var(--primary);
-      box-shadow: var(--soft-shadow);
-    }
+    .mode-btn.is-active { background: var(--surface-white); color: var(--primary); box-shadow: var(--soft-shadow); }
 
     /* Main Workspace Layout */
     .workspace-grid {
@@ -475,8 +398,6 @@
       gap: var(--space-lg);
       align-items: start;
     }
-
-    /* 11-Station Rail */
     .stations-panel {
       background: var(--surface-container-low);
       border: var(--warm-hairline);
@@ -487,7 +408,6 @@
       flex-direction: column;
       gap: var(--space-sm);
     }
-
     .panel-title-row {
       display: flex;
       align-items: center;
@@ -496,7 +416,6 @@
       padding-bottom: var(--space-xs);
       border-bottom: var(--warm-hairline);
     }
-
     .panel-heading {
       font-family: var(--font-headline);
       font-size: var(--headline-size);
@@ -504,13 +423,7 @@
       margin: 0;
       color: var(--on-surface);
     }
-
-    .stations-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
+    .stations-list { display: flex; flex-direction: column; gap: var(--space-xs); }
     .station-btn {
       width: 100%;
       min-height: 48px;
@@ -524,29 +437,11 @@
       color: var(--on-surface);
       text-align: right;
       cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out),
-                  transform var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
     }
-    .station-btn:hover:not(:disabled) {
-      background: var(--primary-container);
-      box-shadow: var(--soft-shadow);
-    }
-    .station-btn.is-current {
-      background: var(--primary-container);
-      border-color: var(--primary-border-soft);
-      box-shadow: var(--soft-shadow);
-    }
-    .station-btn.is-completed {
-      border-color: var(--tertiary-border-soft);
-    }
-    .station-btn.is-locked {
-      background: var(--surface-container);
-      color: var(--on-surface-variant);
-      opacity: 0.72;
-      cursor: not-allowed;
-    }
-
+    .station-btn:hover:not(:disabled) { background: var(--primary-container); box-shadow: var(--soft-shadow); }
+    .station-btn.is-current { background: var(--primary-container); border-color: var(--primary-border-soft); box-shadow: var(--soft-shadow); }
+    .station-btn.is-completed { border-color: var(--tertiary-border-soft); }
+    .station-btn.is-locked { background: var(--surface-container); color: var(--on-surface-variant); opacity: 0.72; cursor: not-allowed; }
     .station-num {
       flex-shrink: 0;
       width: 30px;
@@ -559,32 +454,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-variant-numeric: tabular-nums;
     }
-    .station-btn.is-current .station-num {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-    .station-btn.is-completed .station-num {
-      background: var(--tertiary);
-      color: var(--on-primary);
-    }
-
-    .station-meta {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .station-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      line-height: 1.3;
-    }
-    .station-sub {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
+    .station-btn.is-current .station-num { background: var(--primary); color: var(--on-primary); }
+    .station-btn.is-completed .station-num { background: var(--tertiary); color: var(--on-primary); }
+    .station-meta { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .station-title { font-weight: 700; font-size: 0.9rem; line-height: 1.3; }
+    .station-sub { font-size: var(--label-size); color: var(--on-surface-variant); }
 
     /* Arena Card */
     .arena-panel {
@@ -597,7 +472,6 @@
       flex-direction: column;
       gap: var(--space-lg);
     }
-
     .arena-top {
       display: flex;
       flex-wrap: wrap;
@@ -607,14 +481,7 @@
       padding-bottom: var(--space-md);
       border-bottom: var(--warm-hairline);
     }
-
-    .arena-station-kicker {
-      font-size: var(--label-size);
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: var(--space-xs);
-    }
-
+    .arena-station-kicker { font-size: var(--label-size); font-weight: 700; color: var(--primary); margin-bottom: var(--space-xs); }
     .arena-station-title {
       font-family: var(--font-headline);
       font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
@@ -623,81 +490,26 @@
       line-height: 1.25;
       color: var(--on-surface);
     }
+    .arena-station-desc { color: var(--on-surface-variant); margin: var(--space-xs) 0 0; font-size: 0.92rem; }
 
-    .arena-station-desc {
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0;
-      font-size: 0.92rem;
-    }
+    .q-dots { display: flex; align-items: center; gap: var(--space-xs); flex-wrap: wrap; }
+    .q-dot { width: 28px; height: 8px; border-radius: var(--rounded-full); background: var(--surface-container-high); }
+    .q-dot.is-active { background: var(--primary); width: 38px; }
+    .q-dot.is-correct { background: var(--positive); }
+    .q-dot.is-wrong { background: var(--error); }
 
-    /* Question Progress Dots */
-    .q-dots {
-      display: flex;
-      align-items: center;
-      gap: var(--space-xs);
-      flex-wrap: wrap;
-    }
-    .q-dot {
-      width: 28px;
-      height: 8px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container-high);
-      transition: background-color var(--dur-short) var(--ease-out);
-    }
-    .q-dot.is-active {
-      background: var(--primary);
-      width: 38px;
-    }
-    .q-dot.is-correct {
-      background: var(--positive);
-    }
-    .q-dot.is-wrong {
-      background: var(--error);
-    }
-
-    /* Quick Study Briefing Drawer */
     .briefing-box {
       background: var(--surface-container-low);
       border-right: 4px solid var(--secondary);
       border-radius: var(--rounded);
       padding: var(--space-md);
       font-size: 0.92rem;
-      color: var(--on-surface);
     }
-    .briefing-box h4 {
-      margin: 0 0 var(--space-xs);
-      color: var(--secondary);
-      font-size: 0.95rem;
-    }
-    .briefing-box ul {
-      margin: 0;
-      padding-inline-start: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
+    .briefing-box h4 { margin: 0 0 var(--space-xs); color: var(--secondary); font-size: 0.95rem; }
+    .briefing-box ul { margin: 0; padding-inline-start: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
 
-    /* Question Stage */
-    .question-card {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      animation: fadeSlideIn var(--dur-short) var(--ease-out);
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .q-type-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
+    .question-card { display: flex; flex-direction: column; gap: var(--space-md); }
+    .q-type-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
     .q-prompt {
       font-family: var(--font-headline);
       font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
@@ -705,20 +517,10 @@
       line-height: 1.5;
       color: var(--on-surface);
       margin: 0;
-      max-width: 65ch;
     }
 
-    /* MCQ & TF Options */
-    .options-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-sm);
-    }
-    .options-grid.is-tf {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-    }
-
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-sm); }
+    .options-grid.is-tf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
     .option-btn {
       min-height: 54px;
       display: flex;
@@ -733,33 +535,12 @@
       font-size: var(--body-size);
       font-weight: 500;
       cursor: pointer;
-      transition: background-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  transform var(--dur-micro) var(--ease-out);
     }
-    .option-btn:hover:not(:disabled) {
-      background: var(--primary-container);
-      box-shadow: var(--soft-shadow);
-    }
-    .option-btn:disabled {
-      cursor: default;
-    }
-
-    .option-btn.is-correct {
-      background: var(--positive-container);
-      color: var(--on-tertiary-container);
-      border-color: var(--positive);
-      box-shadow: 0 0 0 2px var(--positive);
-    }
-    .option-btn.is-wrong {
-      background: var(--error-container);
-      color: var(--on-error-container);
-      border-color: var(--error);
-      box-shadow: 0 0 0 2px var(--error);
-    }
-    .option-btn.is-dimmed {
-      opacity: 0.65;
-    }
+    .option-btn:hover:not(:disabled) { background: var(--primary-container); box-shadow: var(--soft-shadow); }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.is-correct { background: var(--positive-container); color: var(--on-tertiary-container); border-color: var(--positive); box-shadow: 0 0 0 2px var(--positive); }
+    .option-btn.is-wrong { background: var(--error-container); color: var(--on-error-container); border-color: var(--error); box-shadow: 0 0 0 2px var(--error); }
+    .option-btn.is-dimmed { opacity: 0.65; }
 
     .option-key {
       flex-shrink: 0;
@@ -775,38 +556,12 @@
       font-size: var(--label-size);
       color: var(--secondary);
     }
-    .option-btn.is-correct .option-key {
-      background: var(--positive);
-      color: var(--on-primary);
-      border-color: var(--positive);
-    }
-    .option-btn.is-wrong .option-key {
-      background: var(--error);
-      color: var(--on-error);
-      border-color: var(--error);
-    }
+    .option-btn.is-correct .option-key { background: var(--positive); color: var(--on-primary); border-color: var(--positive); }
+    .option-btn.is-wrong .option-key { background: var(--error); color: var(--on-error); border-color: var(--error); }
 
-    /* Drag & Drop / Click-to-Pair Matching UI */
-    .match-helper {
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-      background: var(--surface-container-low);
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--warm-hairline);
-    }
-
-    .match-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding: var(--space-md);
-      background: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      border: 1px dashed var(--outline);
-      min-height: 64px;
-    }
-
+    /* Matching UI */
+    .match-helper { font-size: 0.9rem; color: var(--on-surface-variant); background: var(--surface-container-low); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: var(--warm-hairline); }
+    .match-bank { display: flex; flex-wrap: wrap; gap: var(--space-sm); padding: var(--space-md); background: var(--surface-container-low); border-radius: var(--rounded-lg); border: 1px dashed var(--outline); min-height: 64px; }
     .match-chip {
       min-height: 44px;
       padding: var(--space-sm) var(--space-md);
@@ -820,286 +575,50 @@
       display: inline-flex;
       align-items: center;
       gap: var(--space-xs);
-      box-shadow: var(--soft-shadow);
-      transition: transform var(--dur-micro) var(--ease-out),
-                  background-color var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out);
     }
-    .match-chip:hover:not(:disabled) {
-      background: var(--primary-container);
-      box-shadow: var(--soft-shadow-raised);
-    }
-    .match-chip.is-selected {
-      background: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-      box-shadow: var(--focus-ring);
-    }
-    .match-chip.is-dragging {
-      opacity: 0.5;
-    }
-
-    .match-rows {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-sm);
-    }
-
-    .match-row {
-      display: grid;
-      grid-template-columns: minmax(170px, 240px) minmax(0, 1fr);
-      gap: var(--space-md);
-      align-items: stretch;
-      background: var(--surface-container-low);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-sm);
-    }
-
-    .drop-zone {
-      min-height: 52px;
-      border-radius: var(--rounded);
-      border: 2px dashed var(--outline);
-      background: var(--surface-white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-xs) var(--space-sm);
-      cursor: pointer;
-      text-align: center;
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      transition: background-color var(--dur-short) var(--ease-out),
-                  border-color var(--dur-short) var(--ease-out);
-    }
-    .drop-zone.is-dragover {
-      background: var(--primary-container);
-      border-color: var(--primary);
-    }
-    .drop-zone.has-chip {
-      border-style: solid;
-      border-color: var(--secondary);
-      background: var(--primary-container);
-    }
-    .drop-zone.is-correct {
-      border-color: var(--positive);
-      background: var(--positive-container);
-      color: var(--on-tertiary-container);
-    }
-    .drop-zone.is-wrong {
-      border-color: var(--error);
-      background: var(--error-container);
-      color: var(--on-error-container);
-    }
-
-    .match-def {
-      display: flex;
-      align-items: center;
-      padding: var(--space-xs) var(--space-sm);
-      font-size: 0.94rem;
-      line-height: 1.5;
-      color: var(--on-surface);
-    }
+    .match-chip.is-selected { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+    .match-rows { display: grid; grid-template-columns: 1fr; gap: var(--space-sm); }
+    .match-row { display: grid; grid-template-columns: minmax(170px, 240px) minmax(0, 1fr); gap: var(--space-md); align-items: stretch; background: var(--surface-container-low); border: var(--warm-hairline); border-radius: var(--rounded-lg); padding: var(--space-sm); }
+    .drop-zone { min-height: 52px; border-radius: var(--rounded); border: 2px dashed var(--outline); background: var(--surface-white); display: flex; align-items: center; justify-content: center; padding: var(--space-xs) var(--space-sm); cursor: pointer; text-align: center; font-size: var(--label-size); color: var(--on-surface-variant); }
+    .drop-zone.has-chip { border-style: solid; border-color: var(--secondary); background: var(--primary-container); }
+    .drop-zone.is-correct { border-color: var(--positive); background: var(--positive-container); color: var(--on-tertiary-container); }
+    .drop-zone.is-wrong { border-color: var(--error); background: var(--error-container); color: var(--on-error-container); }
+    .match-def { display: flex; align-items: center; padding: var(--space-xs) var(--space-sm); font-size: 0.94rem; }
 
     /* Feedback Box */
-    .feedback-box {
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-      animation: fadeSlideIn var(--dur-short) var(--ease-out);
-    }
-    .feedback-box.is-correct {
-      background: var(--positive-container);
-      border: 1px solid var(--tertiary-border-soft);
-      border-right: 5px solid var(--positive);
-    }
-    .feedback-box.is-wrong {
-      background: var(--error-container);
-      border: 1px solid var(--outline-variant);
-      border-right: 5px solid var(--error);
-    }
+    .feedback-box { border-radius: var(--rounded-lg); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); }
+    .feedback-box.is-correct { background: var(--positive-container); border: 1px solid var(--tertiary-border-soft); border-right: 5px solid var(--positive); }
+    .feedback-box.is-wrong { background: var(--error-container); border: 1px solid var(--outline-variant); border-right: 5px solid var(--error); }
+    .feedback-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); font-weight: 700; font-size: 1.05rem; }
+    .feedback-quote { background: var(--surface-white); border: var(--warm-hairline); border-right: 3px solid var(--secondary); border-radius: var(--rounded); padding: var(--space-sm) var(--space-md); font-size: 0.9rem; color: var(--on-surface-variant); }
+    .arena-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-sm); }
 
-    .feedback-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .feedback-box.is-correct .feedback-head { color: var(--on-tertiary-container); }
-    .feedback-box.is-wrong .feedback-head { color: var(--on-error-container); }
+    /* Summary & Badges */
+    .summary-hero { background: var(--primary-container); border: 1px solid var(--primary-border-soft); border-radius: var(--rounded-arch); padding: var(--space-xl) var(--space-lg); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-md); }
+    .badge-medallion { width: 88px; height: 88px; border-radius: var(--rounded-full); background: var(--surface-white); border: 2px solid var(--secondary); display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .summary-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); width: 100%; }
+    .mini-stat { background: var(--surface-white); border: var(--warm-hairline); border-radius: var(--rounded); padding: var(--space-md); text-align: center; }
+    .mini-stat-val { font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    .mini-stat-lbl { font-size: var(--label-size); color: var(--on-surface-variant); font-weight: 600; }
 
-    .feedback-quote {
-      background: var(--surface-white);
-      border: var(--warm-hairline);
-      border-right: 3px solid var(--secondary);
-      border-radius: var(--rounded);
-      padding: var(--space-sm) var(--space-md);
-      font-size: 0.9rem;
-      color: var(--on-surface-variant);
-    }
-    .feedback-quote strong {
-      color: var(--secondary);
-    }
+    .collection-section { background: var(--surface-container-low); border: var(--warm-hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-lg); }
+    .badges-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: var(--space-md); }
+    .badge-card { background: var(--surface-white); border: var(--warm-hairline); border-radius: var(--rounded-arch); padding: var(--space-md); text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--space-xs); }
+    .badge-card.is-earned { border-color: var(--primary-border-soft); background: var(--primary-container); }
+    .badge-card.is-locked { opacity: 0.62; filter: grayscale(0.75); }
+    .badge-icon-wrap { width: 52px; height: 52px; border-radius: var(--rounded-full); background: var(--surface-container-low); border: 1px solid var(--outline-variant); display: flex; align-items: center; justify-content: center; color: var(--tertiary); }
+    .chart-box { background: var(--surface-white); border: var(--warm-hairline); border-radius: var(--rounded-lg); padding: var(--space-lg); min-height: 260px; }
 
-    .arena-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      padding-top: var(--space-sm);
-    }
-
-    /* Station Summary Card */
-    .summary-hero {
-      background: var(--primary-container);
-      border: 1px solid var(--primary-border-soft);
-      border-radius: var(--rounded-arch);
-      padding: var(--space-xl) var(--space-lg);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    .badge-medallion {
-      width: 88px;
-      height: 88px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-white);
-      border: 2px solid var(--secondary);
-      box-shadow: var(--soft-shadow-raised);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-    }
-
-    .summary-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-      width: 100%;
-    }
-
-    .mini-stat {
-      background: var(--surface-white);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      text-align: center;
-    }
-    .mini-stat-val {
-      font-family: var(--font-headline);
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-    }
-    .mini-stat-lbl {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      font-weight: 600;
-    }
-
-    /* Badges & Analytics Drawer Section */
-    .collection-section {
-      background: var(--surface-container-low);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .badges-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-      gap: var(--space-md);
-    }
-
-    .badge-card {
-      background: var(--surface-white);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded-arch);
-      padding: var(--space-md);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-xs);
-      transition: box-shadow var(--dur-short) var(--ease-out);
-    }
-    .badge-card.is-earned {
-      border-color: var(--primary-border-soft);
-      background: var(--primary-container);
-      box-shadow: var(--soft-shadow);
-    }
-    .badge-card.is-locked {
-      opacity: 0.62;
-      filter: grayscale(0.75);
-    }
-
-    .badge-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: var(--rounded-full);
-      background: var(--surface-container-low);
-      border: 1px solid var(--outline-variant);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--tertiary);
-    }
-    .badge-card.is-earned .badge-icon-wrap {
-      background: var(--surface-white);
-      border-color: var(--secondary);
-      color: var(--primary);
-    }
-
-    .chart-box {
-      background: var(--surface-white);
-      border: var(--warm-hairline);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      min-height: 260px;
-    }
-
-    .inline-toast {
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-      border: 1px solid var(--tertiary-border-soft);
-      font-size: var(--label-size);
-      font-weight: 600;
-    }
-
-    .footer-note {
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--on-surface-variant);
-      padding-block: var(--space-md);
-      border-top: var(--warm-hairline);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
+    .inline-toast { padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); background: var(--tertiary-container); color: var(--on-tertiary-container); border: 1px solid var(--tertiary-border-soft); font-size: var(--label-size); font-weight: 600; }
+    .footer-note { text-align: center; font-size: 0.88rem; color: var(--on-surface-variant); padding-block: var(--space-md); border-top: var(--warm-hairline); display: flex; flex-direction: column; gap: var(--space-xs); }
 
     /* =========================================================================
-       MODALS: STUDENT LOGIN & TEACHER DASHBOARD
+       MODALS: STUDENT LOGIN, TEACHER DASHBOARD, SITE ADMIN DASHBOARD
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(38, 27, 21, 0.65);
+      background: rgba(38, 27, 21, 0.72);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -1107,9 +626,7 @@
       padding: var(--space-md);
       z-index: 999;
     }
-    .modal-backdrop.is-hidden {
-      display: none;
-    }
+    .modal-backdrop.is-hidden { display: none; }
 
     .modal-card {
       background: var(--surface-white);
@@ -1117,7 +634,7 @@
       border-radius: var(--rounded-lg);
       box-shadow: var(--soft-shadow-raised);
       width: 100%;
-      max-width: 500px;
+      max-width: 540px;
       padding: var(--space-xl);
       display: flex;
       flex-direction: column;
@@ -1125,23 +642,13 @@
       max-height: 92vh;
       overflow-y: auto;
     }
-    .modal-card.is-wide {
-      max-width: 980px;
-    }
+    .modal-card.is-wide { max-width: 1040px; }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-    .form-label {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--on-surface);
-    }
-    .form-input {
+    .form-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+    .form-label { font-weight: 700; font-size: 0.92rem; color: var(--on-surface); }
+    .form-input, .form-select, .form-textarea {
       width: 100%;
-      min-height: 46px;
+      min-height: 44px;
       padding: var(--space-sm) var(--space-md);
       border-radius: var(--rounded);
       border: 1px solid var(--outline);
@@ -1149,83 +656,81 @@
       color: var(--on-surface);
       font-size: var(--body-size);
     }
-    .form-input:focus {
+    .form-textarea { min-height: 82px; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
       outline: none;
       border-color: var(--primary);
       background: var(--surface-white);
       box-shadow: var(--focus-ring);
     }
-    .form-error {
-      color: var(--error);
-      font-size: var(--label-size);
-      font-weight: 700;
-      display: none;
-    }
+    .form-error { color: var(--error); font-size: var(--label-size); font-weight: 700; display: none; }
 
-    /* Teacher Table */
-    .teacher-table-wrap {
-      width: 100%;
-      overflow-x: auto;
+    /* Rules Box on Login */
+    .rules-box {
+      background: var(--surface-container-low);
       border: var(--warm-hairline);
+      border-right: 4px solid var(--tertiary);
       border-radius: var(--rounded);
-      background: var(--surface-white);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.86rem;
     }
-    .teacher-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: right;
-      font-size: 0.9rem;
+    .rules-box ul { margin: var(--space-xs) 0 0; padding-inline-start: var(--space-lg); }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
     }
-    .teacher-table th {
-      background: var(--surface-container);
+    .admin-tab-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
       color: var(--on-surface);
       font-weight: 700;
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--warm-hairline);
-      white-space: nowrap;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
-    .teacher-table td {
-      padding: var(--space-sm) var(--space-md);
-      border-bottom: var(--warm-hairline);
-      vertical-align: middle;
+    .admin-tab-btn.is-active {
+      background: #261b15;
+      color: #fcf8f2;
+      border-color: #261b15;
     }
-    .teacher-table tr:hover td {
+    .admin-pane { display: none; flex-direction: column; gap: var(--space-md); }
+    .admin-pane.is-active { display: flex; }
+
+    .admin-section-card {
       background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
     }
+
+    /* Tables */
+    .teacher-table-wrap { width: 100%; overflow-x: auto; border: var(--warm-hairline); border-radius: var(--rounded); background: var(--surface-white); }
+    .teacher-table { width: 100%; border-collapse: collapse; text-align: right; font-size: 0.9rem; }
+    .teacher-table th { background: var(--surface-container); color: var(--on-surface); font-weight: 700; padding: var(--space-sm) var(--space-md); border-bottom: var(--warm-hairline); white-space: nowrap; }
+    .teacher-table td { padding: var(--space-sm) var(--space-md); border-bottom: var(--warm-hairline); vertical-align: middle; }
 
     @media (max-width: 900px) {
-      .workspace-grid {
-        grid-template-columns: 1fr;
-      }
-      .hud-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
     @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-sm);
-        gap: var(--space-md);
-      }
-      .hud-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: var(--space-sm);
-      }
-      .options-grid.is-tf {
-        grid-template-columns: 1fr;
-      }
-      .match-row {
-        grid-template-columns: 1fr;
-      }
-      .summary-stats {
-        grid-template-columns: 1fr;
-      }
-      .arena-panel {
-        padding: var(--space-md);
-      }
-      .modal-card {
-        padding: var(--space-lg);
-      }
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hud-grid { grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+      .options-grid.is-tf { grid-template-columns: 1fr; }
+      .match-row { grid-template-columns: 1fr; }
+      .summary-stats { grid-template-columns: 1fr; }
+      .arena-panel { padding: var(--space-md); }
+      .modal-card { padding: var(--space-lg); }
     }
   </style>
 </head>
@@ -1249,6 +754,15 @@
         </div>
       </div>
 
+      <!-- Login Notice / Safe Mode Alert -->
+      <div id="login-announcement-box" class="portal-banner" style="margin: 0;"></div>
+
+      <!-- Safe Mode Lock Screen when Enabled by Admin -->
+      <div id="safe-mode-lock-box" style="display:none; background: var(--error-container); border: 1px solid var(--error); border-radius: var(--rounded-lg); padding: var(--space-md); text-align: center;">
+        <strong style="color: var(--on-error-container); font-size: 1.05rem;">🔒 البوابة في الوضع الآمن (مغلقة حالياً للصيانة أو الاختبار)</strong>
+        <p id="safe-mode-lock-reason" style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface);"></p>
+      </div>
+
       <form id="student-login-form" onsubmit="handleStudentLogin(event)" style="display:flex; flex-direction:column; gap: var(--space-md);">
         <div class="form-group">
           <label class="form-label" for="input-student-name">الاسم الرباعي للطالب/ـة *</label>
@@ -1260,6 +774,16 @@
           <input type="text" id="input-student-id" class="form-input" placeholder="مثال: 202310452" required inputmode="numeric">
         </div>
 
+        <!-- Portal Rules Box -->
+        <div class="rules-box" id="login-rules-container">
+          <strong style="color: var(--tertiary);">📜 قواعد وقوانين البوابة:</strong>
+          <ul id="login-rules-list"></ul>
+          <label style="display:flex; align-items:center; gap: var(--space-xs); margin-top: var(--space-sm); font-weight: 700; cursor: pointer;">
+            <input type="checkbox" id="accept-rules-checkbox" checked required>
+            <span>أتعهد بالالتزام بقواعد البوابة والأمانة العلمية أثناء الحل.</span>
+          </label>
+        </div>
+
         <div id="login-error-msg" class="form-error"></div>
 
         <button type="submit" class="btn btn-primary" id="btn-start-journey" style="width: 100%;">
@@ -1267,11 +791,16 @@
         </button>
       </form>
 
-      <div style="border-top: var(--warm-hairline); padding-top: var(--space-sm); display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size: var(--label-size); color: var(--on-surface-variant);">خاص بمدرّس المساق:</span>
-        <button type="button" class="btn btn-teacher btn-sm" onclick="openTeacherModal()">
-          🔐 دخول المدرس
-        </button>
+      <div style="border-top: var(--warm-hairline); padding-top: var(--space-sm); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+        <span style="font-size: var(--label-size); color: var(--on-surface-variant);">بوابات الإدارة والإشراف:</span>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-teacher btn-sm" onclick="openTeacherModal()">
+            🔐 دخول المدرس
+          </button>
+          <button type="button" class="btn btn-admin btn-sm" onclick="openAdminModal()">
+            🛡️ مدير الموقع
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1280,8 +809,7 @@
        MODAL 2: TEACHER DASHBOARD OVERLAY
        ===================================================================== -->
   <div class="modal-backdrop is-hidden" id="teacher-modal" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
-    <div class="modal-card is-wide" id="teacher-modal-card">
-      <!-- Password Gate View -->
+    <div class="modal-card is-wide">
       <div id="teacher-auth-view" style="max-width: 420px; margin: 0 auto; width: 100%; display:flex; flex-direction:column; gap: var(--space-md);">
         <div style="text-align: center;">
           <span class="badge-brass">بوابة الإشراف الأكاديمي</span>
@@ -1295,7 +823,7 @@
 
         <form onsubmit="verifyTeacherPassword(event)" style="display:flex; flex-direction:column; gap: var(--space-md);">
           <div class="form-group">
-            <label class="form-label" for="teacher-pass-input">كلمة المرور</label>
+            <label class="form-label" for="teacher-pass-input">كلمة مرور المدرس</label>
             <input type="password" id="teacher-pass-input" class="form-input" placeholder="أدخل كلمة المرور هنا..." required>
           </div>
           <div id="teacher-auth-error" class="form-error">كلمة المرور غير صحيحة، يرجى المحاولة مرة أخرى.</div>
@@ -1306,11 +834,10 @@
         </form>
       </div>
 
-      <!-- Authenticated Teacher Dashboard View -->
       <div id="teacher-dashboard-view" style="display:none; flex-direction:column; gap: var(--space-md);">
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm); border-bottom: var(--warm-hairline); padding-bottom: var(--space-sm);">
           <div>
-            <span class="badge-emerald">متصل بقاعدة البيانات السحابية</span>
+            <span class="badge-emerald" id="active-teacher-badge">متصل بقاعدة البيانات السحابية</span>
             <h2 style="font-family: var(--font-headline); font-size: 1.5rem; margin: var(--space-xs) 0 0;">
               سجل أداء الطلبة — المحاضرات (1 إلى 11)
             </h2>
@@ -1322,8 +849,7 @@
           </div>
         </div>
 
-        <!-- Summary KPIs -->
-        <div class="summary-stats" id="teacher-kpis">
+        <div class="summary-stats">
           <div class="mini-stat">
             <div class="mini-stat-val" id="kpi-total-students">0</div>
             <div class="mini-stat-lbl">إجمالي الطلبة المسجلين</div>
@@ -1338,13 +864,11 @@
           </div>
         </div>
 
-        <!-- Search & Filter -->
         <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
           <input type="text" id="teacher-search-input" class="form-input" style="max-width: 340px; min-height: 40px;" placeholder="ابحث بالاسم الرباعي أو الرقم الجامعي..." oninput="renderTeacherTable()">
           <span id="teacher-status-text" style="font-size: var(--label-size); color: var(--on-surface-variant);"></span>
         </div>
 
-        <!-- Students Table -->
         <div class="teacher-table-wrap">
           <table class="teacher-table">
             <thead>
@@ -1370,10 +894,277 @@
   </div>
 
   <!-- =====================================================================
+       MODAL 3: SUPER ADMIN DASHBOARD (مدير الموقع)
+       ===================================================================== -->
+  <div class="modal-backdrop is-hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-card is-wide">
+      <!-- Admin Password Gate -->
+      <div id="admin-auth-view" style="max-width: 430px; margin: 0 auto; width: 100%; display:flex; flex-direction:column; gap: var(--space-md);">
+        <div style="text-align: center;">
+          <span class="badge-danger">صلاحيات الإدارة العليا</span>
+          <h2 id="admin-modal-title" style="font-family: var(--font-headline); font-size: 1.6rem; margin: var(--space-sm) 0 var(--space-xs);">
+            🛡️ لوحة مدير الموقع
+          </h2>
+          <p style="margin: 0; color: var(--on-surface-variant); font-size: 0.9rem;">
+            أدخل كلمة مرور مدير الموقع للتحكم الكامل بالبوابة والأسئلة والمدرسين والوضع الآمن.
+          </p>
+        </div>
+
+        <form onsubmit="verifyAdminPassword(event)" style="display:flex; flex-direction:column; gap: var(--space-md);">
+          <div class="form-group">
+            <label class="form-label" for="admin-pass-input">كلمة مرور مدير الموقع</label>
+            <input type="password" id="admin-pass-input" class="form-input" placeholder="أدخل كلمة مرور المدير..." required>
+          </div>
+          <div id="admin-auth-error" class="form-error">كلمة مرور مدير الموقع غير صحيحة.</div>
+          <div style="display:flex; gap: var(--space-sm);">
+            <button type="submit" class="btn btn-admin" style="flex:1;">دخول الإدارة</button>
+            <button type="button" class="btn btn-secondary" onclick="closeAdminModal()">إغلاق</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Authenticated Super Admin Panel -->
+      <div id="admin-dashboard-view" style="display:none; flex-direction:column; gap: var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm); border-bottom: var(--warm-hairline); padding-bottom: var(--space-sm);">
+          <div>
+            <span class="badge-danger">🛡️ وضع مدير الموقع الكامل</span>
+            <h2 style="font-family: var(--font-headline); font-size: 1.5rem; margin: var(--space-xs) 0 0;">
+              مركز التحكم الشامل — مساق رعاية ذوي الاحتياجات الخاصة
+            </h2>
+          </div>
+          <div class="toolbar-group">
+            <span id="admin-sync-indicator" class="badge-emerald">متزامن سحابياً ✓</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeAdminModal()">إغلاق</button>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn is-active" onclick="switchAdminTab('tab-security', this)">🛡️ الوضع الآمن والتنبيهات</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-rules', this)">📜 قواعد وقوانين البوابة</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-staff', this)">👨‍🏫 المدرسون وكلمات المرور</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-questions', this)">❓ إدارة الأسئلة</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tab-students', this)">📊 سجلات الطلبة</button>
+        </div>
+
+        <!-- TAB 1: SAFE MODE & PORTAL ANNOUNCEMENTS -->
+        <div id="tab-security" class="admin-pane is-active">
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">1. تشغيل / إيقاف الوضع الآمن للبوابة</h3>
+            <p style="margin:0; font-size:0.88rem; color: var(--on-surface-variant);">
+              عند تفعيل <strong>إغلاق البوابة (الوضع الآمن)</strong>، يُمنع الطلبة من الدخول أو تقديم الاختبارات مؤقتاً وتظهر لهم رسالة الصيانة، بينما يبقى دخول المدرسين ومدير الموقع متاحاً.
+            </p>
+            <label style="display:flex; align-items:center; gap: var(--space-sm); font-weight:700; cursor:pointer; padding: var(--space-xs) 0;">
+              <input type="checkbox" id="admin-safe-mode-toggle" style="width:20px; height:20px;">
+              <span>تفعيل إغلاق البوابة (الوضع الآمن / الصيانة)</span>
+            </label>
+            <div class="form-group">
+              <label class="form-label" for="admin-safe-mode-msg">رسالة الوضع الآمن التي تظهر للطلبة عند الإغلاق:</label>
+              <input type="text" id="admin-safe-mode-msg" class="form-input" placeholder="مثال: البوابة مغلقة حالياً لتحديث الأسئلة، يرجى العودة الساعة 8 مساءً.">
+            </div>
+            <label style="display:flex; align-items:center; gap: var(--space-sm); font-weight:700; cursor:pointer; padding: var(--space-xs) 0;">
+              <input type="checkbox" id="admin-strict-lock-toggle" style="width:20px; height:20px;">
+              <span>فرض الوضع التدرجي الصارم (منع الطلبة من فتح المحطات مسبقاً)</span>
+            </label>
+          </div>
+
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">2. وضع ملاحظات وإعلانات عامة على البوابة</h3>
+            <p style="margin:0; font-size:0.88rem; color: var(--on-surface-variant);">
+              تظهر هذه الملاحظة في شريط بارز أعلى صفحة الطالب وشاشة تسجيل الدخول فور حفظها. اترك الحقل فارغاً لإخفاء التنبيه.
+            </p>
+            <div class="form-group">
+              <label class="form-label" for="admin-announcement-input">نص الملاحظة أو الإعلان للطلبة:</label>
+              <textarea id="admin-announcement-input" class="form-textarea" placeholder="مثال: تنبيه هام: آخر موعد لإتمام المحطات الإحدى عشرة هو يوم الخميس القادم..."></textarea>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="saveSecurityAndAnnouncement()">حفظ إعدادات الوضع الآمن والملاحظة سحابياً</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PORTAL RULES & REGULATIONS -->
+        <div id="tab-rules" class="admin-pane">
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">إضافة قاعدة أو قانون جديد على البوابة</h3>
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+              <input type="text" id="admin-new-rule-input" class="form-input" style="flex:1; min-width:260px;" placeholder="اكتب نص القاعدة أو القانون (مثال: يُمنع استخدام أكثر من حساب لنفس الطالب)...">
+              <button type="button" class="btn btn-primary" onclick="addPortalRule()">+ إضافة القاعدة</button>
+            </div>
+          </div>
+
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">القواعد والقوانين المفعّلة حالياً على البوابة</h3>
+            <div id="admin-rules-list" style="display:flex; flex-direction:column; gap: var(--space-xs);"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: TEACHERS & PASSWORDS -->
+        <div id="tab-staff" class="admin-pane">
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">إضافة مدرس جديد</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-sm);">
+              <div class="form-group">
+                <label class="form-label" for="admin-new-teacher-name">اسم المدرس / المشرف</label>
+                <input type="text" id="admin-new-teacher-name" class="form-input" placeholder="مثال: د. شمس بنات">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admin-new-teacher-pass">كلمة مرور المدرس</label>
+                <input type="text" id="admin-new-teacher-pass" class="form-input" placeholder="مثال: SHAMS2026">
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="addNewTeacher()">+ إضافة المدرس وحفظه</button>
+            </div>
+          </div>
+
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">قائمة المدرسين وكلمات المرور المعتمدة</h3>
+            <div class="teacher-table-wrap">
+              <table class="teacher-table">
+                <thead>
+                  <tr>
+                    <th>اسم المدرس</th>
+                    <th>كلمة المرور</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-teachers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">تغيير كلمة مرور مدير الموقع</h3>
+            <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm); align-items:center;">
+              <input type="text" id="admin-change-own-pass" class="form-input" style="max-width:300px;" placeholder="كلمة المرور الجديدة لمدير الموقع">
+              <button type="button" class="btn btn-admin" onclick="changeAdminPassword()">تحديث كلمة مرور المدير</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: QUESTIONS MANAGER -->
+        <div id="tab-questions" class="admin-pane">
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">إضافة سؤال جديد لأي محطة</h3>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm);">
+              <div class="form-group">
+                <label class="form-label" for="admin-q-station">اختر المحطة (1 - 11)</label>
+                <select id="admin-q-station" class="form-select"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admin-q-type">نوع السؤال</label>
+                <select id="admin-q-type" class="form-select" onchange="toggleAdminQuestionFields()">
+                  <option value="mcq">اختيار من متعدد (4 خيارات)</option>
+                  <option value="tf">صح أم خطأ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="admin-q-prompt">نص السؤال *</label>
+              <textarea id="admin-q-prompt" class="form-textarea" placeholder="اكتب نص السؤال بوضوح..."></textarea>
+            </div>
+
+            <div id="admin-q-mcq-fields" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm);">
+              <div class="form-group">
+                <label class="form-label">الخيار (أ)</label>
+                <input type="text" id="admin-q-opt0" class="form-input" placeholder="الخيار الأول">
+              </div>
+              <div class="form-group">
+                <label class="form-label">الخيار (ب)</label>
+                <input type="text" id="admin-q-opt1" class="form-input" placeholder="الخيار الثاني">
+              </div>
+              <div class="form-group">
+                <label class="form-label">الخيار (ج)</label>
+                <input type="text" id="admin-q-opt2" class="form-input" placeholder="الخيار الثالث">
+              </div>
+              <div class="form-group">
+                <label class="form-label">الخيار (د)</label>
+                <input type="text" id="admin-q-opt3" class="form-input" placeholder="الخيار الرابع">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admin-q-mcq-correct">الإجابة الصحيحة</label>
+                <select id="admin-q-mcq-correct" class="form-select">
+                  <option value="0">الخيار (أ)</option>
+                  <option value="1">الخيار (ب)</option>
+                  <option value="2">الخيار (ج)</option>
+                  <option value="3">الخيار (د)</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="admin-q-tf-fields" style="display:none;">
+              <div class="form-group" style="max-width:260px;">
+                <label class="form-label" for="admin-q-tf-correct">الإجابة الصحيحة</label>
+                <select id="admin-q-tf-correct" class="form-select">
+                  <option value="true">عبارة صحيحة (✓)</option>
+                  <option value="false">عبارة خاطئة (✗)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm);">
+              <div class="form-group">
+                <label class="form-label" for="admin-q-explanation">التوضيح العلمي بعد الإجابة</label>
+                <input type="text" id="admin-q-explanation" class="form-input" placeholder="شرح مختصر يظهر للطالب بعد الحل">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="admin-q-quote">المرجع / الاقتباس من المقرر</label>
+                <input type="text" id="admin-q-quote" class="form-input" placeholder="مثال: الفصل الرابع — الإعاقة العقلية">
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary" onclick="addCustomQuestion()">+ إضافة السؤال للمنهج وحفظه سحابياً</button>
+            </div>
+          </div>
+
+          <div class="admin-section-card">
+            <h3 style="margin:0; font-family: var(--font-headline);">الأسئلة المضافة من قِبل الإدارة</h3>
+            <div id="admin-custom-questions-list" style="display:flex; flex-direction:column; gap: var(--space-xs);"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: STUDENTS RECORDS -->
+        <div id="tab-students" class="admin-pane">
+          <div class="admin-section-card">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: var(--space-sm);">
+              <h3 style="margin:0; font-family: var(--font-headline);">إدارة سجلات الطلبة المسجلين</h3>
+              <div class="toolbar-group">
+                <button type="button" class="btn btn-tertiary btn-sm" onclick="loadAdminStudentsList()">↻ تحديث القائمة</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="exportStudentsCsv()">⬇ تصدير Excel (CSV)</button>
+              </div>
+            </div>
+            <div class="teacher-table-wrap">
+              <table class="teacher-table">
+                <thead>
+                  <tr>
+                    <th>الاسم الرباعي</th>
+                    <th>الرقم الجامعي</th>
+                    <th>النقاط</th>
+                    <th>المحطات</th>
+                    <th>الدقة</th>
+                    <th>حذف السجل</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
        MAIN APPLICATION PAGE
        ===================================================================== -->
   <div class="page-grid">
-    <!-- Top Student Identity & Teacher Trigger Bar -->
+    <!-- Global Portal Announcement Banner -->
+    <div id="global-portal-banner" class="portal-banner" role="region" aria-label="إعلان البوابة"></div>
+
+    <!-- Top Student Identity & Portals Bar -->
     <div class="student-bar">
       <div class="student-info-pill">
         <span class="badge-emerald" id="display-student-name">طالب زائر</span>
@@ -1383,6 +1174,9 @@
       <div class="toolbar-group">
         <button type="button" class="btn btn-teacher btn-sm" onclick="openTeacherModal()">
           🔐 لوحة المدرس
+        </button>
+        <button type="button" class="btn btn-admin btn-sm" onclick="openAdminModal()">
+          🛡️ مدير الموقع
         </button>
       </div>
     </div>
@@ -1441,7 +1235,7 @@
       </div>
       <div class="toolbar">
         <div class="toolbar-group">
-          <div class="mode-switch" role="group" aria-label="نظام فتح المحطات">
+          <div class="mode-switch" role="group" aria-label="نظام فتح المحطات" id="mode-switch-group">
             <button type="button" class="mode-btn is-active" id="mode-progressive" onclick="setUnlockMode('progressive')">الوضع التدرجي التنافسي</button>
             <button type="button" class="mode-btn" id="mode-free" onclick="setUnlockMode('free')">فتح كل المحطات للمراجعة</button>
           </div>
@@ -1456,7 +1250,7 @@
       <div id="global-notice" class="inline-toast" style="display: none;" role="status" aria-live="polite"></div>
     </section>
 
-    <!-- Main Workspace: 11 Stations Rail + Active Arena -->
+    <!-- Main Workspace -->
     <main class="workspace-grid">
       <aside class="stations-panel" aria-label="خريطة المحطات الإحدى عشرة">
         <div class="panel-title-row">
@@ -1482,7 +1276,6 @@
       </div>
 
       <div class="chart-box" id="mastery-chart-box" aria-label="مخطط نسب الإتقان عبر المحطات"></div>
-
       <div class="badges-grid" id="badges-grid"></div>
     </section>
 
@@ -1494,17 +1287,36 @@
 
   <script>
     /* =========================================================================
-       CLOUD CONFIGURATION (FIREBASE REALTIME DATABASE) & TEACHER CREDENTIALS
+       SINGLE CLEAN CONFIGURATION (NO DUPLICATES)
        ========================================================================= */
     const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
     const DB_COLLECTION_PATH = "special_ed_course/students";
-    const TEACHER_PASSWORD = "ADMIN2026";
+    const DB_CONFIG_PATH = "special_ed_course/portal_config";
     const LOCAL_SESSION_KEY = "special_ed_active_student_v1";
 
+    /* Portal Global Config (Synced with Firebase) */
+    let portalConfig = {
+      adminPassword: `SUPER2026`,
+      teachers: [
+        { id: `t1`, name: `أ. محمد حمد`, password: `ADMIN2026` },
+        { id: `t2`, name: `د. شمس بنات`, password: `SHAMS2026` }
+      ],
+      safeMode: false,
+      safeModeMessage: `البوابة مغلقة مؤقتاً في الوضع الآمن من قِبل مدير الموقع، يرجى المراجعة لاحقاً.`,
+      strictProgressiveLock: false,
+      announcement: ``,
+      rules: [
+        `يجب تسجيل الدخول بالاسم الرباعي الصحيح والرقم الجامعي المعتمد.`,
+        `تحصل على شارة المحطة عند تحقيق نسبة دقة 60% فأعلى.`,
+        `تُحفظ النتائج والنقاط سحابياً وتُعتمد في تقييم المشاركة والمراجعة.`
+      ],
+      customQuestions: []
+    };
+
     /* =========================================================================
-       CURRICULUM DATA: 11 LECTURE STATIONS & 57 GROUNDED QUESTIONS
+       BASE CURRICULUM DATA: 11 LECTURE STATIONS
        ========================================================================= */
-    const STATIONS = [
+    const BASE_STATIONS = [
       {
         id: 1,
         title: `مفاهيم وفئات التربية الخاصة`,
@@ -2326,14 +2138,23 @@
       }
     ];
 
-    /* =========================================================================
-       STATE MANAGEMENT & FIREBASE CLOUD SYNC ENGINE
-       ========================================================================= */
-    const FIREBASE_DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com";
-    const DB_COLLECTION_PATH = "special_ed_course/students";
-    const TEACHER_PASSWORD = "ADMIN2026";
-    const LOCAL_SESSION_KEY = "special_ed_active_student_v1";
+    /* Runtime stations array merging BASE_STATIONS + portalConfig.customQuestions */
+    let STATIONS = JSON.parse(JSON.stringify(BASE_STATIONS));
 
+    function rebuildStationsWithCustomQuestions() {
+      STATIONS = JSON.parse(JSON.stringify(BASE_STATIONS));
+      const customs = Array.isArray(portalConfig.customQuestions) ? portalConfig.customQuestions : [];
+      customs.forEach(cq => {
+        const st = STATIONS.find(s => s.id === Number(cq.stationId));
+        if (st) {
+          st.questions.push(cq);
+        }
+      });
+    }
+
+    /* =========================================================================
+       STATE MANAGEMENT & FIREBASE SYNC ENGINE
+       ========================================================================= */
     const DEFAULT_STATE = {
       studentName: ``,
       studentId: ``,
@@ -2353,6 +2174,8 @@
     let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
     let teacherStudentsCache = [];
     let isTeacherAuthenticated = false;
+    let activeTeacherName = ``;
+    let isAdminAuthenticated = false;
 
     let session = {
       mode: `station`,
@@ -2370,6 +2193,115 @@
 
     function sanitizeFirebaseKey(rawId) {
       return String(rawId || ``).trim().replace(/[.#$\[\]\/]/g, `_`);
+    }
+
+    async function cloudFetchPortalConfig() {
+      try {
+        const url = `${FIREBASE_DB_URL}/${DB_CONFIG_PATH}.json`;
+        const res = await fetch(url, { method: `GET` });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === `object`) {
+          portalConfig = Object.assign({}, portalConfig, data);
+          if (!Array.isArray(portalConfig.teachers) || portalConfig.teachers.length === 0) {
+            portalConfig.teachers = [{ id: `t1`, name: `أ. محمد حمد`, password: `ADMIN2026` }];
+          }
+          if (!Array.isArray(portalConfig.rules)) {
+            portalConfig.rules = [];
+          }
+          if (!Array.isArray(portalConfig.customQuestions)) {
+            portalConfig.customQuestions = [];
+          }
+        }
+      } catch (e) {}
+      applyPortalConfigToUI();
+    }
+
+    async function cloudSavePortalConfig() {
+      const ind = document.getElementById(`admin-sync-indicator`);
+      if (ind) ind.textContent = `جاري الحفظ...`;
+      try {
+        const url = `${FIREBASE_DB_URL}/${DB_CONFIG_PATH}.json`;
+        const res = await fetch(url, {
+          method: `PUT`,
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(portalConfig)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (ind) ind.textContent = `تم الحفظ سحابياً ✓`;
+      } catch (e) {
+        if (ind) ind.textContent = `تعذر الحفظ السحابي`;
+        alert(`تعذر الاتصال بقاعدة البيانات لحفظ التعديلات.`);
+      }
+      applyPortalConfigToUI();
+    }
+
+    function applyPortalConfigToUI() {
+      rebuildStationsWithCustomQuestions();
+
+      // 1. Portal Global Announcement Banner
+      const globalBanner = document.getElementById(`global-portal-banner`);
+      const loginBanner = document.getElementById(`login-announcement-box`);
+      const ann = (portalConfig.announcement || ``).trim();
+      if (ann) {
+        const htmlContent = `<strong>📢 ملاحظة من إدارة البوابة:</strong> ${escapeHtml(ann)}`;
+        if (globalBanner) {
+          globalBanner.innerHTML = htmlContent;
+          globalBanner.classList.add(`is-visible`);
+        }
+        if (loginBanner) {
+          loginBanner.innerHTML = htmlContent;
+          loginBanner.classList.add(`is-visible`);
+        }
+      } else {
+        if (globalBanner) globalBanner.classList.remove(`is-visible`);
+        if (loginBanner) loginBanner.classList.remove(`is-visible`);
+      }
+
+      // 2. Portal Rules List on Login Screen
+      const rulesContainer = document.getElementById(`login-rules-container`);
+      const rulesListEl = document.getElementById(`login-rules-list`);
+      if (rulesContainer && rulesListEl) {
+        if (portalConfig.rules && portalConfig.rules.length > 0) {
+          rulesContainer.style.display = `block`;
+          rulesListEl.innerHTML = portalConfig.rules.map(r => `<li>${escapeHtml(r)}</li>`).join(``);
+        } else {
+          rulesContainer.style.display = `none`;
+        }
+      }
+
+      // 3. Safe Mode Lock Enforcement
+      const lockBox = document.getElementById(`safe-mode-lock-box`);
+      const lockReason = document.getElementById(`safe-mode-lock-reason`);
+      const loginForm = document.getElementById(`student-login-form`);
+      if (portalConfig.safeMode) {
+        if (lockBox) lockBox.style.display = `block`;
+        if (lockReason) lockReason.textContent = portalConfig.safeModeMessage || `البوابة مغلقة مؤقتاً للصيانة.`;
+        if (loginForm) loginForm.style.display = `none`;
+        if (!isAdminAuthenticated && !isTeacherAuthenticated) {
+          document.getElementById(`student-login-modal`).classList.remove(`is-hidden`);
+        }
+      } else {
+        if (lockBox) lockBox.style.display = `none`;
+        if (loginForm) loginForm.style.display = `flex`;
+      }
+
+      // 4. Strict Progressive Lock Enforcement
+      const freeBtn = document.getElementById(`mode-free`);
+      if (portalConfig.strictProgressiveLock) {
+        appState.unlockMode = `progressive`;
+        if (freeBtn) {
+          freeBtn.disabled = true;
+          freeBtn.title = `مقفل من قِبل مدير الموقع`;
+        }
+      } else {
+        if (freeBtn) {
+          freeBtn.disabled = false;
+          freeBtn.title = ``;
+        }
+      }
+
+      renderAll();
     }
 
     async function cloudFetchStudent(studentId) {
@@ -2431,6 +2363,8 @@
        ========================================================================= */
     async function handleStudentLogin(ev) {
       ev.preventDefault();
+      if (portalConfig.safeMode) return;
+
       const nameInput = document.getElementById(`input-student-name`);
       const idInput = document.getElementById(`input-student-id`);
       const errBox = document.getElementById(`login-error-msg`);
@@ -2526,8 +2460,14 @@
       ev.preventDefault();
       const passVal = (document.getElementById(`teacher-pass-input`).value || ``).trim();
       const errEl = document.getElementById(`teacher-auth-error`);
-      if (passVal === TEACHER_PASSWORD) {
+
+      const matchedTeacher = (portalConfig.teachers || []).find(t => t.password === passVal);
+      const isSuperPass = passVal === portalConfig.adminPassword;
+
+      if (matchedTeacher || isSuperPass) {
         isTeacherAuthenticated = true;
+        activeTeacherName = matchedTeacher ? matchedTeacher.name : `مدير الموقع`;
+        document.getElementById(`active-teacher-badge`).textContent = `مرحباً: ${activeTeacherName} • متصل سحابياً`;
         errEl.style.display = `none`;
         document.getElementById(`teacher-auth-view`).style.display = `none`;
         document.getElementById(`teacher-dashboard-view`).style.display = `flex`;
@@ -2564,7 +2504,7 @@
         renderTeacherTable();
         if (statusText) statusText.textContent = `آخر تحديث: ${new Date().toLocaleTimeString('ar-EG')}`;
       } catch (e) {
-        if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--error); padding: var(--space-lg);">تعذر الاتصال بقاعدة البيانات السحابية. تأكد من اتصال الإنترنت وصلاحيات القراءة في Firebase.</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color: var(--error); padding: var(--space-lg);">تعذر الاتصال بقاعدة البيانات السحابية.</td></tr>`;
         if (statusText) statusText.textContent = `خطأ في الاتصال`;
       }
     }
@@ -2676,6 +2616,287 @@
       URL.revokeObjectURL(url);
     }
 
+    /* =========================================================================
+       SUPER ADMIN PORTAL (مدير الموقع)
+       ========================================================================= */
+    function openAdminModal() {
+      const modal = document.getElementById(`admin-modal`);
+      modal.classList.remove(`is-hidden`);
+      if (isAdminAuthenticated) {
+        document.getElementById(`admin-auth-view`).style.display = `none`;
+        document.getElementById(`admin-dashboard-view`).style.display = `flex`;
+        populateAdminDashboard();
+      } else {
+        document.getElementById(`admin-auth-view`).style.display = `flex`;
+        document.getElementById(`admin-dashboard-view`).style.display = `none`;
+        document.getElementById(`admin-pass-input`).value = ``;
+        document.getElementById(`admin-auth-error`).style.display = `none`;
+        setTimeout(() => document.getElementById(`admin-pass-input`).focus(), 50);
+      }
+    }
+
+    function closeAdminModal() {
+      document.getElementById(`admin-modal`).classList.add(`is-hidden`);
+    }
+
+    function verifyAdminPassword(ev) {
+      ev.preventDefault();
+      const passVal = (document.getElementById(`admin-pass-input`).value || ``).trim();
+      const errEl = document.getElementById(`admin-auth-error`);
+      if (passVal === portalConfig.adminPassword) {
+        isAdminAuthenticated = true;
+        errEl.style.display = `none`;
+        document.getElementById(`admin-auth-view`).style.display = `none`;
+        document.getElementById(`admin-dashboard-view`).style.display = `flex`;
+        populateAdminDashboard();
+      } else {
+        errEl.style.display = `block`;
+      }
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll(`.admin-tab-btn`).forEach(b => b.classList.remove(`is-active`));
+      document.querySelectorAll(`.admin-pane`).forEach(p => p.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+      const pane = document.getElementById(tabId);
+      if (pane) pane.classList.add(`is-active`);
+      if (tabId === `tab-students`) loadAdminStudentsList();
+    }
+
+    function populateAdminDashboard() {
+      // Tab 1: Security & Announcement
+      document.getElementById(`admin-safe-mode-toggle`).checked = Boolean(portalConfig.safeMode);
+      document.getElementById(`admin-safe-mode-msg`).value = portalConfig.safeModeMessage || ``;
+      document.getElementById(`admin-strict-lock-toggle`).checked = Boolean(portalConfig.strictProgressiveLock);
+      document.getElementById(`admin-announcement-input`).value = portalConfig.announcement || ``;
+
+      // Tab 2: Rules
+      renderAdminRulesList();
+
+      // Tab 3: Teachers
+      renderAdminTeachersTable();
+
+      // Tab 4: Questions
+      const stSelect = document.getElementById(`admin-q-station`);
+      if (stSelect) {
+        stSelect.innerHTML = BASE_STATIONS.map(s => `<option value="${s.id}">المحطة ${s.id}: ${s.title}</option>`).join(``);
+      }
+      renderAdminCustomQuestions();
+    }
+
+    async function saveSecurityAndAnnouncement() {
+      portalConfig.safeMode = document.getElementById(`admin-safe-mode-toggle`).checked;
+      portalConfig.safeModeMessage = (document.getElementById(`admin-safe-mode-msg`).value || ``).trim();
+      portalConfig.strictProgressiveLock = document.getElementById(`admin-strict-lock-toggle`).checked;
+      portalConfig.announcement = (document.getElementById(`admin-announcement-input`).value || ``).trim();
+      await cloudSavePortalConfig();
+      showNotice(`تم تحديث إعدادات الوضع الآمن وملاحظات البوابة لجميع المستخدمين.`);
+    }
+
+    function renderAdminRulesList() {
+      const box = document.getElementById(`admin-rules-list`);
+      if (!box) return;
+      if (!portalConfig.rules || portalConfig.rules.length === 0) {
+        box.innerHTML = `<span style="color: var(--on-surface-variant); font-size:0.9rem;">لا توجد قواعد مضافة حالياً.</span>`;
+        return;
+      }
+      box.innerHTML = portalConfig.rules.map((r, i) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); background: var(--surface-white); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: var(--warm-hairline);">
+          <span><strong>${i + 1}.</strong> ${escapeHtml(r)}</span>
+          <button type="button" class="btn btn-ghost-danger btn-sm" onclick="deletePortalRule(${i})">حذف</button>
+        </div>
+      `).join(``);
+    }
+
+    async function addPortalRule() {
+      const inp = document.getElementById(`admin-new-rule-input`);
+      const val = (inp.value || ``).trim();
+      if (!val) return;
+      portalConfig.rules.push(val);
+      inp.value = ``;
+      renderAdminRulesList();
+      await cloudSavePortalConfig();
+    }
+
+    async function deletePortalRule(idx) {
+      portalConfig.rules.splice(idx, 1);
+      renderAdminRulesList();
+      await cloudSavePortalConfig();
+    }
+
+    function renderAdminTeachersTable() {
+      const tbody = document.getElementById(`admin-teachers-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = (portalConfig.teachers || []).map((t, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(t.name)}</strong></td>
+          <td><code>${escapeHtml(t.password)}</code></td>
+          <td>
+            <button type="button" class="btn btn-ghost-danger btn-sm" onclick="removeTeacher(${idx})">حذف المدرس</button>
+          </td>
+        </tr>
+      `).join(``);
+    }
+
+    async function addNewTeacher() {
+      const nameInp = document.getElementById(`admin-new-teacher-name`);
+      const passInp = document.getElementById(`admin-new-teacher-pass`);
+      const name = (nameInp.value || ``).trim();
+      const password = (passInp.value || ``).trim();
+      if (!name || !password) {
+        alert(`يرجى إدخال اسم المدرس وكلمة المرور.`);
+        return;
+      }
+      portalConfig.teachers.push({ id: `t_${Date.now()}`, name, password });
+      nameInp.value = ``;
+      passInp.value = ``;
+      renderAdminTeachersTable();
+      await cloudSavePortalConfig();
+    }
+
+    async function removeTeacher(idx) {
+      if (portalConfig.teachers.length <= 1) {
+        alert(`يجب الإبقاء على مدرس واحد على الأقل في النظام.`);
+        return;
+      }
+      portalConfig.teachers.splice(idx, 1);
+      renderAdminTeachersTable();
+      await cloudSavePortalConfig();
+    }
+
+    async function changeAdminPassword() {
+      const inp = document.getElementById(`admin-change-own-pass`);
+      const newPass = (inp.value || ``).trim();
+      if (newPass.length < 4) {
+        alert(`يجب أن تكون كلمة المرور 4 خانات على الأقل.`);
+        return;
+      }
+      portalConfig.adminPassword = newPass;
+      inp.value = ``;
+      await cloudSavePortalConfig();
+      alert(`تم تغيير كلمة مرور مدير الموقع بنجاح.`);
+    }
+
+    function toggleAdminQuestionFields() {
+      const type = document.getElementById(`admin-q-type`).value;
+      document.getElementById(`admin-q-mcq-fields`).style.display = type === `mcq` ? `grid` : `none`;
+      document.getElementById(`admin-q-tf-fields`).style.display = type === `tf` ? `block` : `none`;
+    }
+
+    async function addCustomQuestion() {
+      const stationId = Number(document.getElementById(`admin-q-station`).value);
+      const type = document.getElementById(`admin-q-type`).value;
+      const prompt = (document.getElementById(`admin-q-prompt`).value || ``).trim();
+      const explanation = (document.getElementById(`admin-q-explanation`).value || ``).trim() || `إجابة معتمدة من مدرس المساق.`;
+      const quote = (document.getElementById(`admin-q-quote`).value || ``).trim() || `سؤال مضاف من إدارة المساق`;
+
+      if (!prompt) {
+        alert(`يرجى كتابة نص السؤال أولاً.`);
+        return;
+      }
+
+      const newQ = {
+        id: `custom_q_${Date.now()}`,
+        stationId,
+        type,
+        prompt,
+        explanation,
+        quote
+      };
+
+      if (type === `mcq`) {
+        const opts = [
+          (document.getElementById(`admin-q-opt0`).value || ``).trim(),
+          (document.getElementById(`admin-q-opt1`).value || ``).trim(),
+          (document.getElementById(`admin-q-opt2`).value || ``).trim(),
+          (document.getElementById(`admin-q-opt3`).value || ``).trim()
+        ];
+        if (opts.some(o => !o)) {
+          alert(`يرجى تعبئة الخيارات الأربعة للسؤال.`);
+          return;
+        }
+        newQ.options = opts;
+        newQ.correct = Number(document.getElementById(`admin-q-mcq-correct`).value);
+      } else {
+        newQ.correct = document.getElementById(`admin-q-tf-correct`).value === `true`;
+      }
+
+      portalConfig.customQuestions.push(newQ);
+      document.getElementById(`admin-q-prompt`).value = ``;
+      document.getElementById(`admin-q-opt0`).value = ``;
+      document.getElementById(`admin-q-opt1`).value = ``;
+      document.getElementById(`admin-q-opt2`).value = ``;
+      document.getElementById(`admin-q-opt3`).value = ``;
+      document.getElementById(`admin-q-explanation`).value = ``;
+      document.getElementById(`admin-q-quote`).value = ``;
+
+      await cloudSavePortalConfig();
+      renderAdminCustomQuestions();
+      startSessionForCurrentStation();
+    }
+
+    function renderAdminCustomQuestions() {
+      const box = document.getElementById(`admin-custom-questions-list`);
+      if (!box) return;
+      const list = portalConfig.customQuestions || [];
+      if (list.length === 0) {
+        box.innerHTML = `<span style="color: var(--on-surface-variant); font-size:0.9rem;">لا توجد أسئلة إضافية مضافة بعد (الموقع يعمل بـ 57 سؤالاً أساسياً).</span>`;
+        return;
+      }
+      box.innerHTML = list.map((q, idx) => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap: var(--space-sm); background: var(--surface-white); padding: var(--space-sm) var(--space-md); border-radius: var(--rounded); border: var(--warm-hairline);">
+          <div>
+            <span class="badge-brass">المحطة ${q.stationId}</span>
+            <strong style="margin-inline-start: var(--space-xs);">${escapeHtml(q.prompt)}</strong>
+          </div>
+          <button type="button" class="btn btn-ghost-danger btn-sm" onclick="deleteCustomQuestion(${idx})">حذف</button>
+        </div>
+      `).join(``);
+    }
+
+    async function deleteCustomQuestion(idx) {
+      portalConfig.customQuestions.splice(idx, 1);
+      await cloudSavePortalConfig();
+      renderAdminCustomQuestions();
+      startSessionForCurrentStation();
+    }
+
+    async function loadAdminStudentsList() {
+      await fetchAllStudentsForTeacher();
+      const tbody = document.getElementById(`admin-students-tbody`);
+      if (!tbody) return;
+      if (teacherStudentsCache.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">لا توجد سجلات طلبة.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = teacherStudentsCache.map(st => {
+        const stats = st.summaryStats || computeStatsFromRaw(st);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(st.studentName)}</strong></td>
+            <td><bdi dir="ltr">${escapeHtml(st.studentId)}</bdi></td>
+            <td>${st.points || 0}</td>
+            <td>${stats.completedStations}/11</td>
+            <td>${stats.accuracy}%</td>
+            <td>
+              <button type="button" class="btn btn-ghost-danger btn-sm" onclick="deleteStudentRecord('${escapeHtml(st.studentId)}')">حذف السجل</button>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    async function deleteStudentRecord(studentId) {
+      if (!confirm(`هل أنت متأكد من حذف سجل الطالب رقم (${studentId}) نهائياً؟`)) return;
+      const key = sanitizeFirebaseKey(studentId);
+      try {
+        await fetch(`${FIREBASE_DB_URL}/${DB_COLLECTION_PATH}/${encodeURIComponent(key)}.json`, { method: `DELETE` });
+        await loadAdminStudentsList();
+      } catch (e) {
+        alert(`تعذر حذف السجل.`);
+      }
+    }
+
     function escapeHtml(str) {
       return String(str || ``)
         .replace(/&/g, `&amp;`)
@@ -2685,7 +2906,7 @@
     }
 
     /* =========================================================================
-       SVG ICONS & BADGE EMBLEMS
+       SVG ICONS & SOUND SYNTHESIS
        ========================================================================= */
     function getBadgeSvg(iconKey) {
       const icons = {
@@ -2704,9 +2925,6 @@
       return icons[iconKey] || icons.award;
     }
 
-    /* =========================================================================
-       SOUND SYNTHESIS
-       ========================================================================= */
     function playTone(kind) {
       if (!appState.soundEnabled) return;
       try {
@@ -2786,7 +3004,7 @@
     }
 
     function isStationUnlocked(stationId) {
-      if (appState.unlockMode === `free`) return true;
+      if (!portalConfig.strictProgressiveLock && appState.unlockMode === `free`) return true;
       return stationId <= appState.highestUnlocked;
     }
 
@@ -2814,8 +3032,9 @@
       document.getElementById(`master-progressbar`).setAttribute(`aria-valuenow`, String(pct));
       document.getElementById(`btn-sound`).textContent = appState.soundEnabled ? `المؤثرات الصوتية: مفعّلة` : `المؤثرات الصوتية: صامتة`;
 
-      document.getElementById(`mode-progressive`).classList.toggle(`is-active`, appState.unlockMode === `progressive`);
-      document.getElementById(`mode-free`).classList.toggle(`is-active`, appState.unlockMode === `free`);
+      const effectiveMode = portalConfig.strictProgressiveLock ? `progressive` : appState.unlockMode;
+      document.getElementById(`mode-progressive`).classList.toggle(`is-active`, effectiveMode === `progressive`);
+      document.getElementById(`mode-free`).classList.toggle(`is-active`, effectiveMode === `free`);
     }
 
     function renderStationsRail() {
@@ -2850,7 +3069,7 @@
             <span class="station-num">${statusMark}</span>
             <span class="station-meta">
               <span class="station-title">${st.id}. ${st.title}</span>
-              <span class="station-sub">${!unlocked ? `أكمل المحطة ${st.id - 1} أولاً أو بدّل وضع الفتح` : pctLabel}</span>
+              <span class="station-sub">${!unlocked ? `أكمل المحطة ${st.id - 1} أولاً` : pctLabel}</span>
             </span>
           </button>
         `;
@@ -2939,11 +3158,11 @@
     }
 
     /* =========================================================================
-       SESSION LAUNCHERS
+       SESSION LAUNCHERS & ARENA RENDERING
        ========================================================================= */
     function selectStation(stationId) {
       if (!isStationUnlocked(stationId)) {
-        showNotice(`هذه المحطة مقفلة حالياً في الوضع التدرجي. أكمل المحطة السابقة أو فعّل «فتح كل المحطات للمراجعة».`);
+        showNotice(`هذه المحطة مقفلة حالياً في الوضع التدرجي. أكمل المحطة السابقة أولاً.`);
         return;
       }
       const station = STATIONS.find(s => s.id === stationId);
@@ -3013,9 +3232,6 @@
       }
     }
 
-    /* =========================================================================
-       ARENA RENDERING
-       ========================================================================= */
     function renderArena() {
       const arena = document.getElementById(`arena-panel`);
       if (!arena) return;
@@ -3512,6 +3728,10 @@
     }
 
     function setUnlockMode(mode) {
+      if (portalConfig.strictProgressiveLock && mode === `free`) {
+        showNotice(`تم قفل وضع فتح المحطات المسبق من قِبل مدير الموقع.`);
+        return;
+      }
       appState.unlockMode = mode;
       renderAll();
       saveState();
@@ -3598,6 +3818,7 @@
     document.addEventListener(`keydown`, function (ev) {
       if (!document.getElementById(`student-login-modal`).classList.contains(`is-hidden`)) return;
       if (!document.getElementById(`teacher-modal`).classList.contains(`is-hidden`)) return;
+      if (!document.getElementById(`admin-modal`).classList.contains(`is-hidden`)) return;
       if (session.answeredCurrent || session.qIndex >= session.questions.length) return;
       const q = session.questions[session.qIndex];
       if (!q) return;
@@ -3611,12 +3832,15 @@
        BOOT SEQUENCE
        ========================================================================= */
     async function initApp() {
+      applyPortalConfigToUI();
+      await cloudFetchPortalConfig();
+
       let cachedUser = null;
       try {
         cachedUser = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY));
       } catch (e) {}
 
-      if (cachedUser && cachedUser.studentName && cachedUser.studentId) {
+      if (cachedUser && cachedUser.studentName && cachedUser.studentId && !portalConfig.safeMode) {
         document.getElementById(`student-login-modal`).classList.add(`is-hidden`);
         appState.studentName = cachedUser.studentName;
         appState.studentId = cachedUser.studentId;
