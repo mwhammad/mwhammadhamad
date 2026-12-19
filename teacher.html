@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة تحكم المدرس - أ. شمس بنات | عمادة التربية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cairo', sans-serif; background: #071925; color: #f8fafc; padding: 20px; min-height: 100vh; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: #0d2b3e; border: 1px solid #14b8a6; padding: 14px 20px; border-radius: 16px; margin-bottom: 20px;
+    }
+    .card {
+      background: #0d2b3e; border: 1px solid rgba(45, 212, 191, 0.3);
+      border-radius: 16px; padding: 20px; margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    label { display: block; font-size: 0.88rem; color: #cbd5e1; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 9px 12px; border-radius: 8px;
+      border: 1px solid #334155; background: #061520; color: #fff; font-family: inherit;
+    }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 16px; font-family: inherit;
+      font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block;
+    }
+    .btn-teal { background: #0d9488; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-gray { background: #334155; color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1px solid rgba(148,163,184,0.2); text-align: right; font-size: 0.88rem; }
+    th { background: rgba(13, 148, 136, 0.35); color: #ccfbf1; }
+    #loginBox { max-width: 420px; margin: 70px auto; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <div id="loginBox" class="card">
+    <img src="logo.png" alt="شعار الكلية" style="width:82px; height:82px; border-radius:50%; object-fit:contain;" onerror="this.style.display='none'">
+    <h2 style="margin:10px 0;">👩‍🏫 دخول المدرس</h2>
+    <p style="color:#99f6e4; font-size:0.9rem; margin-bottom:14px;">أ. شمس صالح بنات / المدرسون المعتمدون</p>
+    <input id="teacherPassInput" type="password" placeholder="أدخل كلمة المرور (الافتراضية: SHAMS2026)" style="margin-bottom:12px;" />
+    <button class="btn btn-teal" style="width:100%;" onclick="loginTeacher()">دخول لوحة المدرس</button>
+    <p id="errMsg" style="color:#f87171; margin-top:10px;"></p>
+    <a href="index.html" style="display:block; margin-top:14px; color:#5eead4;">↩ العودة للبوابة</a>
+  </div>
+
+  <div id="teacherPanel" class="container" style="display:none;">
+    <div class="header">
+      <div>
+        <h2>👩‍🏫 لوحة تحكم المدرس — <span id="teacherNameDisplay">أ. شمس بنات</span></h2>
+        <div style="font-size:0.85rem; color:#99f6e4;">إدارة بنك الأسئلة ومتابعة نتائج المسابقات وسجل دخول الطلبة</div>
+      </div>
+      <a href="index.html" class="btn btn-gray">البوابة الرئيسية</a>
+    </div>
+
+    <div class="card">
+      <h3>➕ إضافة سؤال جديد لبنك المسابقة</h3>
+      <label>نص السؤال:</label>
+      <textarea id="qText" rows="2" placeholder="اكتب نص السؤال هنا..." style="margin-bottom:10px;"></textarea>
+      <div class="grid">
+        <div><label>الخيار (أ)</label><input id="opt0" /></div>
+        <div><label>الخيار (ب)</label><input id="opt1" /></div>
+        <div><label>الخيار (ج)</label><input id="opt2" /></div>
+        <div><label>الخيار (د)</label><input id="opt3" /></div>
+      </div>
+      <div class="grid">
+        <div>
+          <label>الإجابة الصحيحة</label>
+          <select id="correctOpt">
+            <option value="0">الخيار (أ)</option>
+            <option value="1">الخيار (ب)</option>
+            <option value="2">الخيار (ج)</option>
+            <option value="3">الخيار (د)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:end;">
+          <button class="btn btn-teal" onclick="addQuestion()">💾 إضافة السؤال للمسابقة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📚 بنك الأسئلة الحالي</h3>
+      <table>
+        <thead><tr><th>السؤال</th><th>الخيارات</th><th>حذف</th></tr></thead>
+        <tbody id="questionsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🏆 جدول نتائج المسابقات</h3>
+      <table>
+        <thead><tr><th>المجموعة / القائد</th><th>النقاط</th><th>الصحيحة</th><th>الإجمالي</th><th>التاريخ</th></tr></thead>
+        <tbody id="resultsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🕒 جدول سجل دخول الطلبة بالوقت</h3>
+      <table>
+        <thead><tr><th>اسم الطالب/ة</th><th>القسم</th><th>التاريخ والوقت الدقيق</th></tr></thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com/competition_platform";
+
+    async function loginTeacher() {
+      const entered = document.getElementById("teacherPassInput").value.trim();
+      const res = await fetch(`${DB_URL}/teachers.json`);
+      const data = await res.json();
+      let matched = null;
+      if (data) {
+        matched = Object.values(data).find(t => t.password === entered);
+      }
+      if (matched || entered === "SHAMS2026") {
+        document.getElementById("teacherNameDisplay").textContent = matched ? matched.name : "أ. شمس صالح بنات";
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("teacherPanel").style.display = "block";
+        loadAll();
+      } else {
+        document.getElementById("errMsg").textContent = "كلمة المرور غير صحيحة.";
+      }
+    }
+
+    async function loadAll() {
+      loadQuestions();
+      loadResults();
+      loadLogs();
+    }
+
+    async function addQuestion() {
+      const question = document.getElementById("qText").value.trim();
+      const options = [0,1,2,3].map(i => document.getElementById(`opt${i}`).value.trim());
+      const correct = Number(document.getElementById("correctOpt").value);
+      if (!question || options.some(o => !o)) return alert("يرجى تعبئة السؤال وجميع الخيارات.");
+      await fetch(`${DB_URL}/questions.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, options, correct })
+      });
+      document.getElementById("qText").value = "";
+      [0,1,2,3].forEach(i => document.getElementById(`opt${i}`).value = "");
+      loadQuestions();
+    }
+
+    async function loadQuestions() {
+      const res = await fetch(`${DB_URL}/questions.json`);
+      const data = await res.json();
+      const list = data ? Object.entries(data) : [];
+      document.getElementById("questionsBody").innerHTML = list.map(([id, q]) => `
+        <tr>
+          <td><strong>${q.question}</strong></td>
+          <td>${(q.options || []).join(" | ")}</td>
+          <td><button class="btn btn-red" onclick="deleteQ('${id}')">حذف</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="3">لا توجد أسئلة مضافة بعد.</td></tr>`;
+    }
+
+    async function deleteQ(id) {
+      await fetch(`${DB_URL}/questions/${id}.json`, { method: "DELETE" });
+      loadQuestions();
+    }
+
+    async function loadResults() {
+      const res = await fetch(`${DB_URL}/results.json`);
+      const data = await res.json();
+      const list = data ? Object.values(data).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
+      document.getElementById("resultsBody").innerHTML = list.map(r => `
+        <tr><td><strong>${r.groupName}</strong></td><td>${r.score}</td><td>${r.correctCount}</td><td>${r.total}</td><td>${r.date}</td></tr>
+      `).join("") || `<tr><td colspan="5">لا توجد نتائج بعد.</td></tr>`;
+    }
+
+    async function loadLogs() {
+      const res = await fetch(`${DB_URL}/logs.json`);
+      const data = await res.json();
+      const list = data ? Object.values(data).reverse() : [];
+      document.getElementById("logsBody").innerHTML = list.map(l => `
+        <tr><td>${l.studentName}</td><td>${l.section}</td><td>${l.readableTime}</td></tr>
+      `).join("") || `<tr><td colspan="3">لا توجد عمليات دخول بعد.</td></tr>`;
+    }
+  </script>
+</body>
+</html>
