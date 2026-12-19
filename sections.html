@@ -10,147 +10,86 @@
     body {
       font-family: 'Cairo', sans-serif;
       background: radial-gradient(circle at top, #0c2461 0%, #020817 75%);
-      color: #fff;
-      min-height: 100vh;
-      padding: 20px;
+      color: #fff; min-height: 100vh; padding: 20px;
     }
     .topbar {
-      max-width: 1120px;
-      margin: 0 auto 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      padding: 12px 18px;
-      border-radius: 16px;
+      max-width: 1120px; margin: 0 auto 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(15,23,42,0.88); border: 1px solid rgba(96,165,250,0.35);
+      padding: 12px 18px; border-radius: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; background: #fff; padding: 2px; }
     .back-btn {
       color: #93c5fd; text-decoration: none; font-weight: 700;
       border: 1px solid rgba(147,197,253,0.4); padding: 6px 14px; border-radius: 10px;
     }
     .container { max-width: 1120px; margin: 0 auto; }
     .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; margin-bottom: 24px;
     }
     .sec-card {
-      background: rgba(15, 28, 63, 0.9);
-      border: 1px solid rgba(96, 165, 250, 0.3);
-      border-radius: 18px;
-      padding: 20px;
-      text-align: center;
-      transition: 0.2s;
+      background: rgba(15,28,63,0.92); border: 1px solid rgba(96,165,250,0.3);
+      border-radius: 18px; padding: 20px; text-align: center;
     }
-    .sec-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
     .sec-card.locked { opacity: 0.65; border-color: #ef4444; }
-    .sec-card h3 { font-size: 1.15rem; margin: 8px 0; }
-    .hint { font-size: 0.82rem; color: #fde047; margin-bottom: 12px; min-height: 20px; }
+    .hint { font-size: 0.83rem; color: #fde047; margin: 8px 0 12px; min-height: 20px; }
     .btn {
-      display: inline-block; border: none; border-radius: 10px;
-      padding: 10px 18px; font-family: inherit; font-weight: 700;
-      cursor: pointer; font-size: 0.95rem;
+      display: inline-block; border: none; border-radius: 10px; padding: 10px 18px;
+      font-family: inherit; font-weight: 700; cursor: pointer; font-size: 0.95rem;
     }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-orange { background: #ea580c; color: #fff; }
     .btn-green { background: #16a34a; color: #fff; }
     .panel {
-      display: none;
-      background: rgba(9, 19, 44, 0.95);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      border-radius: 20px;
-      padding: 26px;
-      margin-top: 12px;
+      display: none; background: rgba(9,19,44,0.95);
+      border: 1px solid rgba(96,165,250,0.35); border-radius: 20px; padding: 26px;
     }
     .panel.active { display: block; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
     label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #cbd5e1; }
-    input, select, textarea {
+    input {
       width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1px solid rgba(148,163,184,0.35); background: #0f172a;
-      color: #fff; font-family: inherit;
+      border: 1px solid rgba(148,163,184,0.35); background: #0f172a; color: #fff; font-family: inherit;
     }
-
-    /* تصميم استوديو من سيربح المليون */
     .studio-question {
       background: linear-gradient(90deg, #0b1f5e, #123499, #0b1f5e);
-      border: 2px solid #93c5fd;
-      border-radius: 999px;
-      padding: 20px 28px;
-      text-align: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin: 18px 0 22px;
-      box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+      border: 2px solid #93c5fd; border-radius: 999px;
+      padding: 20px 28px; text-align: center; font-size: 1.25rem; font-weight: 700; margin: 18px 0 22px;
     }
-    .answers-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
+    .answers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     @media (max-width: 700px) { .answers-grid { grid-template-columns: 1fr; } }
     .answer-box {
       background: linear-gradient(90deg, #091d52, #15378c, #091d52);
-      border: 2px solid #60a5fa;
-      border-radius: 999px;
-      padding: 14px 20px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-align: right;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: 0.2s;
+      border: 2px solid #60a5fa; border-radius: 999px;
+      padding: 14px 20px; color: #fff; font-family: inherit; font-size: 1.05rem; font-weight: 700;
+      text-align: right; cursor: pointer; display: flex; align-items: center; gap: 10px;
     }
     .answer-box span.letter { color: #facc15; font-weight: 900; }
-    .answer-box.locked-orange {
-      background: linear-gradient(90deg, #c2410c, #f97316, #c2410c);
-      border-color: #fde047;
-    }
-    .answer-box.correct-green {
-      background: linear-gradient(90deg, #14532d, #22c55e, #14532d);
-      border-color: #bbf7d0;
-    }
-    .answer-box.wrong-red {
-      background: linear-gradient(90deg, #7f1d1d, #ef4444, #7f1d1d);
-      border-color: #fecaca;
-    }
+    .answer-box.locked-orange { background: linear-gradient(90deg, #c2410c, #f97316, #c2410c); border-color: #fde047; }
+    .answer-box.correct-green { background: linear-gradient(90deg, #14532d, #22c55e, #14532d); border-color: #bbf7d0; }
+    .answer-box.wrong-red { background: linear-gradient(90deg, #7f1d1d, #ef4444, #7f1d1d); border-color: #fecaca; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td {
-      padding: 11px; border-bottom: 1px solid rgba(148,163,184,0.2);
-      text-align: right; font-size: 0.92rem;
-    }
-    th { background: rgba(30, 58, 138, 0.5); color: #bae6fd; }
+    th, td { padding: 11px; border-bottom: 1px solid rgba(148,163,184,0.2); text-align: right; font-size: 0.92rem; }
+    th { background: rgba(30,58,138,0.5); color: #bae6fd; }
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.85);
-      display: none; align-items: center; justify-content: center; z-index: 99;
+      position: fixed; inset: 0; background: rgba(2,6,23,0.86);
+      display: none; align-items: center; justify-content: center; z-index: 99; padding: 16px;
     }
     .modal-bg.open { display: flex; }
     .modal-card {
       background: #0f172a; border: 1px solid #38bdf8;
-      border-radius: 18px; padding: 24px; width: min(92vw, 400px); text-align: center;
+      border-radius: 18px; padding: 24px; width: min(94vw, 430px); text-align: center;
     }
+    .modal-card input { margin-bottom: 10px; }
   </style>
 </head>
 <body>
 
   <div class="topbar">
     <div class="brand">
-      <img src="logo.png" alt="شعار الكلية" onerror="this.style.display='none'">
+      <img id="topLogo" src="logo.png" alt="شعار الكلية" onerror="this.style.display='none'">
       <div>
         <strong>الأقسام الداخلية — مسابقة رعاية ذوي الاحتياجات الخاصة</strong>
         <div style="font-size:0.8rem; color:#93c5fd;">عمادة التربية | إشراف أ. شمس بنات • إعداد محمد حمد</div>
@@ -160,9 +99,9 @@
   </div>
 
   <div class="container">
-    <div class="sections-grid" id="sectionsGrid">
+    <div class="sections-grid">
       <div class="sec-card" id="card-registration">
-        <h3>📝 قسم التسجيل</h3>
+        <h3>📝 قسم التسجيل الجامعي</h3>
         <div class="hint" id="hint-registration"></div>
         <button class="btn btn-blue" onclick="requestSectionAccess('registration')">فتح القسم</button>
       </div>
@@ -183,144 +122,159 @@
       </div>
     </div>
 
-    <!-- 1. قسم التسجيل -->
+    <!-- 1. التسجيل -->
     <div class="panel" id="panel-registration">
-      <h2>📝 تسجيل طلب الاشتراك في المسابقة</h2>
-      <p style="color:#94a3b8; margin-bottom:14px;">أدخل بياناتك الصحيحة ليتم ضمك إلى مجموعة وإرسال رسالة تأكيد عبر الإيميل.</p>
+      <h2>📝 تسجيل طلب الاشتراك الرسمي في المسابقة</h2>
+      <p style="color:#94a3b8; margin-bottom:14px;">يرجى إدخال البيانات الجامعية الرسمية بشكل صحيح (الاسم الرباعي، الرقم الجامعي، وإيميل UCAS).</p>
       <div class="form-grid">
-        <div><label>الاسم الرباعي *</label><input id="regName" placeholder="مثال: سارة أحمد محمد علي" /></div>
-        <div><label>الرقم الجامعي *</label><input id="regUnivId" placeholder="202310452" /></div>
-        <div><label>البريد الإلكتروني *</label><input id="regEmail" type="email" placeholder="student@college.edu" /></div>
+        <div><label>الاسم الرباعي *</label><input id="regName" placeholder="الاسم الأول الأب الجد العائلة" /></div>
+        <div><label>الرقم الجامعي *</label><input id="regUnivId" inputmode="numeric" placeholder="مثال: 120231045" /></div>
+        <div><label>الإيميل الجامعي (UCAS) *</label><input id="regEmail" type="email" placeholder="example@ucas.edu.ps" /></div>
         <div><label>رقم الهاتف (اختياري)</label><input id="regPhone" placeholder="059xxxxxxx" /></div>
       </div>
       <button class="btn btn-green" onclick="submitRegistration()">إرسال طلب التسجيل</button>
       <p id="regStatus" style="margin-top:10px; font-weight:700;"></p>
     </div>
 
-    <!-- 2. قسم مراجعة الطلبات برمز الإيميل -->
+    <!-- 2. مراجعة الطلبات -->
     <div class="panel" id="panel-review">
       <h2>🔎 متابعة ومراجعة طلب المجموعة</h2>
-      <p style="color:#94a3b8; margin-bottom:14px;">أدخل الرمز الخاص الذي وصلك عبر الإيميل لمعرفة حالة مجموعتك وموعد المناقشة وكلمة مرور المراجعة.</p>
       <div style="display:flex; gap:10px; max-width:480px; margin-bottom:16px;">
-        <input id="reviewCodeInput" placeholder="أدخل رمز المتابعة (مثال: GRP-104)" />
+        <input id="reviewCodeInput" placeholder="أدخل رمز المتابعة (مثال: GRP-101)" />
         <button class="btn btn-blue" onclick="checkGroupCode()">تحقق</button>
       </div>
       <div id="reviewResult"></div>
     </div>
 
-    <!-- 3. ساحة المسابقة (استوديو من سيربح المليون) -->
+    <!-- 3. المسابقة -->
     <div class="panel" id="panel-competition">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-        <h2>🏆 المسابقة التفاعلية المباشرة</h2>
-        <div style="display:flex; gap:10px; align-items:center;">
-          <input id="compGroupName" placeholder="اسم المجموعة / القائد" style="width:200px; padding:8px;" />
-          <span id="compScoreBadge" style="background:#f59e0b; color:#000; padding:6px 14px; border-radius:999px; font-weight:900;">النقاط: 0</span>
+        <div>
+          <h2>🏆 المسابقة التفاعلية المباشرة</h2>
+          <div id="activeStudentInfo" style="font-size:0.86rem; color:#7dd3fc;"></div>
         </div>
+        <span id="compScoreBadge" style="background:#f59e0b; color:#000; padding:6px 14px; border-radius:999px; font-weight:900;">النقاط: 0</span>
       </div>
-
-      <div id="studioArea">
-        <div class="studio-question" id="questionBox">اضغط «بدء الجولة» لعرض السؤال الأول</div>
-        <div class="answers-grid" id="answersGrid"></div>
-        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-          <button class="btn btn-blue" onclick="startQuizRound()">▶ بدء / إعادة الجولة</button>
-          <button class="btn btn-orange" id="lockBtn" onclick="lockSelectedAnswer()" disabled>🔒 تثبيت الإجابة</button>
-          <button class="btn btn-green" id="revealBtn" onclick="revealAnswer()" disabled>✨ كشف الإجابة الصحيحة</button>
-          <button class="btn btn-blue" id="nextBtn" onclick="nextQuestion()" disabled>⏭ السؤال التالي</button>
-        </div>
-        <p id="studioFeedback" style="text-align:center; margin-top:12px; font-weight:700; color:#fde047;"></p>
+      <div class="studio-question" id="questionBox">اضغط «بدء الجولة» لعرض السؤال الأول</div>
+      <div class="answers-grid" id="answersGrid"></div>
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <button class="btn btn-blue" onclick="startQuizRound()">▶ بدء / إعادة الجولة</button>
+        <button class="btn btn-orange" id="lockBtn" onclick="lockSelectedAnswer()" disabled>🔒 تثبيت الإجابة</button>
+        <button class="btn btn-green" id="revealBtn" onclick="revealAnswer()" disabled>✨ كشف الإجابة الصحيحة</button>
+        <button class="btn btn-blue" id="nextBtn" onclick="nextQuestion()" disabled>⏭ السؤال التالي</button>
       </div>
+      <p id="studioFeedback" style="text-align:center; margin-top:12px; font-weight:700; color:#fde047;"></p>
     </div>
 
-    <!-- 4. قسم النتائج -->
+    <!-- 4. النتائج -->
     <div class="panel" id="panel-results">
       <h2>📊 جدول نتائج المسابقات</h2>
       <div style="overflow-x:auto;">
         <table>
-          <thead>
-            <tr><th>#</th><th>المجموعة / القائد</th><th>النقاط</th><th>الإجابات الصحيحة</th><th>الإجمالي</th><th>التاريخ</th></tr>
-          </thead>
+          <thead><tr><th>#</th><th>الطالب / المجموعة</th><th>الرقم الجامعي</th><th>النقاط</th><th>الصحيحة</th><th>التاريخ</th></tr></thead>
           <tbody id="resultsTableBody"><tr><td colspan="6">جاري التحميل...</td></tr></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- نافذة كلمة مرور القسم -->
+  <!-- نافذة التحقق الجامعي + كلمة مرور القسم -->
   <div class="modal-bg" id="passModal">
     <div class="modal-card">
-      <h3 id="passModalTitle">دخول القسم</h3>
-      <p id="passModalHint" style="color:#fde047; font-size:0.88rem; margin:8px 0 12px;"></p>
-      <input id="studentLogName" placeholder="اسم الطالب/ة (لتسجيل وقت الدخول)" style="margin-bottom:10px;" />
-      <input id="sectionPassInput" type="password" placeholder="كلمة مرور القسم (إن وجدت)" style="margin-bottom:12px;" />
+      <h3 id="passModalTitle">التحقق الجامعي ودخول القسم</h3>
+      <p id="passModalHint" style="color:#fde047; font-size:0.86rem; margin:6px 0 12px;"></p>
+      <input id="stuName" placeholder="الاسم الرباعي الرسمي *" />
+      <input id="stuUnivId" inputmode="numeric" placeholder="الرقم الجامعي *" />
+      <input id="stuEmail" type="email" placeholder="الإيميل الجامعي (يحتوي ucas) *" />
+      <input id="sectionPassInput" type="password" placeholder="كلمة مرور القسم (إن وجدت)" />
       <p id="passError" style="color:#f87171; font-size:0.85rem; margin-bottom:10px;"></p>
       <div style="display:flex; gap:10px; justify-content:center;">
-        <button class="btn btn-blue" onclick="verifySectionAccess()">دخول</button>
+        <button class="btn btn-blue" onclick="verifySectionAccess()">تحقق ودخول</button>
         <button class="btn" style="background:#334155; color:#fff;" onclick="closePassModal()">إلغاء</button>
       </div>
     </div>
   </div>
 
   <script>
-    const DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com/competition_platform";
+    const DB_URL = "https://mwhammad-bd82f-default-rtdb.europe-west1.firebasedatabase.app/competition_platform";
     let settings = {};
-    let audioUrls = {};
+    let audioData = {};
     let activeSection = null;
+    let currentStudent = null;
 
-    // بيانات المسابقة
-    let questions = [];
-    let qIdx = 0;
-    let selectedOpt = null;
-    let lockedOpt = null;
-    let score = 0;
-    let correctCount = 0;
+    let questions = [], qIdx = 0, selectedOpt = null, lockedOpt = null, score = 0, correctCount = 0;
+
+    function isQuadName(name) {
+      return name.trim().split(/\s+/).filter(Boolean).length >= 4;
+    }
+    function isValidUnivId(id) {
+      return /^\d{6,14}$/.test(id.trim());
+    }
+    function isValidUcasEmail(email) {
+      const e = email.trim().toLowerCase();
+      return e.includes("@") && e.includes("ucas") && e.includes(".");
+    }
 
     function playCustomAudio(key) {
-      if (audioUrls[key]) {
-        const a = new Audio(audioUrls[key]);
+      const src = audioData[key];
+      if (src) {
+        const a = new Audio(src);
         a.play().catch(() => {});
       }
     }
 
     async function loadSettings() {
       try {
+        const cachedS = localStorage.getItem("ucas_comp_settings");
+        if (cachedS) settings = JSON.parse(cachedS);
+        const cachedA = localStorage.getItem("ucas_comp_audio");
+        if (cachedA) audioData = JSON.parse(cachedA);
+
         const [sRes, aRes] = await Promise.all([
-          fetch(`${DB_URL}/settings.json`),
-          fetch(`${DB_URL}/audio.json`)
+          fetch(`${DB_URL}/settings.json`, { cache: "no-store" }),
+          fetch(`${DB_URL}/audio.json`, { cache: "no-store" })
         ]);
-        settings = (await sRes.json()) || {};
-        audioUrls = (await aRes.json()) || {};
-
-        if (settings.maintenanceMode) {
-          alert("الموقع قيد الصيانة حالياً، سيتم إعادتك للبوابة.");
-          location.href = "index.html";
-          return;
+        if (sRes.ok) {
+          const rs = await sRes.json();
+          if (rs) { settings = rs; localStorage.setItem("ucas_comp_settings", JSON.stringify(rs)); }
         }
-
-        const secs = settings.sections || {};
-        const hints = settings.hints || {};
-        ["registration", "review", "competition", "results"].forEach(sec => {
-          const isOpen = secs[sec] !== false;
-          const card = document.getElementById(`card-${sec}`);
-          const hintEl = document.getElementById(`hint-${sec}`);
-          if (!isOpen) {
-            card.classList.add("locked");
-            hintEl.textContent = "🔒 هذا القسم مغلق حالياً من قِبل الإدارة";
-          } else {
-            hintEl.textContent = hints[sec] ? `تلميح: ${hints[sec]}` : "متاح للدخول";
-          }
-        });
+        if (aRes.ok) {
+          const ra = await aRes.json();
+          if (ra) { audioData = ra; localStorage.setItem("ucas_comp_audio", JSON.stringify(ra)); }
+        }
       } catch (e) { console.warn(e); }
+
+      if (settings.logoDataUrl) {
+        const tl = document.getElementById("topLogo");
+        tl.src = settings.logoDataUrl;
+        tl.style.display = "block";
+      }
+      if (settings.maintenanceMode) {
+        alert("الموقع قيد الصيانة حالياً، سيتم إعادتك للبوابة.");
+        location.href = "index.html";
+        return;
+      }
+      const secs = settings.sections || {};
+      const hints = settings.hints || {};
+      ["registration", "review", "competition", "results"].forEach(sec => {
+        const isOpen = secs[sec] !== false;
+        const card = document.getElementById(`card-${sec}`);
+        const hintEl = document.getElementById(`hint-${sec}`);
+        if (!isOpen) {
+          card.classList.add("locked");
+          hintEl.textContent = "🔒 هذا القسم مغلق حالياً من قِبل الإدارة";
+        } else {
+          hintEl.textContent = hints[sec] ? `تلميح: ${hints[sec]}` : "متاح للدخول";
+        }
+      });
     }
 
     function requestSectionAccess(sec) {
       const secs = settings.sections || {};
-      if (secs[sec] === false) {
-        alert("هذا القسم مغلق حالياً من قِبل إدارة الموقع.");
-        return;
-      }
+      if (secs[sec] === false) return alert("هذا القسم مغلق حالياً من قِبل إدارة الموقع.");
       activeSection = sec;
       const titles = {
-        registration: "قسم التسجيل",
+        registration: "قسم التسجيل الجامعي",
         review: "قسم مراجعة الطلبات",
         competition: "ساحة المسابقة",
         results: "قسم النتائج"
@@ -328,36 +282,39 @@
       document.getElementById("passModalTitle").textContent = titles[sec];
       const hint = (settings.hints && settings.hints[sec]) || "";
       document.getElementById("passModalHint").textContent = hint ? `💡 تلميح: ${hint}` : "";
-      document.getElementById("sectionPassInput").value = "";
       document.getElementById("passError").textContent = "";
+      document.getElementById("sectionPassInput").value = "";
       document.getElementById("passModal").classList.add("open");
     }
-
-    function closePassModal() {
-      document.getElementById("passModal").classList.remove("open");
-    }
+    const closePassModal = () => document.getElementById("passModal").classList.remove("open");
 
     async function verifySectionAccess() {
-      const studentName = document.getElementById("studentLogName").value.trim() || "زائر";
+      const name = document.getElementById("stuName").value.trim();
+      const univId = document.getElementById("stuUnivId").value.trim();
+      const email = document.getElementById("stuEmail").value.trim();
       const entered = document.getElementById("sectionPassInput").value.trim();
+      const err = document.getElementById("passError");
+
+      if (!isQuadName(name)) { err.textContent = "يرجى كتابة الاسم الرباعي كاملاً (4 مقاطع على الأقل)."; return; }
+      if (!isValidUnivId(univId)) { err.textContent = "الرقم الجامعي غير صحيح (أرقام فقط، 6-14 خانة)."; return; }
+      if (!isValidUcasEmail(email)) { err.textContent = "يجب إدخال إيميل جامعي صحيح يحتوي على ucas (مثل @ucas.edu.ps)."; return; }
+
       const expected = (settings.passwords && settings.passwords[activeSection]) || "";
+      if (expected && entered !== expected) { err.textContent = "كلمة مرور القسم غير صحيحة!"; return; }
 
-      if (expected && entered !== expected) {
-        document.getElementById("passError").textContent = "كلمة المرور غير صحيحة!";
-        return;
-      }
+      currentStudent = { name, univId, email };
+      document.getElementById("regName").value = name;
+      document.getElementById("regUnivId").value = univId;
+      document.getElementById("regEmail").value = email;
+      document.getElementById("activeStudentInfo").textContent = `👤 ${name} | رقم: ${univId} | ${email}`;
 
-      // تسجيل وقت دخول الطالب في قاعدة البيانات
-      await fetch(`${DB_URL}/logs.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          studentName,
-          section: activeSection,
-          timestamp: new Date().toISOString(),
-          readableTime: new Date().toLocaleString("ar-EG")
-        })
-      });
+      try {
+        await fetch(`${DB_URL}/logs.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ studentName: name, univId, email, section: activeSection, readableTime: new Date().toLocaleString("ar-EG") })
+        });
+      } catch (e) {}
 
       closePassModal();
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
@@ -372,29 +329,23 @@
       const phone = document.getElementById("regPhone").value.trim();
       const st = document.getElementById("regStatus");
 
-      if (!name || !univId || !email) {
+      if (!isQuadName(name)) { st.style.color = "#f87171"; st.textContent = "يرجى كتابة الاسم الرباعي كاملاً."; return; }
+      if (!isValidUnivId(univId)) { st.style.color = "#f87171"; st.textContent = "الرقم الجامعي غير صحيح."; return; }
+      if (!isValidUcasEmail(email)) { st.style.color = "#f87171"; st.textContent = "يجب استخدام إيميل جامعي يحتوي على ucas."; return; }
+
+      try {
+        const res = await fetch(`${DB_URL}/registrations.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, univId, email, phone, status: "قيد المراجعة", createdAt: new Date().toLocaleString("ar-EG") })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        st.style.color = "#4ade80";
+        st.textContent = "✅ تم حفظ تسجيلك الجامعي بنجاح في السحابة!";
+      } catch (e) {
         st.style.color = "#f87171";
-        st.textContent = "يرجى تعبئة الاسم والرقم الجامعي والبريد الإلكتروني.";
-        return;
+        st.textContent = "❌ تعذر الحفظ في السحابة (" + e.message + "). تأكد من إعدادات Rules في Firebase.";
       }
-
-      await fetch(`${DB_URL}/registrations.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name, univId, email, phone,
-          status: "قيد المراجعة",
-          groupCode: "",
-          createdAt: new Date().toLocaleString("ar-EG")
-        })
-      });
-
-      st.style.color = "#4ade80";
-      st.textContent = "✅ تم استلام طلبك بنجاح! ستصلك رسالة عبر البريد الإلكتروني عند تشكيل مجموعتك.";
-      document.getElementById("regName").value = "";
-      document.getElementById("regUnivId").value = "";
-      document.getElementById("regEmail").value = "";
-      document.getElementById("regPhone").value = "";
     }
 
     async function checkGroupCode() {
@@ -402,42 +353,26 @@
       const box = document.getElementById("reviewResult");
       if (!code) return;
       box.innerHTML = "جاري البحث...";
-      const res = await fetch(`${DB_URL}/groups.json`);
+      const res = await fetch(`${DB_URL}/groups.json`, { cache: "no-store" });
       const data = await res.json();
-      let found = null;
-      if (data) {
-        found = Object.values(data).find(g => (g.code || "").toUpperCase() === code);
-      }
-      if (!found) {
-        box.innerHTML = `<p style="color:#f87171; font-weight:700;">لم يتم العثور على مجموعة بهذا الرمز.</p>`;
-        return;
-      }
+      const found = data ? Object.values(data).find(g => (g.code || "").toUpperCase() === code) : null;
+      if (!found) { box.innerHTML = `<p style="color:#f87171; font-weight:700;">لم يتم العثور على مجموعة بهذا الرمز.</p>`; return; }
       box.innerHTML = `
         <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:14px; padding:18px; line-height:1.9;">
           <h3>👥 ${found.name}</h3>
-          <p><strong>القائد:</strong> ${found.leader || "غير محدد بعد"}</p>
+          <p><strong>القائد:</strong> ${found.leader || "غير محدد"}</p>
           <p><strong>الأعضاء:</strong> ${(found.members || []).join(" ، ")}</p>
-          <p><strong>موعد المناقشة الكاملة:</strong> ${found.meetingDate || "يُحدد قريباً"}</p>
-          <p><strong>كلمة مرور المراجعة الخاصة بالقائد:</strong> <span style="color:#fde047;">${found.reviewPassword || "لم تُصدر بعد"}</span></p>
-          <p><strong>حالة الطلب:</strong> ${found.status || "معتمد"}</p>
-        </div>
-      `;
+          <p><strong>موعد المناقشة:</strong> ${found.meetingDate || "يُحدد قريباً"}</p>
+          <p><strong>كلمة مرور المراجعة:</strong> <span style="color:#fde047;">${found.reviewPassword || "-"}</span></p>
+        </div>`;
     }
 
     async function startQuizRound() {
-      const res = await fetch(`${DB_URL}/questions.json`);
+      const res = await fetch(`${DB_URL}/questions.json`, { cache: "no-store" });
       const data = await res.json();
       questions = data ? Object.values(data) : [
-        {
-          question: "ما هو جوهر التربية الخاصة كما يؤكده المقرر؟",
-          options: ["الإيواء المعزول", "التعليم والبرامج الفردية المكيفة", "الفحص الطبي فقط", "المنهج الجماعي الموحد"],
-          correct: 1
-        },
-        {
-          question: "وفق نموذج رينزولي، تتكون الموهبة من قدرات فوق المتوسط، التزام بالمهمة، و:",
-          options: ["الحفظ الحرفي", "الإبداعية", "الطاعة المطلقة", "الهدوء فقط"],
-          correct: 1
-        }
+        { question: "ما هو جوهر التربية الخاصة؟", options: ["الإيواء المعزول", "التعليم والبرامج الفردية المكيفة", "الفحص الطبي فقط", "المنهج الموحد"], correct: 1 },
+        { question: "وفق نموذج رينزولي، تتكون الموهبة من قدرات فوق المتوسط، التزام بالمهمة، و:", options: ["الحفظ الحرفي", "الإبداعية", "الطاعة المطلقة", "الهدوء فقط"], correct: 1 }
       ];
       qIdx = 0; score = 0; correctCount = 0;
       document.getElementById("compScoreBadge").textContent = "النقاط: 0";
@@ -451,22 +386,14 @@
       document.getElementById("revealBtn").disabled = true;
       document.getElementById("nextBtn").disabled = true;
       document.getElementById("studioFeedback").textContent = "";
-
-      if (qIdx >= questions.length) {
-        finishQuiz();
-        return;
-      }
+      if (qIdx >= questions.length) return finishQuiz();
       const q = questions[qIdx];
       document.getElementById("questionBox").textContent = `س${qIdx + 1}: ${q.question}`;
       const letters = ["أ", "ب", "ج", "د"];
       document.getElementById("answersGrid").innerHTML = q.options.map((opt, i) => `
-        <button class="answer-box" id="opt-${i}" onclick="selectOption(${i})">
-          <span class="letter">${letters[i]}:</span>
-          <span>${opt}</span>
-        </button>
+        <button class="answer-box" id="opt-${i}" onclick="selectOption(${i})"><span class="letter">${letters[i]}:</span><span>${opt}</span></button>
       `).join("");
     }
-
     function selectOption(i) {
       if (lockedOpt !== null) return;
       selectedOpt = i;
@@ -474,52 +401,43 @@
       document.getElementById(`opt-${i}`).classList.add("locked-orange");
       document.getElementById("lockBtn").disabled = false;
     }
-
     function lockSelectedAnswer() {
-      if (selectedOpt === null) return;
       lockedOpt = selectedOpt;
       document.getElementById("lockBtn").disabled = true;
       document.getElementById("revealBtn").disabled = false;
-      document.getElementById("studioFeedback").textContent = "تم تثبيت الإجابة النهائية (البرتقالي)! اضغط «كشف الإجابة الصحيحة».";
+      document.getElementById("studioFeedback").textContent = "تم تثبيت الإجابة (البرتقالي)! اضغط «كشف الإجابة الصحيحة».";
     }
-
     function revealAnswer() {
-      const q = questions[qIdx];
-      const rightIdx = Number(q.correct);
+      const rightIdx = Number(questions[qIdx].correct);
       if (lockedOpt === rightIdx) {
         document.getElementById(`opt-${rightIdx}`).className = "answer-box correct-green";
-        score += 100;
-        correctCount++;
+        score += 100; correctCount++;
         document.getElementById("compScoreBadge").textContent = `النقاط: ${score}`;
         document.getElementById("studioFeedback").textContent = "🎉 إجابة صحيحة! +100 نقطة";
         playCustomAudio("correct");
       } else {
         document.getElementById(`opt-${lockedOpt}`).className = "answer-box wrong-red";
         document.getElementById(`opt-${rightIdx}`).className = "answer-box correct-green";
-        document.getElementById("studioFeedback").textContent = "❌ إجابة خاطئة! تم توضيح الإجابة الصحيحة بالأخضر.";
+        document.getElementById("studioFeedback").textContent = "❌ إجابة خاطئة!";
         playCustomAudio("wrong");
       }
       document.getElementById("revealBtn").disabled = true;
       document.getElementById("nextBtn").disabled = false;
     }
-
-    function nextQuestion() {
-      qIdx++;
-      renderQuestion();
-    }
+    function nextQuestion() { qIdx++; renderQuestion(); }
 
     async function finishQuiz() {
-      const groupName = document.getElementById("compGroupName").value.trim() || "مجموعة غير مسماة";
       document.getElementById("questionBox").textContent = `انتهت الجولة! مجموع النقاط: ${score} (${correctCount}/${questions.length})`;
       document.getElementById("answersGrid").innerHTML = "";
       playCustomAudio("celebration");
-
       await fetch(`${DB_URL}/results.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          groupName, score, correctCount,
-          total: questions.length,
+          groupName: currentStudent ? currentStudent.name : "طالب",
+          univId: currentStudent ? currentStudent.univId : "-",
+          email: currentStudent ? currentStudent.email : "-",
+          score, correctCount, total: questions.length,
           date: new Date().toLocaleString("ar-EG")
         })
       });
@@ -527,25 +445,14 @@
 
     async function loadResults() {
       const tbody = document.getElementById("resultsTableBody");
-      const res = await fetch(`${DB_URL}/results.json`);
+      const res = await fetch(`${DB_URL}/results.json`, { cache: "no-store" });
       const data = await res.json();
-      if (!data) {
-        tbody.innerHTML = `<tr><td colspan="6">لا توجد نتائج مسجلة بعد.</td></tr>`;
-        return;
-      }
+      if (!data) { tbody.innerHTML = `<tr><td colspan="6">لا توجد نتائج بعد.</td></tr>`; return; }
       const list = Object.values(data).sort((a, b) => (b.score || 0) - (a.score || 0));
       tbody.innerHTML = list.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${r.groupName}</strong></td>
-          <td>${r.score}</td>
-          <td>${r.correctCount}</td>
-          <td>${r.total}</td>
-          <td>${r.date}</td>
-        </tr>
+        <tr><td>${i + 1}</td><td><strong>${r.groupName}</strong></td><td>${r.univId || "-"}</td><td>${r.score}</td><td>${r.correctCount}/${r.total}</td><td>${r.date}</td></tr>
       `).join("");
     }
-
     loadSettings();
   </script>
 </body>
