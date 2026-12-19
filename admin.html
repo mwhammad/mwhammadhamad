@@ -11,8 +11,14 @@
     .container { max-width: 1180px; margin: 0 auto; }
     .header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      background: #0f1d40; border: 1px solid #f59e0b; padding: 14px 20px; border-radius: 16px; margin-bottom: 20px;
+      background: #0f1d40; border: 1px solid #f59e0b; padding: 14px 20px; border-radius: 16px; margin-bottom: 16px;
     }
+    .status-bar {
+      padding: 10px 16px; border-radius: 12px; margin-bottom: 16px; font-weight: 700; font-size: 0.9rem;
+      background: #1e293b; border: 1px solid #475569;
+    }
+    .status-ok { background: #052e16; border-color: #22c55e; color: #86efac; }
+    .status-err { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
     .btn {
       border: none; border-radius: 10px; padding: 10px 16px; font-family: inherit;
       font-weight: 700; cursor: pointer; font-size: 0.92rem; text-decoration: none; display: inline-block;
@@ -34,7 +40,7 @@
     .tab-btn.active { background: #d97706; color: #fff; border-color: #fbbf24; }
     .pane { display: none; }
     .pane.active { display: block; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 12px; }
     label { display: block; font-size: 0.88rem; color: #cbd5e1; margin-bottom: 4px; }
     input, textarea, select {
       width: 100%; padding: 9px 12px; border-radius: 8px;
@@ -50,18 +56,15 @@
 </head>
 <body>
 
-  <!-- شاشة دخول المدير -->
   <div id="loginView" class="card">
-    <img src="logo.png" alt="شعار الكلية" style="width:82px; height:82px; border-radius:50%; object-fit:contain;" onerror="this.style.display='none'">
     <h2 style="margin:10px 0;">👑 دخول إدارة الموقع</h2>
     <p style="color:#94a3b8; font-size:0.9rem; margin-bottom:14px;">المدير العام: محمد حمد</p>
-    <input id="adminPassInput" type="password" placeholder="أدخل كلمة مرور المدير (الافتراضية: ADMIN2026)" style="margin-bottom:12px;" />
+    <input id="adminPassInput" type="password" placeholder="كلمة مرور المدير (الافتراضية: ADMIN2026)" style="margin-bottom:12px;" />
     <button class="btn btn-gold" style="width:100%;" onclick="loginAdmin()">دخول لوحة الإدارة</button>
-    <p id="loginErr" style="color:#f87171; margin-top:10px;"></p>
+    <p id="loginErr" style="color:#f87171; margin-top:10px; font-size:0.88rem;"></p>
     <a href="index.html" style="display:block; margin-top:14px; color:#93c5fd;">↩ العودة للبوابة</a>
   </div>
 
-  <!-- لوحة تحكم المدير -->
   <div id="dashboardView" class="container" style="display:none;">
     <div class="header">
       <div>
@@ -74,149 +77,176 @@
       </div>
     </div>
 
+    <div id="cloudStatus" class="status-bar">⏳ جاري فحص الاتصال بقاعدة البيانات...</div>
+
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('settings', this)">⚙️ الصيانة والأقسام وكلمات السر</button>
-      <button class="tab-btn" onclick="switchTab('teachers', this)">👨‍🏫 المدرسون وكلمات المرور</button>
-      <button class="tab-btn" onclick="switchTab('groups', this)">👥 الطلبات والمجموعات والإيميل</button>
-      <button class="tab-btn" onclick="switchTab('audio', this)">🔊 إدارة الأصوات</button>
+      <button class="tab-btn active" onclick="switchTab('settings', this)">⚙️ الإعدادات والشعار (حفظ تلقائي)</button>
+      <button class="tab-btn" onclick="switchTab('audio', this)">🔊 رفع الأصوات من الجهاز</button>
+      <button class="tab-btn" onclick="switchTab('teachers', this)">👨‍🏫 المدرسون</button>
+      <button class="tab-btn" onclick="switchTab('groups', this)">👥 الطلبات والمجموعات</button>
       <button class="tab-btn" onclick="switchTab('tables', this)">📊 النتائج وسجل الدخول</button>
     </div>
 
-    <!-- 1. الصيانة والأقسام وكلمات السر -->
+    <!-- 1. الإعدادات + الشعار + حفظ تلقائي -->
     <div class="pane active" id="pane-settings">
       <div class="card">
-        <h3>🔒 وضع الصيانة والتحكم بالأقسام</h3>
-        <div class="switch-row"><input type="checkbox" id="maintMode" /> <span>إغلاق الموقع بالكامل على الطلاب (وضع الصيانة)</span></div>
+        <h3>🖼️ شعار الكلية الرسمي (يُعرض في البوابة والأقسام)</h3>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:10px;">
+          <img id="logoPreview" src="logo.png" alt="معاينة الشعار" style="width:76px; height:76px; object-fit:contain; background:#fff; border-radius:50%; padding:4px;" onerror="this.style.opacity='0.25'">
+          <div style="flex:1; min-width:220px;">
+            <label>ارفع صورة الشعار مباشرة من جهازك (PNG / JPG):</label>
+            <input type="file" accept="image/*" onchange="uploadLogoFile(this)" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🔒 وضع الصيانة والتحكم بالأقسام (تُحفظ تلقائياً عند التغيير)</h3>
+        <div class="switch-row"><input type="checkbox" id="maintMode" onchange="autoSaveSettings()" /> <span>إغلاق الموقع بالكامل على الطلاب (وضع الصيانة)</span></div>
         <label>رسالة الصيانة:</label>
-        <input id="maintMsg" placeholder="الموقع قيد الصيانة حالياً، يرجى العودة لاحقاً." style="margin-bottom:10px;" />
+        <input id="maintMsg" oninput="scheduleAutoSave()" placeholder="الموقع قيد الصيانة حالياً..." style="margin-bottom:10px;" />
         <label>ملاحظة عامة تظهر على البوابة الرئيسية:</label>
-        <input id="globalNotice" placeholder="مثال: آخر موعد للتسجيل يوم الخميس" style="margin-bottom:12px;" />
+        <input id="globalNotice" oninput="scheduleAutoSave()" placeholder="مثال: آخر موعد للتسجيل يوم الخميس" style="margin-bottom:12px;" />
 
         <h4>فتح / إغلاق الأقسام الداخلية على حدة:</h4>
         <div class="grid">
-          <div class="switch-row"><input type="checkbox" id="secReg" checked /> <span>قسم التسجيل</span></div>
-          <div class="switch-row"><input type="checkbox" id="secRev" checked /> <span>قسم مراجعة الطلبات</span></div>
-          <div class="switch-row"><input type="checkbox" id="secComp" checked /> <span>قسم المسابقة</span></div>
-          <div class="switch-row"><input type="checkbox" id="secRes" checked /> <span>قسم النتائج</span></div>
+          <div class="switch-row"><input type="checkbox" id="secReg" checked onchange="autoSaveSettings()" /> <span>قسم التسجيل</span></div>
+          <div class="switch-row"><input type="checkbox" id="secRev" checked onchange="autoSaveSettings()" /> <span>قسم مراجعة الطلبات</span></div>
+          <div class="switch-row"><input type="checkbox" id="secComp" checked onchange="autoSaveSettings()" /> <span>قسم المسابقة</span></div>
+          <div class="switch-row"><input type="checkbox" id="secRes" checked onchange="autoSaveSettings()" /> <span>قسم النتائج</span></div>
         </div>
       </div>
 
       <div class="card">
-        <h3>🔑 كلمات مرور الأقسام وتلميحاتها للطلبة</h3>
+        <h3>🔑 كلمات مرور الأقسام وتلميحاتها</h3>
         <div class="grid">
-          <div><label>كلمة سر التسجيل (اتركها فارغة للمفتوح)</label><input id="pwReg" /><label>تلميح التسجيل</label><input id="hintReg" /></div>
-          <div><label>كلمة سر مراجعة الطلبات</label><input id="pwRev" /><label>تلميح المراجعة</label><input id="hintRev" /></div>
-          <div><label>كلمة سر المسابقة</label><input id="pwComp" /><label>تلميح المسابقة</label><input id="hintComp" /></div>
-          <div><label>كلمة سر النتائج</label><input id="pwRes" /><label>تلميح النتائج</label><input id="hintRes" /></div>
+          <div><label>كلمة سر التسجيل</label><input id="pwReg" oninput="scheduleAutoSave()" /><label>تلميح التسجيل</label><input id="hintReg" oninput="scheduleAutoSave()" /></div>
+          <div><label>كلمة سر مراجعة الطلبات</label><input id="pwRev" oninput="scheduleAutoSave()" /><label>تلميح المراجعة</label><input id="hintRev" oninput="scheduleAutoSave()" /></div>
+          <div><label>كلمة سر المسابقة</label><input id="pwComp" oninput="scheduleAutoSave()" /><label>تلميح المسابقة</label><input id="hintComp" oninput="scheduleAutoSave()" /></div>
+          <div><label>كلمة سر النتائج</label><input id="pwRes" oninput="scheduleAutoSave()" /><label>تلميح النتائج</label><input id="hintRes" oninput="scheduleAutoSave()" /></div>
         </div>
         <div style="max-width:340px; margin-bottom:12px;">
-          <label>تغيير كلمة مرور المدير (محمد حمد)</label>
-          <input id="newAdminPw" placeholder="اتركها فارغة إن لم ترغب بالتغيير" />
+          <label>تغيير كلمة مرور المدير</label>
+          <input id="newAdminPw" oninput="scheduleAutoSave()" placeholder="اتركها فارغة إن لم ترغب بالتغيير" />
         </div>
-        <button class="btn btn-green" onclick="saveSettings()">💾 حفظ جميع الإعدادات سحابياً</button>
-        <span id="saveMsg" style="margin-right:10px; color:#4ade80; font-weight:700;"></span>
+        <button class="btn btn-green" onclick="autoSaveSettings(true)">💾 حفظ فوري في السحابة</button>
       </div>
     </div>
 
-    <!-- 2. إدارة المدرسين -->
+    <!-- 2. رفع الأصوات من الجهاز -->
+    <div class="pane" id="pane-audio">
+      <div class="card">
+        <h3>🔊 رفع الملفات الصوتية من جهازك أو عبر رابط</h3>
+        <p style="color:#94a3b8; font-size:0.86rem; margin-bottom:14px;">اختر ملفاً من جهازك (يُفضّل أقل من 2MB لسرعة الحفظ في Firebase) أو ضع رابطاً مباشراً.</p>
+        <div class="grid">
+          <div>
+            <label>موسيقى مقدمة السؤال</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile('intro', this)" style="margin-bottom:6px;" />
+            <input id="audIntro" placeholder="أو رابط مباشر MP3" oninput="saveAudioDebounced()" />
+            <button class="btn btn-blue" style="margin-top:6px; padding:5px 10px;" onclick="previewAudio('intro')">▶ تجربة</button>
+          </div>
+          <div>
+            <label>صوت الإجابة الصحيحة</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile('correct', this)" style="margin-bottom:6px;" />
+            <input id="audCorrect" placeholder="أو رابط مباشر MP3" oninput="saveAudioDebounced()" />
+            <button class="btn btn-blue" style="margin-top:6px; padding:5px 10px;" onclick="previewAudio('correct')">▶ تجربة</button>
+          </div>
+          <div>
+            <label>صوت الإجابة الخاطئة</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile('wrong', this)" style="margin-bottom:6px;" />
+            <input id="audWrong" placeholder="أو رابط مباشر MP3" oninput="saveAudioDebounced()" />
+            <button class="btn btn-blue" style="margin-top:6px; padding:5px 10px;" onclick="previewAudio('wrong')">▶ تجربة</button>
+          </div>
+          <div>
+            <label>موسيقى الاحتفال النهائي</label>
+            <input type="file" accept="audio/*" onchange="uploadAudioFile('celebration', this)" style="margin-bottom:6px;" />
+            <input id="audCelebrate" placeholder="أو رابط مباشر MP3" oninput="saveAudioDebounced()" />
+            <button class="btn btn-blue" style="margin-top:6px; padding:5px 10px;" onclick="previewAudio('celebration')">▶ تجربة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. المدرسون -->
     <div class="pane" id="pane-teachers">
       <div class="card">
         <h3>➕ إضافة مدرس جديد</h3>
         <div class="grid">
-          <div><label>اسم المدرس</label><input id="tName" placeholder="مثال: أ. شمس صالح بنات" /></div>
-          <div><label>كلمة المرور الخاصة به</label><input id="tPass" placeholder="مثال: SHAMS2026" /></div>
+          <div><label>اسم المدرس</label><input id="tName" placeholder="أ. شمس صالح بنات" /></div>
+          <div><label>كلمة المرور</label><input id="tPass" placeholder="SHAMS2026" /></div>
         </div>
         <button class="btn btn-green" onclick="addTeacher()">إضافة وحفظ المدرس</button>
       </div>
       <div class="card">
-        <h3>قائمة المدرسين (مع إمكانية تعديل كلمة السر أو الحذف)</h3>
-        <table>
-          <thead><tr><th>الاسم</th><th>كلمة المرور الحالية</th><th>إجراءات</th></tr></thead>
-          <tbody id="teachersBody"></tbody>
-        </table>
+        <table><thead><tr><th>الاسم</th><th>كلمة المرور</th><th>إجراءات</th></tr></thead><tbody id="teachersBody"></tbody></table>
       </div>
     </div>
 
-    <!-- 3. الطلبات وتشكيل المجموعات -->
+    <!-- 4. الطلبات والمجموعات -->
     <div class="pane" id="pane-groups">
       <div class="card">
-        <h3>👥 إنشاء مجموعة وإرسال بريد للأعضاء والقائد</h3>
+        <h3>👥 إنشاء مجموعة جديدة</h3>
         <div class="grid">
-          <div><label>اسم المجموعة</label><input id="gName" placeholder="المجموعة الأولى" /></div>
-          <div><label>رمز المتابعة للقائد</label><input id="gCode" placeholder="GRP-101" /></div>
-          <div><label>اسم القائد</label><input id="gLeader" placeholder="اسم القائد" /></div>
-          <div><label>موعد المناقشة الكاملة</label><input id="gDate" placeholder="الأحد الساعة 11 صباحاً" /></div>
-          <div><label>كلمة مرور المراجعة الخاصة بالقائد</label><input id="gRevPw" placeholder="REV-2026" /></div>
-          <div><label>إيميلات الأعضاء (مفصولة بفاصلة)</label><input id="gEmails" placeholder="a@mail.com,b@mail.com" /></div>
+          <div><label>اسم المجموعة</label><input id="gName" /></div>
+          <div><label>رمز المتابعة</label><input id="gCode" placeholder="GRP-101" /></div>
+          <div><label>اسم القائد</label><input id="gLeader" /></div>
+          <div><label>موعد المناقشة</label><input id="gDate" /></div>
+          <div><label>كلمة مرور المراجعة</label><input id="gRevPw" /></div>
+          <div><label>إيميلات الأعضاء (بفاصلة)</label><input id="gEmails" /></div>
         </div>
-        <label>أسماء الأعضاء (مفصولة بفاصلة):</label>
-        <input id="gMembers" placeholder="أحمد، سارة، محمد، نور، خالد" style="margin-bottom:12px;" />
+        <input id="gMembers" placeholder="أسماء الأعضاء مفصولة بفاصلة" style="margin-bottom:10px;" />
         <button class="btn btn-green" onclick="createGroup()">حفظ المجموعة</button>
       </div>
-
+      <div class="card">
+        <h3>طلبات التسجيل الجامعي الواردة</h3>
+        <table><thead><tr><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>إيميل UCAS</th><th>الوقت</th></tr></thead><tbody id="regsBody"></tbody></table>
+      </div>
       <div class="card">
         <h3>المجموعات المعتمدة</h3>
-        <table>
-          <thead><tr><th>الرمز</th><th>الاسم</th><th>القائد</th><th>الموعد</th><th>إرسال إيميل</th></tr></thead>
-          <tbody id="groupsBody"></tbody>
-        </table>
-      </div>
-
-      <div class="card">
-        <h3>طلبات التسجيل الواردة من الطلبة</h3>
-        <table>
-          <thead><tr><th>الاسم</th><th>الرقم الجامعي</th><th>البريد الإلكتروني</th><th>الوقت</th></tr></thead>
-          <tbody id="regsBody"></tbody>
-        </table>
+        <table><thead><tr><th>الرمز</th><th>الاسم</th><th>القائد</th><th>الموعد</th><th>إرسال</th></tr></thead><tbody id="groupsBody"></tbody></table>
       </div>
     </div>
 
-    <!-- 4. إدارة الأصوات المخصصة -->
-    <div class="pane" id="pane-audio">
-      <div class="card">
-        <h3>🔊 روابط الملفات الصوتية الرسمية (MP3 / WAV)</h3>
-        <p style="color:#94a3b8; font-size:0.86rem; margin-bottom:12px;">ارفع الملفات الصوتية على استضافة مباشرة أو GitHub وضع روابطها هنا لتعمل تلقائياً داخل المسابقة.</p>
-        <div class="grid">
-          <div><label>موسيقى مقدمة السؤال</label><input id="audIntro" placeholder="https://.../intro.mp3" /></div>
-          <div><label>صوت الإجابة الصحيحة والتصفيق</label><input id="audCorrect" placeholder="https://.../correct.mp3" /></div>
-          <div><label>صوت الإجابة الخاطئة</label><input id="audWrong" placeholder="https://.../wrong.mp3" /></div>
-          <div><label>موسيقى الاحتفال النهائي</label><input id="audCelebrate" placeholder="https://.../win.mp3" /></div>
-        </div>
-        <button class="btn btn-green" onclick="saveAudio()">💾 حفظ الأصوات</button>
-      </div>
-    </div>
-
-    <!-- 5. النتائج وسجل الدخول بالوقت -->
+    <!-- 5. النتائج وسجل الدخول -->
     <div class="pane" id="pane-tables">
       <div class="card">
         <h3>🏆 جدول نتائج المسابقات</h3>
-        <table>
-          <thead><tr><th>المجموعة / القائد</th><th>النقاط</th><th>الصحيحة</th><th>الإجمالي</th><th>التاريخ</th></tr></thead>
-          <tbody id="adminResultsBody"></tbody>
-        </table>
+        <table><thead><tr><th>الاسم / المجموعة</th><th>الرقم الجامعي</th><th>النقاط</th><th>الصحيحة</th><th>التاريخ</th></tr></thead><tbody id="adminResultsBody"></tbody></table>
       </div>
       <div class="card">
-        <h3>🕒 جدول سجل دخول الطلبة بالوقت</h3>
-        <table>
-          <thead><tr><th>اسم الطالب/ة</th><th>القسم</th><th>التاريخ والوقت الدقيق</th></tr></thead>
-          <tbody id="adminLogsBody"></tbody>
-        </table>
+        <h3>🕒 سجل دخول الطلبة</h3>
+        <table><thead><tr><th>الاسم الرباعي</th><th>الرقم الجامعي</th><th>إيميل UCAS</th><th>القسم</th><th>الوقت</th></tr></thead><tbody id="adminLogsBody"></tbody></table>
       </div>
     </div>
   </div>
 
   <script>
-    const DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com/competition_platform";
+    const DB_URL = "https://mwhammad-bd82f-default-rtdb.europe-west1.firebasedatabase.app/competition_platform";
     let settings = {};
-    let teachersList = [];
+    let audioMap = {};
+    let saveTimer = null;
+    let audioTimer = null;
+
+    function setCloudStatus(msg, ok = true) {
+      const el = document.getElementById("cloudStatus");
+      el.textContent = msg;
+      el.className = "status-bar " + (ok ? "status-ok" : "status-err");
+    }
 
     async function loginAdmin() {
       const entered = document.getElementById("adminPassInput").value.trim();
-      const res = await fetch(`${DB_URL}/settings.json`);
-      settings = (await res.json()) || {};
+      const err = document.getElementById("loginErr");
+      err.textContent = "";
+      try {
+        const res = await fetch(`${DB_URL}/settings.json`, { cache: "no-store" });
+        if (res.ok) settings = (await res.json()) || {};
+      } catch (e) {
+        const cached = localStorage.getItem("ucas_comp_settings");
+        if (cached) settings = JSON.parse(cached);
+      }
       const currentPw = settings.adminPassword || "ADMIN2026";
       if (entered !== currentPw) {
-        document.getElementById("loginErr").textContent = "كلمة مرور المدير غير صحيحة.";
+        err.textContent = "كلمة مرور المدير غير صحيحة.";
         return;
       }
       document.getElementById("loginView").style.display = "none";
@@ -235,6 +265,11 @@
     }
 
     function hydrateAdmin() {
+      if (settings.logoDataUrl) {
+        const lp = document.getElementById("logoPreview");
+        lp.src = settings.logoDataUrl;
+        lp.style.opacity = "1";
+      }
       document.getElementById("maintMode").checked = !!settings.maintenanceMode;
       document.getElementById("maintMsg").value = settings.maintenanceMessage || "";
       document.getElementById("globalNotice").value = settings.globalNotice || "";
@@ -254,11 +289,19 @@
       document.getElementById("hintComp").value = h.competition || "";
       document.getElementById("hintRes").value = h.results || "";
       loadAudioFields();
+      setCloudStatus("✅ متصل بلوحة الإدارة — أي تعديل يُحفظ تلقائياً في السحابة", true);
     }
 
-    async function saveSettings() {
+    function scheduleAutoSave() {
+      clearTimeout(saveTimer);
+      setCloudStatus("⏳ جاري الحفظ التلقائي...", true);
+      saveTimer = setTimeout(() => autoSaveSettings(false), 600);
+    }
+
+    async function autoSaveSettings() {
       const newAdminPw = document.getElementById("newAdminPw").value.trim();
       settings = {
+        ...settings,
         adminPassword: newAdminPw || settings.adminPassword || "ADMIN2026",
         maintenanceMode: document.getElementById("maintMode").checked,
         maintenanceMessage: document.getElementById("maintMsg").value.trim(),
@@ -282,58 +325,113 @@
           results: document.getElementById("hintRes").value.trim()
         }
       };
-      await fetch(`${DB_URL}/settings.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(settings)
-      });
-      document.getElementById("saveMsg").textContent = "✅ تم الحفظ بنجاح!";
-      setTimeout(() => document.getElementById("saveMsg").textContent = "", 3000);
+      localStorage.setItem("ucas_comp_settings", JSON.stringify(settings));
+      try {
+        const res = await fetch(`${DB_URL}/settings.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(settings)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status} — راجع صلاحيات Rules في Firebase`);
+        setCloudStatus("✅ تم الحفظ التلقائي في السحابة (Firebase) بنجاح", true);
+      } catch (e) {
+        setCloudStatus("⚠️ حُفظ محلياً فقط، فشل الحفظ في السحابة: " + e.message, false);
+      }
+    }
+
+    function uploadLogoFile(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        settings.logoDataUrl = reader.result;
+        const lp = document.getElementById("logoPreview");
+        lp.src = reader.result;
+        lp.style.opacity = "1";
+        autoSaveSettings();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function loadAudioFields() {
+      try {
+        const res = await fetch(`${DB_URL}/audio.json`, { cache: "no-store" });
+        if (res.ok) audioMap = (await res.json()) || {};
+      } catch (e) {}
+      document.getElementById("audIntro").value = (audioMap.intro && audioMap.intro.startsWith("http")) ? audioMap.intro : "";
+      document.getElementById("audCorrect").value = (audioMap.correct && audioMap.correct.startsWith("http")) ? audioMap.correct : "";
+      document.getElementById("audWrong").value = (audioMap.wrong && audioMap.wrong.startsWith("http")) ? audioMap.wrong : "";
+      document.getElementById("audCelebrate").value = (audioMap.celebration && audioMap.celebration.startsWith("http")) ? audioMap.celebration : "";
+    }
+
+    function uploadAudioFile(key, input) {
+      const file = input.files[0];
+      if (!file) return;
+      if (file.size > 2.2 * 1024 * 1024) {
+        alert("حجم الملف الصوتي كبير (أكبر من 2MB). يُفضّل ضغطه أو رفعه على GitHub ووضع رابطه.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        audioMap[key] = reader.result;
+        await saveAudioNow();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAudioDebounced() {
+      clearTimeout(audioTimer);
+      audioTimer = setTimeout(() => {
+        const i = document.getElementById("audIntro").value.trim();
+        const c = document.getElementById("audCorrect").value.trim();
+        const w = document.getElementById("audWrong").value.trim();
+        const win = document.getElementById("audCelebrate").value.trim();
+        if (i) audioMap.intro = i;
+        if (c) audioMap.correct = c;
+        if (w) audioMap.wrong = w;
+        if (win) audioMap.celebration = win;
+        saveAudioNow();
+      }, 600);
+    }
+
+    async function saveAudioNow() {
+      localStorage.setItem("ucas_comp_audio", JSON.stringify(audioMap));
+      try {
+        const res = await fetch(`${DB_URL}/audio.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(audioMap)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        setCloudStatus("✅ تم رفع وحفظ الصوت تلقائياً في السحابة", true);
+      } catch (e) {
+        setCloudStatus("⚠️ تعذر حفظ الصوت في السحابة: " + e.message, false);
+      }
+    }
+
+    function previewAudio(key) {
+      if (!audioMap[key]) return alert("لا يوجد ملف صوتي محفوظ لهذا الخيار بعد.");
+      new Audio(audioMap[key]).play().catch(() => alert("تعذر تشغيل الصوت."));
     }
 
     async function loadTeachers() {
-      const res = await fetch(`${DB_URL}/teachers.json`);
+      const res = await fetch(`${DB_URL}/teachers.json`, { cache: "no-store" });
       const data = await res.json();
-      teachersList = data ? Object.entries(data).map(([id, v]) => ({ id, ...v })) : [];
-      document.getElementById("teachersBody").innerHTML = teachersList.map(t => `
-        <tr>
-          <td><strong>${t.name}</strong></td>
-          <td><code>${t.password}</code></td>
-          <td>
-            <button class="btn btn-blue" onclick="editTeacherPw('${t.id}')">تغيير كلمة السر</button>
-            <button class="btn btn-red" onclick="deleteTeacher('${t.id}')">حذف</button>
-          </td>
-        </tr>
-      `).join("") || `<tr><td colspan="3">لا يوجد مدرسون مضافون بعد.</td></tr>`;
+      const list = data ? Object.entries(data).map(([id, v]) => ({ id, ...v })) : [];
+      document.getElementById("teachersBody").innerHTML = list.map(t => `
+        <tr><td><strong>${t.name}</strong></td><td><code>${t.password}</code></td>
+        <td><button class="btn btn-red" onclick="deleteTeacher('${t.id}')">حذف</button></td></tr>
+      `).join("") || `<tr><td colspan="3">لا يوجد مدرسون بعد.</td></tr>`;
     }
-
     async function addTeacher() {
       const name = document.getElementById("tName").value.trim();
       const password = document.getElementById("tPass").value.trim();
       if (!name || !password) return;
-      await fetch(`${DB_URL}/teachers.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, password })
-      });
-      document.getElementById("tName").value = "";
-      document.getElementById("tPass").value = "";
+      await fetch(`${DB_URL}/teachers.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, password }) });
+      document.getElementById("tName").value = ""; document.getElementById("tPass").value = "";
       loadTeachers();
     }
-
-    async function editTeacherPw(id) {
-      const np = prompt("أدخل كلمة المرور الجديدة للمدرس:");
-      if (!np) return;
-      await fetch(`${DB_URL}/teachers/${id}/password.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(np.trim())
-      });
-      loadTeachers();
-    }
-
     async function deleteTeacher(id) {
-      if (!confirm("هل أنت متأكد من حذف حساب المدرس؟")) return;
       await fetch(`${DB_URL}/teachers/${id}.json`, { method: "DELETE" });
       loadTeachers();
     }
@@ -346,85 +444,44 @@
         meetingDate: document.getElementById("gDate").value.trim(),
         reviewPassword: document.getElementById("gRevPw").value.trim(),
         emails: document.getElementById("gEmails").value.trim(),
-        members: document.getElementById("gMembers").value.split("،").map(s => s.trim()).filter(Boolean),
-        status: "معتمد"
+        members: document.getElementById("gMembers").value.split("،").map(s => s.trim()).filter(Boolean)
       };
-      if (!group.name || !group.code) return alert("يرجى إدخال اسم المجموعة ورمز المتابعة.");
-      await fetch(`${DB_URL}/groups.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(group)
-      });
+      if (!group.name || !group.code) return alert("يرجى إدخال اسم المجموعة والرمز.");
+      await fetch(`${DB_URL}/groups.json`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(group) });
       loadGroups();
     }
-
     async function loadGroups() {
-      const res = await fetch(`${DB_URL}/groups.json`);
+      const res = await fetch(`${DB_URL}/groups.json`, { cache: "no-store" });
       const data = await res.json();
       const list = data ? Object.values(data) : [];
-      document.getElementById("groupsBody").innerHTML = list.map(g => {
-        const subject = encodeURIComponent(`تشكيل مجموعة المسابقة: ${g.name}`);
-        const body = encodeURIComponent(`مرحباً بكم، تم اختياركم في (${g.name}). يرجى التواصل مع بعضكم وتعيين القائد.\nرمز المتابعة: ${g.code}\nموعد المناقشة: ${g.meetingDate}\nكلمة مرور المراجعة الخاصة بالقائد: ${g.reviewPassword}`);
-        return `
-          <tr>
-            <td><strong>${g.code}</strong></td>
-            <td>${g.name}</td>
-            <td>${g.leader}</td>
-            <td>${g.meetingDate}</td>
-            <td><a class="btn btn-blue" href="mailto:${g.emails || ""}?subject=${subject}&body=${body}">✉️ إرسال إيميل</a></td>
-          </tr>
-        `;
-      }).join("") || `<tr><td colspan="5">لا توجد مجموعات بعد.</td></tr>`;
+      document.getElementById("groupsBody").innerHTML = list.map(g => `
+        <tr><td><strong>${g.code}</strong></td><td>${g.name}</td><td>${g.leader}</td><td>${g.meetingDate}</td>
+        <td><a class="btn btn-blue" href="mailto:${g.emails || ""}?subject=${encodeURIComponent(g.name)}">✉️ إرسال</a></td></tr>
+      `).join("") || `<tr><td colspan="5">لا توجد مجموعات بعد.</td></tr>`;
     }
-
     async function loadRegs() {
-      const res = await fetch(`${DB_URL}/registrations.json`);
+      const res = await fetch(`${DB_URL}/registrations.json`, { cache: "no-store" });
       const data = await res.json();
       const list = data ? Object.values(data) : [];
       document.getElementById("regsBody").innerHTML = list.map(r => `
         <tr><td>${r.name}</td><td>${r.univId}</td><td>${r.email}</td><td>${r.createdAt}</td></tr>
       `).join("") || `<tr><td colspan="4">لا توجد طلبات تسجيل بعد.</td></tr>`;
     }
-
-    async function loadAudioFields() {
-      const res = await fetch(`${DB_URL}/audio.json`);
-      const a = (await res.json()) || {};
-      document.getElementById("audIntro").value = a.intro || "";
-      document.getElementById("audCorrect").value = a.correct || "";
-      document.getElementById("audWrong").value = a.wrong || "";
-      document.getElementById("audCelebrate").value = a.celebration || "";
-    }
-
-    async function saveAudio() {
-      await fetch(`${DB_URL}/audio.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          intro: document.getElementById("audIntro").value.trim(),
-          correct: document.getElementById("audCorrect").value.trim(),
-          wrong: document.getElementById("audWrong").value.trim(),
-          celebration: document.getElementById("audCelebrate").value.trim()
-        })
-      });
-      alert("تم حفظ روابط الأصوات بنجاح.");
-    }
-
     async function loadResultsTable() {
-      const res = await fetch(`${DB_URL}/results.json`);
+      const res = await fetch(`${DB_URL}/results.json`, { cache: "no-store" });
       const data = await res.json();
       const list = data ? Object.values(data).sort((a, b) => (b.score || 0) - (a.score || 0)) : [];
       document.getElementById("adminResultsBody").innerHTML = list.map(r => `
-        <tr><td><strong>${r.groupName}</strong></td><td>${r.score}</td><td>${r.correctCount}</td><td>${r.total}</td><td>${r.date}</td></tr>
+        <tr><td><strong>${r.groupName}</strong></td><td>${r.univId || "-"}</td><td>${r.score}</td><td>${r.correctCount}/${r.total}</td><td>${r.date}</td></tr>
       `).join("") || `<tr><td colspan="5">لا توجد نتائج بعد.</td></tr>`;
     }
-
     async function loadLogsTable() {
-      const res = await fetch(`${DB_URL}/logs.json`);
+      const res = await fetch(`${DB_URL}/logs.json`, { cache: "no-store" });
       const data = await res.json();
       const list = data ? Object.values(data).reverse() : [];
       document.getElementById("adminLogsBody").innerHTML = list.map(l => `
-        <tr><td>${l.studentName}</td><td>${l.section}</td><td>${l.readableTime}</td></tr>
-      `).join("") || `<tr><td colspan="3">لا توجد عمليات دخول بعد.</td></tr>`;
+        <tr><td>${l.studentName}</td><td>${l.univId || "-"}</td><td>${l.email || "-"}</td><td>${l.section}</td><td>${l.readableTime}</td></tr>
+      `).join("") || `<tr><td colspan="5">لا توجد عمليات دخول بعد.</td></tr>`;
     }
   </script>
 </body>
