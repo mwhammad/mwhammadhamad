@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأقسام الداخلية والمسابقة | عمادة التربية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #0c2461 0%, #020817 75%);
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 12px 18px;
+      border-radius: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 46px; height: 46px; border-radius: 50%; object-fit: contain; }
+    .back-btn {
+      color: #93c5fd; text-decoration: none; font-weight: 700;
+      border: 1px solid rgba(147,197,253,0.4); padding: 6px 14px; border-radius: 10px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .sec-card {
+      background: rgba(15, 28, 63, 0.9);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .sec-card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+    .sec-card.locked { opacity: 0.65; border-color: #ef4444; }
+    .sec-card h3 { font-size: 1.15rem; margin: 8px 0; }
+    .hint { font-size: 0.82rem; color: #fde047; margin-bottom: 12px; min-height: 20px; }
+    .btn {
+      display: inline-block; border: none; border-radius: 10px;
+      padding: 10px 18px; font-family: inherit; font-weight: 700;
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-orange { background: #ea580c; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .panel {
+      display: none;
+      background: rgba(9, 19, 44, 0.95);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 20px;
+      padding: 26px;
+      margin-top: 12px;
+    }
+    .panel.active { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.35); background: #0f172a;
+      color: #fff; font-family: inherit;
+    }
+
+    /* تصميم استوديو من سيربح المليون */
+    .studio-question {
+      background: linear-gradient(90deg, #0b1f5e, #123499, #0b1f5e);
+      border: 2px solid #93c5fd;
+      border-radius: 999px;
+      padding: 20px 28px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 18px 0 22px;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+    }
+    .answers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 700px) { .answers-grid { grid-template-columns: 1fr; } }
+    .answer-box {
+      background: linear-gradient(90deg, #091d52, #15378c, #091d52);
+      border: 2px solid #60a5fa;
+      border-radius: 999px;
+      padding: 14px 20px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+    }
+    .answer-box span.letter { color: #facc15; font-weight: 900; }
+    .answer-box.locked-orange {
+      background: linear-gradient(90deg, #c2410c, #f97316, #c2410c);
+      border-color: #fde047;
+    }
+    .answer-box.correct-green {
+      background: linear-gradient(90deg, #14532d, #22c55e, #14532d);
+      border-color: #bbf7d0;
+    }
+    .answer-box.wrong-red {
+      background: linear-gradient(90deg, #7f1d1d, #ef4444, #7f1d1d);
+      border-color: #fecaca;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td {
+      padding: 11px; border-bottom: 1px solid rgba(148,163,184,0.2);
+      text-align: right; font-size: 0.92rem;
+    }
+    th { background: rgba(30, 58, 138, 0.5); color: #bae6fd; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.85);
+      display: none; align-items: center; justify-content: center; z-index: 99;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #0f172a; border: 1px solid #38bdf8;
+      border-radius: 18px; padding: 24px; width: min(92vw, 400px); text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="شعار الكلية" onerror="this.style.display='none'">
+      <div>
+        <strong>الأقسام الداخلية — مسابقة رعاية ذوي الاحتياجات الخاصة</strong>
+        <div style="font-size:0.8rem; color:#93c5fd;">عمادة التربية | إشراف أ. شمس بنات • إعداد محمد حمد</div>
+      </div>
+    </div>
+    <a href="index.html" class="back-btn">↩ العودة للبوابة</a>
+  </div>
+
+  <div class="container">
+    <div class="sections-grid" id="sectionsGrid">
+      <div class="sec-card" id="card-registration">
+        <h3>📝 قسم التسجيل</h3>
+        <div class="hint" id="hint-registration"></div>
+        <button class="btn btn-blue" onclick="requestSectionAccess('registration')">فتح القسم</button>
+      </div>
+      <div class="sec-card" id="card-review">
+        <h3>🔎 مراجعة الطلبات (رمز الإيميل)</h3>
+        <div class="hint" id="hint-review"></div>
+        <button class="btn btn-blue" onclick="requestSectionAccess('review')">فتح القسم</button>
+      </div>
+      <div class="sec-card" id="card-competition">
+        <h3>🏆 ساحة المسابقة</h3>
+        <div class="hint" id="hint-competition"></div>
+        <button class="btn btn-blue" onclick="requestSectionAccess('competition')">فتح القسم</button>
+      </div>
+      <div class="sec-card" id="card-results">
+        <h3>📊 قسم النتائج</h3>
+        <div class="hint" id="hint-results"></div>
+        <button class="btn btn-blue" onclick="requestSectionAccess('results')">فتح القسم</button>
+      </div>
+    </div>
+
+    <!-- 1. قسم التسجيل -->
+    <div class="panel" id="panel-registration">
+      <h2>📝 تسجيل طلب الاشتراك في المسابقة</h2>
+      <p style="color:#94a3b8; margin-bottom:14px;">أدخل بياناتك الصحيحة ليتم ضمك إلى مجموعة وإرسال رسالة تأكيد عبر الإيميل.</p>
+      <div class="form-grid">
+        <div><label>الاسم الرباعي *</label><input id="regName" placeholder="مثال: سارة أحمد محمد علي" /></div>
+        <div><label>الرقم الجامعي *</label><input id="regUnivId" placeholder="202310452" /></div>
+        <div><label>البريد الإلكتروني *</label><input id="regEmail" type="email" placeholder="student@college.edu" /></div>
+        <div><label>رقم الهاتف (اختياري)</label><input id="regPhone" placeholder="059xxxxxxx" /></div>
+      </div>
+      <button class="btn btn-green" onclick="submitRegistration()">إرسال طلب التسجيل</button>
+      <p id="regStatus" style="margin-top:10px; font-weight:700;"></p>
+    </div>
+
+    <!-- 2. قسم مراجعة الطلبات برمز الإيميل -->
+    <div class="panel" id="panel-review">
+      <h2>🔎 متابعة ومراجعة طلب المجموعة</h2>
+      <p style="color:#94a3b8; margin-bottom:14px;">أدخل الرمز الخاص الذي وصلك عبر الإيميل لمعرفة حالة مجموعتك وموعد المناقشة وكلمة مرور المراجعة.</p>
+      <div style="display:flex; gap:10px; max-width:480px; margin-bottom:16px;">
+        <input id="reviewCodeInput" placeholder="أدخل رمز المتابعة (مثال: GRP-104)" />
+        <button class="btn btn-blue" onclick="checkGroupCode()">تحقق</button>
+      </div>
+      <div id="reviewResult"></div>
+    </div>
+
+    <!-- 3. ساحة المسابقة (استوديو من سيربح المليون) -->
+    <div class="panel" id="panel-competition">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+        <h2>🏆 المسابقة التفاعلية المباشرة</h2>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input id="compGroupName" placeholder="اسم المجموعة / القائد" style="width:200px; padding:8px;" />
+          <span id="compScoreBadge" style="background:#f59e0b; color:#000; padding:6px 14px; border-radius:999px; font-weight:900;">النقاط: 0</span>
+        </div>
+      </div>
+
+      <div id="studioArea">
+        <div class="studio-question" id="questionBox">اضغط «بدء الجولة» لعرض السؤال الأول</div>
+        <div class="answers-grid" id="answersGrid"></div>
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+          <button class="btn btn-blue" onclick="startQuizRound()">▶ بدء / إعادة الجولة</button>
+          <button class="btn btn-orange" id="lockBtn" onclick="lockSelectedAnswer()" disabled>🔒 تثبيت الإجابة</button>
+          <button class="btn btn-green" id="revealBtn" onclick="revealAnswer()" disabled>✨ كشف الإجابة الصحيحة</button>
+          <button class="btn btn-blue" id="nextBtn" onclick="nextQuestion()" disabled>⏭ السؤال التالي</button>
+        </div>
+        <p id="studioFeedback" style="text-align:center; margin-top:12px; font-weight:700; color:#fde047;"></p>
+      </div>
+    </div>
+
+    <!-- 4. قسم النتائج -->
+    <div class="panel" id="panel-results">
+      <h2>📊 جدول نتائج المسابقات</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>#</th><th>المجموعة / القائد</th><th>النقاط</th><th>الإجابات الصحيحة</th><th>الإجمالي</th><th>التاريخ</th></tr>
+          </thead>
+          <tbody id="resultsTableBody"><tr><td colspan="6">جاري التحميل...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة كلمة مرور القسم -->
+  <div class="modal-bg" id="passModal">
+    <div class="modal-card">
+      <h3 id="passModalTitle">دخول القسم</h3>
+      <p id="passModalHint" style="color:#fde047; font-size:0.88rem; margin:8px 0 12px;"></p>
+      <input id="studentLogName" placeholder="اسم الطالب/ة (لتسجيل وقت الدخول)" style="margin-bottom:10px;" />
+      <input id="sectionPassInput" type="password" placeholder="كلمة مرور القسم (إن وجدت)" style="margin-bottom:12px;" />
+      <p id="passError" style="color:#f87171; font-size:0.85rem; margin-bottom:10px;"></p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-blue" onclick="verifySectionAccess()">دخول</button>
+        <button class="btn" style="background:#334155; color:#fff;" onclick="closePassModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = "https://baddelha-platform-default-rtdb.firebaseio.com/competition_platform";
+    let settings = {};
+    let audioUrls = {};
+    let activeSection = null;
+
+    // بيانات المسابقة
+    let questions = [];
+    let qIdx = 0;
+    let selectedOpt = null;
+    let lockedOpt = null;
+    let score = 0;
+    let correctCount = 0;
+
+    function playCustomAudio(key) {
+      if (audioUrls[key]) {
+        const a = new Audio(audioUrls[key]);
+        a.play().catch(() => {});
+      }
+    }
+
+    async function loadSettings() {
+      try {
+        const [sRes, aRes] = await Promise.all([
+          fetch(`${DB_URL}/settings.json`),
+          fetch(`${DB_URL}/audio.json`)
+        ]);
+        settings = (await sRes.json()) || {};
+        audioUrls = (await aRes.json()) || {};
+
+        if (settings.maintenanceMode) {
+          alert("الموقع قيد الصيانة حالياً، سيتم إعادتك للبوابة.");
+          location.href = "index.html";
+          return;
+        }
+
+        const secs = settings.sections || {};
+        const hints = settings.hints || {};
+        ["registration", "review", "competition", "results"].forEach(sec => {
+          const isOpen = secs[sec] !== false;
+          const card = document.getElementById(`card-${sec}`);
+          const hintEl = document.getElementById(`hint-${sec}`);
+          if (!isOpen) {
+            card.classList.add("locked");
+            hintEl.textContent = "🔒 هذا القسم مغلق حالياً من قِبل الإدارة";
+          } else {
+            hintEl.textContent = hints[sec] ? `تلميح: ${hints[sec]}` : "متاح للدخول";
+          }
+        });
+      } catch (e) { console.warn(e); }
+    }
+
+    function requestSectionAccess(sec) {
+      const secs = settings.sections || {};
+      if (secs[sec] === false) {
+        alert("هذا القسم مغلق حالياً من قِبل إدارة الموقع.");
+        return;
+      }
+      activeSection = sec;
+      const titles = {
+        registration: "قسم التسجيل",
+        review: "قسم مراجعة الطلبات",
+        competition: "ساحة المسابقة",
+        results: "قسم النتائج"
+      };
+      document.getElementById("passModalTitle").textContent = titles[sec];
+      const hint = (settings.hints && settings.hints[sec]) || "";
+      document.getElementById("passModalHint").textContent = hint ? `💡 تلميح: ${hint}` : "";
+      document.getElementById("sectionPassInput").value = "";
+      document.getElementById("passError").textContent = "";
+      document.getElementById("passModal").classList.add("open");
+    }
+
+    function closePassModal() {
+      document.getElementById("passModal").classList.remove("open");
+    }
+
+    async function verifySectionAccess() {
+      const studentName = document.getElementById("studentLogName").value.trim() || "زائر";
+      const entered = document.getElementById("sectionPassInput").value.trim();
+      const expected = (settings.passwords && settings.passwords[activeSection]) || "";
+
+      if (expected && entered !== expected) {
+        document.getElementById("passError").textContent = "كلمة المرور غير صحيحة!";
+        return;
+      }
+
+      // تسجيل وقت دخول الطالب في قاعدة البيانات
+      await fetch(`${DB_URL}/logs.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentName,
+          section: activeSection,
+          timestamp: new Date().toISOString(),
+          readableTime: new Date().toLocaleString("ar-EG")
+        })
+      });
+
+      closePassModal();
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${activeSection}`).classList.add("active");
+      if (activeSection === "results") loadResults();
+    }
+
+    async function submitRegistration() {
+      const name = document.getElementById("regName").value.trim();
+      const univId = document.getElementById("regUnivId").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const st = document.getElementById("regStatus");
+
+      if (!name || !univId || !email) {
+        st.style.color = "#f87171";
+        st.textContent = "يرجى تعبئة الاسم والرقم الجامعي والبريد الإلكتروني.";
+        return;
+      }
+
+      await fetch(`${DB_URL}/registrations.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name, univId, email, phone,
+          status: "قيد المراجعة",
+          groupCode: "",
+          createdAt: new Date().toLocaleString("ar-EG")
+        })
+      });
+
+      st.style.color = "#4ade80";
+      st.textContent = "✅ تم استلام طلبك بنجاح! ستصلك رسالة عبر البريد الإلكتروني عند تشكيل مجموعتك.";
+      document.getElementById("regName").value = "";
+      document.getElementById("regUnivId").value = "";
+      document.getElementById("regEmail").value = "";
+      document.getElementById("regPhone").value = "";
+    }
+
+    async function checkGroupCode() {
+      const code = document.getElementById("reviewCodeInput").value.trim().toUpperCase();
+      const box = document.getElementById("reviewResult");
+      if (!code) return;
+      box.innerHTML = "جاري البحث...";
+      const res = await fetch(`${DB_URL}/groups.json`);
+      const data = await res.json();
+      let found = null;
+      if (data) {
+        found = Object.values(data).find(g => (g.code || "").toUpperCase() === code);
+      }
+      if (!found) {
+        box.innerHTML = `<p style="color:#f87171; font-weight:700;">لم يتم العثور على مجموعة بهذا الرمز.</p>`;
+        return;
+      }
+      box.innerHTML = `
+        <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:14px; padding:18px; line-height:1.9;">
+          <h3>👥 ${found.name}</h3>
+          <p><strong>القائد:</strong> ${found.leader || "غير محدد بعد"}</p>
+          <p><strong>الأعضاء:</strong> ${(found.members || []).join(" ، ")}</p>
+          <p><strong>موعد المناقشة الكاملة:</strong> ${found.meetingDate || "يُحدد قريباً"}</p>
+          <p><strong>كلمة مرور المراجعة الخاصة بالقائد:</strong> <span style="color:#fde047;">${found.reviewPassword || "لم تُصدر بعد"}</span></p>
+          <p><strong>حالة الطلب:</strong> ${found.status || "معتمد"}</p>
+        </div>
+      `;
+    }
+
+    async function startQuizRound() {
+      const res = await fetch(`${DB_URL}/questions.json`);
+      const data = await res.json();
+      questions = data ? Object.values(data) : [
+        {
+          question: "ما هو جوهر التربية الخاصة كما يؤكده المقرر؟",
+          options: ["الإيواء المعزول", "التعليم والبرامج الفردية المكيفة", "الفحص الطبي فقط", "المنهج الجماعي الموحد"],
+          correct: 1
+        },
+        {
+          question: "وفق نموذج رينزولي، تتكون الموهبة من قدرات فوق المتوسط، التزام بالمهمة، و:",
+          options: ["الحفظ الحرفي", "الإبداعية", "الطاعة المطلقة", "الهدوء فقط"],
+          correct: 1
+        }
+      ];
+      qIdx = 0; score = 0; correctCount = 0;
+      document.getElementById("compScoreBadge").textContent = "النقاط: 0";
+      playCustomAudio("intro");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      selectedOpt = null; lockedOpt = null;
+      document.getElementById("lockBtn").disabled = true;
+      document.getElementById("revealBtn").disabled = true;
+      document.getElementById("nextBtn").disabled = true;
+      document.getElementById("studioFeedback").textContent = "";
+
+      if (qIdx >= questions.length) {
+        finishQuiz();
+        return;
+      }
+      const q = questions[qIdx];
+      document.getElementById("questionBox").textContent = `س${qIdx + 1}: ${q.question}`;
+      const letters = ["أ", "ب", "ج", "د"];
+      document.getElementById("answersGrid").innerHTML = q.options.map((opt, i) => `
+        <button class="answer-box" id="opt-${i}" onclick="selectOption(${i})">
+          <span class="letter">${letters[i]}:</span>
+          <span>${opt}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectOption(i) {
+      if (lockedOpt !== null) return;
+      selectedOpt = i;
+      document.querySelectorAll(".answer-box").forEach(b => b.classList.remove("locked-orange"));
+      document.getElementById(`opt-${i}`).classList.add("locked-orange");
+      document.getElementById("lockBtn").disabled = false;
+    }
+
+    function lockSelectedAnswer() {
+      if (selectedOpt === null) return;
+      lockedOpt = selectedOpt;
+      document.getElementById("lockBtn").disabled = true;
+      document.getElementById("revealBtn").disabled = false;
+      document.getElementById("studioFeedback").textContent = "تم تثبيت الإجابة النهائية (البرتقالي)! اضغط «كشف الإجابة الصحيحة».";
+    }
+
+    function revealAnswer() {
+      const q = questions[qIdx];
+      const rightIdx = Number(q.correct);
+      if (lockedOpt === rightIdx) {
+        document.getElementById(`opt-${rightIdx}`).className = "answer-box correct-green";
+        score += 100;
+        correctCount++;
+        document.getElementById("compScoreBadge").textContent = `النقاط: ${score}`;
+        document.getElementById("studioFeedback").textContent = "🎉 إجابة صحيحة! +100 نقطة";
+        playCustomAudio("correct");
+      } else {
+        document.getElementById(`opt-${lockedOpt}`).className = "answer-box wrong-red";
+        document.getElementById(`opt-${rightIdx}`).className = "answer-box correct-green";
+        document.getElementById("studioFeedback").textContent = "❌ إجابة خاطئة! تم توضيح الإجابة الصحيحة بالأخضر.";
+        playCustomAudio("wrong");
+      }
+      document.getElementById("revealBtn").disabled = true;
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+      qIdx++;
+      renderQuestion();
+    }
+
+    async function finishQuiz() {
+      const groupName = document.getElementById("compGroupName").value.trim() || "مجموعة غير مسماة";
+      document.getElementById("questionBox").textContent = `انتهت الجولة! مجموع النقاط: ${score} (${correctCount}/${questions.length})`;
+      document.getElementById("answersGrid").innerHTML = "";
+      playCustomAudio("celebration");
+
+      await fetch(`${DB_URL}/results.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          groupName, score, correctCount,
+          total: questions.length,
+          date: new Date().toLocaleString("ar-EG")
+        })
+      });
+    }
+
+    async function loadResults() {
+      const tbody = document.getElementById("resultsTableBody");
+      const res = await fetch(`${DB_URL}/results.json`);
+      const data = await res.json();
+      if (!data) {
+        tbody.innerHTML = `<tr><td colspan="6">لا توجد نتائج مسجلة بعد.</td></tr>`;
+        return;
+      }
+      const list = Object.values(data).sort((a, b) => (b.score || 0) - (a.score || 0));
+      tbody.innerHTML = list.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${r.groupName}</strong></td>
+          <td>${r.score}</td>
+          <td>${r.correctCount}</td>
+          <td>${r.total}</td>
+          <td>${r.date}</td>
+        </tr>
+      `).join("");
+    }
+
+    loadSettings();
+  </script>
+</body>
+</html>
